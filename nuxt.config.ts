@@ -10,10 +10,14 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/ui',
     '@comark/nuxt',
-    '@nuxtjs/seo',
+    '@nuxtjs/robots',
+    '@nuxtjs/sitemap',
     '@vercel/analytics',
     '@vercel/speed-insights',
     'nuxt-llms',
+    'nuxt-og-image',
+    'nuxt-schema-org',
+    'nuxt-seo-utils',
     // Markdown twins under /raw/**, content negotiation for AI agents, /sitemap.md and the
     // api-catalog. Owns /llms.txt through its nuxt-llms bridge.
     'nuxt-agent-discovery',
@@ -166,10 +170,6 @@ export default defineNuxtConfig({
         globInclude: ['**/*.{vue,jsx,tsx,md,mdc,mdx,yml,yaml}', 'shared/**/*.ts']
       }
     }
-  },
-
-  linkChecker: {
-    enabled: false
   },
 
   llms: {
