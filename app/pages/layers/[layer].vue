@@ -26,47 +26,62 @@ defineOgImage('ToolSatori', {
 
 <template>
   <UContainer>
-    <UPage>
-      <UPageHeader
-        :title="`${layer.label}s`"
-        :description="LAYER_INTROS[layer.value as Layer]"
-        :links="[
-          { label: 'Compare all', to: `/compare?tools=${primary.slice(0, 4).map(t => t.slug).join(',')}`, icon: 'i-lucide-columns-3', color: 'neutral', variant: 'outline' },
-          { label: 'Open in the finder', to: `/?where=${layer.value}`, icon: 'i-lucide-sliders-horizontal', color: 'neutral', variant: 'solid' }
-        ]"
-      />
-      <UPageBody>
-        <UPageGrid class="gap-4">
-          <ToolCard
-            v-for="tool in primary"
+    <PageHero
+      eyebrow="Layer"
+      :title="`${layer.label}s`"
+      :description="LAYER_INTROS[layer.value as Layer]"
+    >
+      <template #links>
+        <UButton
+          label="Open in the finder"
+          :to="`/?where=${layer.value}`"
+          icon="i-lucide-sliders-horizontal"
+          color="neutral"
+          size="lg"
+          class="rounded-full"
+        />
+        <UButton
+          label="Compare all"
+          :to="`/compare?tools=${primary.slice(0, 4).map(t => t.slug).join(',')}`"
+          icon="i-lucide-columns-3"
+          color="neutral"
+          variant="outline"
+          size="lg"
+          class="rounded-full"
+        />
+      </template>
+      <p class="flex items-end gap-4">
+        <span class="text-7xl sm:text-8xl font-medium tracking-[-0.06em] leading-[0.8] text-(--accent-text) tabular-nums">{{ primary.length }}</span>
+        <span class="eyebrow text-muted">in the index</span>
+      </p>
+    </PageHero>
+
+    <div class="flex flex-col gap-24 pb-24">
+      <div class="border-b border-default">
+        <ToolRow
+          v-for="(tool, index) in primary"
+          :key="tool.slug"
+          :tool="tool"
+          :rank="index + 1"
+          :eager="index < 4"
+        />
+      </div>
+
+      <PageSection
+        v-if="secondary.length"
+        label="Also"
+        :title="`${layerSecondaryTitle(layer)} (${secondary.length})`"
+        :description="LAYER_SECONDARY_INTRO"
+      >
+        <div class="border-b border-default">
+          <ToolRow
+            v-for="(tool, index) in secondary"
             :key="tool.slug"
             :tool="tool"
+            :rank="index + 1"
           />
-        </UPageGrid>
-
-        <section
-          v-if="secondary.length"
-          class="flex flex-col gap-4"
-        >
-          <div>
-            <h2 class="text-base font-medium tracking-tight text-highlighted">
-              {{ layerSecondaryTitle(layer) }}
-              <span class="text-muted font-normal">({{ secondary.length }})</span>
-            </h2>
-            <p class="text-sm text-muted">
-              {{ LAYER_SECONDARY_INTRO }}
-            </p>
-          </div>
-
-          <UPageGrid class="gap-4">
-            <ToolCard
-              v-for="tool in secondary"
-              :key="tool.slug"
-              :tool="tool"
-            />
-          </UPageGrid>
-        </section>
-      </UPageBody>
-    </UPage>
+        </div>
+      </PageSection>
+    </div>
   </UContainer>
 </template>
