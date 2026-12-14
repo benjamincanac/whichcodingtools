@@ -12,11 +12,15 @@ defineProps<{
   <section class="flex flex-col gap-8">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div class="min-w-0">
-        <p class="eyebrow text-muted mb-5">
+        <!-- Without a title the label is the section's only heading, so it is the h2. -->
+        <component
+          :is="title ? 'p' : 'h2'"
+          class="eyebrow text-muted mb-5"
+        >
           <template v-if="index">
             {{ String(index).padStart(2, '0') }} /
           </template>{{ label }}
-        </p>
+        </component>
         <h2
           v-if="title"
           class="text-3xl sm:text-5xl font-medium tracking-[-0.045em] leading-none text-highlighted text-balance"

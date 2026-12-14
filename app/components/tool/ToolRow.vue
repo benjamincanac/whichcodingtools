@@ -67,7 +67,11 @@ const reasons = computed(() => {
 
     <span class="row-start-1 col-start-3 sm:row-start-auto sm:col-start-auto text-right">
       <span class="block text-lg sm:text-xl font-medium tracking-[-0.03em] text-highlighted whitespace-nowrap">{{ price }}</span>
-      <span class="flex justify-end mt-0.5">
+      <span class="flex items-center justify-end gap-2 mt-0.5">
+        <span
+          v-if="tool.status === 'preview'"
+          class="eyebrow text-warning"
+        >Preview</span>
         <ToolFreshness
           v-if="tool.status !== 'sunset'"
           :freshness="tool.freshness"

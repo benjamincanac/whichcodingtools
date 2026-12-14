@@ -18,7 +18,8 @@ const all = computed(() => compareTools(props.tools, props.bySlug)
   .map(group => ({ ...group, rows: group.rows.map(row => ({ ...row, differs: differs(row) })) })))
 
 const groups = computed(() => all.value
-  .map(group => ({ ...group, rows: onlyDifferences.value ? group.rows.filter(row => row.differs) : group.rows }))
+  // With one tool left nothing differs, and the toggle is hidden, so the filter must not apply.
+  .map(group => ({ ...group, rows: onlyDifferences.value && props.tools.length > 1 ? group.rows.filter(row => row.differs) : group.rows }))
   .filter(group => group.rows.length))
 
 const counts = computed(() => {

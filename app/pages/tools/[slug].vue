@@ -477,7 +477,7 @@ useSchemaOrg([
     <NuxtLink
       :to="yamlUrl"
       target="_blank"
-      class="group flex flex-wrap items-center justify-between gap-6 mb-20 p-8 sm:p-10 rounded-3xl bg-(--accent) text-neutral-950 transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent)"
+      class="group flex flex-wrap items-center justify-between gap-6 mb-20 p-8 sm:p-10 rounded-3xl bg-(--accent) text-neutral-950 transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent-text)"
     >
       <span class="text-3xl sm:text-5xl font-medium tracking-[-0.045em] leading-none">Price changed? Fix it on GitHub.</span>
       <span class="eyebrow flex items-center gap-2">content/tools/{{ t.slug }}.yml <span

@@ -38,7 +38,10 @@ const delta = computed(() => deltaLabel(props.match))
           >{{ tool.name }}</NuxtLink>
         </h2>
         <p class="eyebrow text-muted mt-3 mb-5">
-          {{ tool.vendor }} · {{ optionLabel(LAYERS, tool.layer) }}
+          {{ tool.vendor }} · {{ optionLabel(LAYERS, tool.layer) }}<span
+            v-if="tool.status === 'preview'"
+            class="text-warning"
+          > · Preview</span>
         </p>
         <p class="text-toned max-w-md text-pretty">
           {{ tool.description }}
