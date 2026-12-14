@@ -18,7 +18,7 @@
     "build:agent": "eve build --skip-sandbox-prewarm"
   },
   "dependencies": {
-    "@agent-browser/eve": "^0.43.0",
+    "@agent-browser/eve": "^0.45.0",
     "@comark/nuxt": "^0.10.0",
     "@iconify-json/lucide": "^1.2.164",
     "@iconify-json/simple-icons": "^1.2.105",
@@ -33,7 +33,7 @@
     "@vueuse/core": "^14.4.0",
     "ai": "^7.1.1",
     "comark-content": "^0.7.0",
-    "eve": "^1.3.0",
+    "eve": "^1.11.0",
     "forges": "^0.4.1",
     "nuxt": "^4.7.1",
     "nuxt-agent-discovery": "^0.9.0",
