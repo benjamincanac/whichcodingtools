@@ -61,7 +61,7 @@ defineOgImage('ToolSatori', {
         v-for="(group, groupIndex) in groups"
         :key="group.key"
         :index="groupIndex + 1"
-        :label="`${group.items.length} tools`"
+        :label="`${group.items.length} tool${group.items.length === 1 ? '' : 's'}`"
         :title="group.title"
         :description="group.description"
       >

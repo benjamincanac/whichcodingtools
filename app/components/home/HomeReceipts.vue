@@ -23,7 +23,7 @@ const receipt = computed(() => {
   const lines = (tool.pricing.tiers ?? [])
     .filter(tier => tier.price !== null)
     .slice(0, 5)
-    .map(tier => ({ name: tier.name, price: tier.price === 0 ? '$0' : `$${tier.price}${tier.per === 'user' && tier.audience === 'team' ? '/seat' : '/mo'}` }))
+    .map(tier => ({ name: tier.name, price: tier.price === 0 ? '$0' : `${tier.price_from ? 'from ' : ''}$${tier.price}${tier.per === 'user' && tier.audience === 'team' ? '/seat' : '/mo'}` }))
   return { tool, lines }
 })
 </script>
