@@ -92,6 +92,8 @@ const maintainLinks = computed<PageLink[]>(() => [
 ])
 
 const facts = computed(() => toolFacts(t.value))
+/** SPDX expressions like `AGPL-3.0-only AND MIT` step down a size instead of being cut off. */
+const license = computed(() => t.value.license.spdx === 'proprietary' ? 'Closed' : t.value.license.spdx)
 const editors = computed(() => facts.value.find(f => f.label === 'Editors')?.value)
 const checked = computed(() => relativeDays(t.value.freshness.verified_at, renderedAt.value))
 const dotClass = computed(() => ({ success: 'bg-success', warning: 'bg-warning', error: 'bg-error' }[t.value.freshness.level]))
@@ -225,8 +227,11 @@ useSchemaOrg([
         <dt class="eyebrow text-muted">
           License
         </dt>
-        <dd class="text-2xl sm:text-3xl font-medium tracking-[-0.04em] text-highlighted truncate">
-          {{ t.license.spdx === 'proprietary' ? 'Closed' : t.license.spdx }}
+        <dd
+          class="font-medium tracking-[-0.04em] text-highlighted break-words"
+          :class="license.length > 12 ? 'text-lg sm:text-xl' : 'text-2xl sm:text-3xl'"
+        >
+          {{ license }}
         </dd>
       </div>
       <div class="flex flex-col gap-3 py-7 pe-6 lg:ps-6 border-t lg:border-t-0 border-default">

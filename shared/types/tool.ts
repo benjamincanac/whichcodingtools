@@ -36,7 +36,7 @@ export interface ToolRecord extends Tool {
  * deltas read, and nothing a card never shows: `notes`, `limits`, `mirrors`, the annual and
  * trial figures all belong to the pricing table on a tool page.
  */
-export type SummaryTier = Pick<Tier, 'id' | 'name' | 'price' | 'per' | 'audience' | 'contact_sales'> & {
+export type SummaryTier = Pick<Tier, 'id' | 'name' | 'price' | 'price_from' | 'per' | 'audience' | 'contact_sales'> & {
   included?: Omit<NonNullable<Tier['included']>, 'notes'>
   overage?: Pick<NonNullable<Tier['overage']>, 'kind' | 'markup_pct'>
 }

@@ -72,6 +72,7 @@ export function toSummary(tool: ToolRecord): ToolSummary {
         id: tier.id,
         name: tier.name,
         price: tier.price,
+        price_from: tier.price_from,
         per: tier.per,
         audience: tier.audience,
         contact_sales: tier.contact_sales,

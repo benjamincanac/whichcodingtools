@@ -13,6 +13,14 @@ const cells = computed(() => [
   }),
   { key: 'all', count: props.tools.length, label: 'Everything', description: 'The whole index, one row per tool.', to: '#index', sample: [] as ToolSummary[] }
 ])
+
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve']
+const heading = `${WORDS[LAYERS.length] ?? LAYERS.length} ways to work with an agent.`
+
+/** The Everything cell fills what is left of the last row, so the grid never ends on a gap. */
+const SM_SPAN: Record<number, string> = { 1: 'sm:col-span-1', 2: 'sm:col-span-2' }
+const LG_SPAN: Record<number, string> = { 1: 'lg:col-span-1', 2: 'lg:col-span-2', 3: 'lg:col-span-3', 4: 'lg:col-span-4' }
+const allSpan = `${SM_SPAN[2 - (LAYERS.length % 2)]} ${LG_SPAN[4 - (LAYERS.length % 4)]}`
 </script>
 
 <template>
@@ -26,7 +34,7 @@ const cells = computed(() => [
           id="landscape-title"
           class="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.04em] leading-none text-highlighted"
         >
-          Seven ways to work with an agent.
+          {{ heading }}
         </h2>
       </div>
       <p class="max-w-sm text-toned text-pretty">
@@ -39,6 +47,7 @@ const cells = computed(() => [
         v-for="cell in cells"
         :key="cell.key"
         :to="cell.to"
+        :class="cell.key === 'all' ? allSpan : ''"
         class="group flex flex-col gap-2 min-h-64 p-7 border-e border-b border-default hover:bg-elevated/40 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-inverted"
       >
         <span class="text-8xl font-medium tracking-[-0.06em] leading-[0.85] text-highlighted group-hover:text-(--accent-text) transition-colors tabular-nums">{{ cell.count }}</span>

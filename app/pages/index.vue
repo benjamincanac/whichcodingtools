@@ -126,10 +126,13 @@ const sortItems = [
 
 const open = ref(false)
 
-/** Requirements the sentence cannot show, so the panel button can say how many it holds. */
+/**
+ * Requirements the sentence cannot show, so the panel button can say how many it holds. Every
+ * platform and plan is written out, and several layers read as "2 kinds of tool".
+ */
 const extra = computed(() => {
   const { where, platforms, plans, budget } = requirements.value
-  const inSentence = Math.min(where.length, 1) + Math.min(platforms.length, 1) + Math.min(plans.length, 1) + Number(budget !== null)
+  const inSentence = where.length + platforms.length + plans.length + Number(budget !== null)
   return count.value - inSentence
 })
 
@@ -157,13 +160,16 @@ const guide = computed(() => {
   return null
 })
 
-/** With requirements set, the first full match gets the room to say what it costs you. */
-const featured = computed(() => count.value ? exact.value[0] : undefined)
+/**
+ * With requirements set, the first full match gets the room to say what it costs you. Only in
+ * best-match order: sorted by name or date, the first row is not a recommendation.
+ */
+const featured = computed(() => count.value && sort.value === 'match' ? exact.value[0] : undefined)
 
 const grouped = computed<{ key: string, title?: string, description?: string, to?: string, start: number, items: ToolMatch[] }[]>(() => {
   if (count.value) {
     return [
-      { key: 'exact', start: 2, items: exact.value.slice(1) },
+      { key: 'exact', start: featured.value ? 2 : 1, items: featured.value ? exact.value.slice(1) : exact.value },
       { key: 'close', title: 'Close matches', description: 'One or two requirements short. Each row says which.', start: exact.value.length + 1, items: close.value }
     ].filter(group => group.items.length)
   }
