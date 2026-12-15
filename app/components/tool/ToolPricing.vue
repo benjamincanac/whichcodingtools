@@ -51,19 +51,19 @@ const columns: TableColumn<Tier>[] = [
     <UTable
       :data="pricing.tiers"
       :columns="columns"
-      class="rounded-lg border border-default"
-      :ui="{ base: 'min-w-160', thead: '[&>tr]:first:bg-elevated/50', th: 'text-xs uppercase tracking-wider font-medium text-muted', td: 'align-top text-sm whitespace-pre-wrap', root: 'overflow-x-auto', separator: 'bg-border' }"
+      class="rounded-2xl border border-default"
+      :ui="{ base: 'min-w-160', thead: '[&>tr]:first:bg-elevated/50', th: 'eyebrow font-normal text-muted py-4', td: 'align-top text-sm whitespace-pre-wrap py-5', root: 'overflow-x-auto', separator: 'bg-border' }"
     >
       <template #name-cell="{ row }">
-        <div class="font-medium text-highlighted">
+        <div class="text-base font-medium text-highlighted">
           {{ row.original.name }}
         </div>
-        <div class="text-xs text-muted capitalize">
+        <div class="eyebrow text-muted mt-1">
           {{ row.original.audience }}
         </div>
       </template>
       <template #price-cell="{ row }">
-        <div class="font-mono text-highlighted whitespace-nowrap">
+        <div class="text-xl font-medium tracking-[-0.03em] text-highlighted whitespace-nowrap">
           {{ priceText(row.original) }}
         </div>
         <div
@@ -75,7 +75,7 @@ const columns: TableColumn<Tier>[] = [
       </template>
       <template #included-cell="{ row }">
         <template v-if="includedText(row.original)">
-          <div class="font-mono text-highlighted whitespace-nowrap">
+          <div class="font-medium text-highlighted whitespace-nowrap">
             {{ includedText(row.original) }}
           </div>
           <div

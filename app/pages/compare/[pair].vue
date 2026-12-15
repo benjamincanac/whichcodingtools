@@ -39,19 +39,30 @@ defineOgImage('ToolSatori', {
 
 <template>
   <UContainer>
-    <UPage>
-      <UPageHeader
-        :title="pairPageTitle(a, b)"
-        :description="description"
-        :links="[{ label: 'Add more tools', to: `/compare?tools=${a.slug},${b.slug}`, icon: 'i-lucide-plus', color: 'neutral', variant: 'solid' }]"
-      />
-
-      <UPageBody>
-        <CompareTable
-          :tools="[a, b]"
-          :by-slug="bySlug"
+    <PageHero
+      eyebrow="Compare"
+      :description="description"
+    >
+      <template #title>
+        {{ a.name }} <span class="font-light italic text-(--accent-text)">vs</span> {{ b.name }}
+      </template>
+      <template #links>
+        <UButton
+          label="Add more tools"
+          :to="`/compare?tools=${a.slug},${b.slug}`"
+          icon="i-lucide-plus"
+          color="neutral"
+          size="lg"
+          class="rounded-full"
         />
-      </UPageBody>
-    </UPage>
+      </template>
+    </PageHero>
+
+    <div class="pb-24">
+      <CompareTable
+        :tools="[a, b]"
+        :by-slug="bySlug"
+      />
+    </div>
   </UContainer>
 </template>

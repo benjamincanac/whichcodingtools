@@ -39,7 +39,9 @@ function remove(slug: string) {
       :key="tool.slug"
       :label="tool.name"
       color="neutral"
-      variant="soft"
+      variant="outline"
+      size="lg"
+      class="rounded-full"
       trailing-icon="i-lucide-x"
       :aria-label="`Remove ${tool.name}`"
       @click="remove(tool.slug)"
@@ -47,7 +49,7 @@ function remove(slug: string) {
       <template #leading>
         <ToolAvatar
           :tool="tool"
-          size="3xs"
+          size="2xs"
         />
       </template>
     </UButton>
@@ -61,6 +63,8 @@ function remove(slug: string) {
         :label="picked.length ? 'Add a tool' : 'Pick tools'"
         icon="i-lucide-plus"
         color="neutral"
+        size="lg"
+        class="rounded-full"
       />
 
       <template #content>

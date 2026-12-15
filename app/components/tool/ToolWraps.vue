@@ -18,43 +18,46 @@ const runsInside = computed(() => props.tool.wrapped_by
   .map(slug => props.bySlug.get(slug))
   .filter((t): t is ToolSummary => Boolean(t))
   .map(host => ({ host, wrap: host.wraps.find(w => w.tool === props.tool.slug)!, delta: costDelta(host, props.tool.slug, props.bySlug) })))
+
+/** One list alone gets the full width, split into two columns of rows. */
+const single = computed(() => !runs.value.length || !runsInside.value.length)
 </script>
 
 <template>
-  <div class="grid gap-6 sm:grid-cols-2">
+  <div
+    class="grid gap-x-10 gap-y-12"
+    :class="single ? '' : 'sm:grid-cols-2'"
+  >
     <div
       v-if="runs.length"
       class="flex flex-col gap-3"
     >
-      <h3 class="text-sm font-medium text-highlighted">
+      <h3 class="eyebrow text-muted">
         Runs
       </h3>
-      <ul class="flex flex-col gap-2">
+      <ul
+        class="grid gap-x-10"
+        :class="single ? 'sm:grid-cols-2' : ''"
+      >
         <li
           v-for="{ wrap, target, delta } in runs"
           :key="wrap.tool"
         >
           <NuxtLink
             :to="`/tools/${target!.slug}`"
-            class="flex items-start gap-3 rounded-lg border border-default bg-elevated/50 p-3 hover:border-accented transition outline-inverted/25 focus-visible:outline-3 focus-visible:border-inverted"
+            class="flex items-start gap-4 py-4 border-t border-default hover:bg-elevated/40 transition-colors focus-visible:outline-2 focus-visible:outline-inverted"
           >
             <ToolAvatar
               :tool="target!"
-              size="sm"
+              size="lg"
+              class="rounded-lg"
             />
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="font-medium text-highlighted">{{ target!.name }}</span>
-                <UBadge
-                  color="neutral"
-                  variant="outline"
-                  size="xs"
-                  class="rounded-full"
-                >
-                  via {{ optionLabel(WRAP_VIA, wrap.via) }}
-                </UBadge>
+                <span class="text-lg font-medium tracking-tight text-highlighted">{{ target!.name }}</span>
+                <span class="eyebrow px-2 py-0.5 rounded-full border border-default text-muted">via {{ optionLabel(WRAP_VIA, wrap.via) }}</span>
               </div>
-              <p class="text-xs text-muted mt-0.5">
+              <p class="text-sm text-muted mt-0.5">
                 {{ deltaText(delta) }}
               </p>
               <p
@@ -73,35 +76,32 @@ const runsInside = computed(() => props.tool.wrapped_by
       v-if="runsInside.length"
       class="flex flex-col gap-3"
     >
-      <h3 class="text-sm font-medium text-highlighted">
+      <h3 class="eyebrow text-muted">
         Runs inside
       </h3>
-      <ul class="flex flex-col gap-2">
+      <ul
+        class="grid gap-x-10"
+        :class="single ? 'sm:grid-cols-2' : ''"
+      >
         <li
           v-for="{ host, wrap, delta } in runsInside"
           :key="host.slug"
         >
           <NuxtLink
             :to="`/tools/${host.slug}`"
-            class="flex items-start gap-3 rounded-lg border border-default bg-elevated/50 p-3 hover:border-accented transition outline-inverted/25 focus-visible:outline-3 focus-visible:border-inverted"
+            class="flex items-start gap-4 py-4 border-t border-default hover:bg-elevated/40 transition-colors focus-visible:outline-2 focus-visible:outline-inverted"
           >
             <ToolAvatar
               :tool="host"
-              size="sm"
+              size="lg"
+              class="rounded-lg"
             />
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-1.5">
-                <span class="font-medium text-highlighted">{{ host.name }}</span>
-                <UBadge
-                  color="neutral"
-                  variant="outline"
-                  size="xs"
-                  class="rounded-full"
-                >
-                  via {{ optionLabel(WRAP_VIA, wrap.via) }}
-                </UBadge>
+                <span class="text-lg font-medium tracking-tight text-highlighted">{{ host.name }}</span>
+                <span class="eyebrow px-2 py-0.5 rounded-full border border-default text-muted">via {{ optionLabel(WRAP_VIA, wrap.via) }}</span>
               </div>
-              <p class="text-xs text-muted mt-0.5">
+              <p class="text-sm text-muted mt-0.5">
                 {{ deltaText(delta) }}
               </p>
             </div>

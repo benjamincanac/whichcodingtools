@@ -23,25 +23,25 @@ function segments(text: string): { code: boolean, text: string }[] {
 
 <template>
   <UContainer>
-    <UPage>
-      <UPageHeader
-        :title="CRAWLER_PAGE.title"
-        :description="CRAWLER_PAGE.description"
-      />
+    <PageHero
+      eyebrow="Crawler"
+      :title="CRAWLER_PAGE.title"
+      :description="CRAWLER_PAGE.description"
+      size="md"
+    />
 
-      <UPageBody class="max-w-2xl">
-        <section
-          v-for="section in CRAWLER_PAGE.sections"
-          :key="section.title"
-          class="mb-10"
-        >
-          <h2 class="text-xl font-medium tracking-tight text-highlighted mb-3">
-            {{ section.title }}
-          </h2>
+    <div class="flex flex-col gap-20 pb-24 max-w-3xl">
+      <PageSection
+        v-for="(section, index) in CRAWLER_PAGE.sections"
+        :key="section.title"
+        :index="index + 1"
+        :label="section.title"
+      >
+        <div class="flex flex-col gap-4">
           <p
             v-for="paragraph in section.paragraphs"
             :key="paragraph"
-            class="text-muted mb-3 text-pretty"
+            class="text-lg leading-relaxed text-toned text-pretty"
           >
             <template
               v-for="(segment, i) in segments(paragraph)"
@@ -49,30 +49,31 @@ function segments(text: string): { code: boolean, text: string }[] {
             >
               <code
                 v-if="segment.code"
-                class="font-mono text-sm text-highlighted"
+                class="font-mono text-base text-highlighted"
               >{{ segment.text }}</code>
               <span v-else>{{ segment.text }}</span>
             </template>
           </p>
-        </section>
+        </div>
+      </PageSection>
 
-        <section>
-          <h2 class="text-xl font-medium tracking-tight text-highlighted mb-3">
-            {{ CRAWLER_PAGE.contact.title }}
-          </h2>
-          <p class="text-muted mb-4 text-pretty">
-            {{ CRAWLER_PAGE.contact.text }}
-          </p>
-          <UButton
-            :to="CRAWLER_PAGE.contact.href"
-            target="_blank"
-            icon="i-simple-icons-github"
-            color="neutral"
-            variant="subtle"
-            :label="CRAWLER_PAGE.contact.label"
-          />
-        </section>
-      </UPageBody>
-    </UPage>
+      <PageSection
+        :index="CRAWLER_PAGE.sections.length + 1"
+        :label="CRAWLER_PAGE.contact.title"
+      >
+        <p class="text-lg leading-relaxed text-toned text-pretty">
+          {{ CRAWLER_PAGE.contact.text }}
+        </p>
+        <UButton
+          :to="CRAWLER_PAGE.contact.href"
+          target="_blank"
+          icon="i-simple-icons-github"
+          color="neutral"
+          size="lg"
+          class="rounded-full self-start"
+          :label="CRAWLER_PAGE.contact.label"
+        />
+      </PageSection>
+    </div>
   </UContainer>
 </template>

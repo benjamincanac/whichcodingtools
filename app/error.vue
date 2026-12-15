@@ -9,11 +9,20 @@ defineProps<{ error: NuxtError }>()
   <UApp>
     <AppHeader />
 
-    <UError :error="error">
+    <UError
+      :error="error"
+      :ui="{
+        statusCode: 'text-8xl sm:text-9xl font-medium tracking-[-0.06em] leading-none text-(--accent-text)',
+        statusMessage: 'mt-6 text-3xl sm:text-5xl font-medium tracking-[-0.045em] text-highlighted text-balance',
+        message: 'mt-4 text-lg text-toned'
+      }"
+    >
       <template #links>
         <div class="flex flex-col items-center gap-4">
           <UButton
             size="lg"
+            color="neutral"
+            class="rounded-full"
             label="Back to home"
             @click="clearError({ redirect: '/' })"
           />

@@ -11,6 +11,14 @@
 
   --ui-container: 80rem;
 
+  /*
+   * One accent, used sparingly: a fill behind dark text in both modes, and as text or a line
+   * only in dark mode. On a light background the lime fails contrast, so text and lines take a
+   * darker lime there.
+   */
+  --accent: #d4ff3a;
+  --accent-text: #4d7c0f;
+
   --ui-primary: var(--ui-color-neutral-900);
 
   --ui-text-dimmed: var(--ui-color-neutral-500);
@@ -52,4 +60,17 @@
   --ui-border-muted: var(--ui-color-neutral-800);
   --ui-border-accented: var(--ui-color-neutral-800);
   --ui-border-inverted: var(--ui-color-neutral-50);
+
+  --accent-text: var(--accent);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
 }
