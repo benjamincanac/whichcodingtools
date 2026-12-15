@@ -92,6 +92,15 @@ const maintainLinks = computed<PageLink[]>(() => [
 ])
 
 const facts = computed(() => toolFacts(t.value))
+const editors = computed(() => facts.value.find(f => f.label === 'Editors')?.value)
+const checked = computed(() => relativeDays(t.value.freshness.verified_at, renderedAt.value))
+const dotClass = computed(() => ({ success: 'bg-success', warning: 'bg-warning', error: 'bg-error' }[t.value.freshness.level]))
+
+/** Sections number themselves, since Works with and Install only show when there is data. */
+const sections = computed(() => {
+  const keys = ['pricing', ...(t.value.wraps.length || t.value.wrapped_by.length ? ['wraps'] : []), 'models', ...(t.value.install.length ? ['install'] : []), 'sources']
+  return Object.fromEntries(keys.map((key, i) => [key, i + 1])) as Record<string, number>
+})
 
 useSeoMeta({
   title: toolPageTitle(t.value),
@@ -121,328 +130,360 @@ useSchemaOrg([
 
 <template>
   <UContainer v-if="tool">
-    <UPage :ui="{ root: 'lg:grid-cols-12', center: 'lg:col-span-9', right: 'lg:col-span-3' }">
-      <header class="flex flex-col gap-6 py-8">
-        <div class="flex flex-col sm:flex-row sm:items-start gap-5">
-          <ToolAvatar
-            :tool="t"
-            size="3xl"
-            eager
+    <PageHero>
+      <template #eyebrow>
+        <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span>{{ t.vendor }}</span>
+          <span aria-hidden="true">·</span>
+          <ULink
+            :to="`/layers/${t.layer}`"
+            class="hover:text-highlighted"
+          >{{ layerLabel }}</ULink>
+          <template
+            v-for="layer in t.secondary_layers"
+            :key="layer"
+          >
+            <span aria-hidden="true">·</span>
+            <span>{{ optionLabel(LAYERS, layer) }}</span>
+          </template>
+          <UBadge
+            v-if="t.status !== 'active'"
+            :color="t.status === 'sunset' ? 'error' : 'warning'"
+            variant="subtle"
+            size="sm"
+            class="rounded-full ms-1"
+          >
+            {{ optionLabel(STATUSES, t.status) }}
+          </UBadge>
+        </span>
+      </template>
+      <template #leading>
+        <ToolAvatar
+          :tool="t"
+          size="3xl"
+          eager
+          class="size-20 rounded-2xl text-3xl"
+        />
+      </template>
+      <template #title>
+        {{ t.name }}
+      </template>
+      <template #description>
+        {{ t.description }}
+      </template>
+      <template #links>
+        <UButton
+          v-for="(link, index) in headerLinks"
+          :key="link.label"
+          v-bind="link"
+          :variant="index === 0 ? 'solid' : 'outline'"
+          size="lg"
+          class="rounded-full"
+        />
+        <UButton
+          label="Compare"
+          trailing-icon="i-lucide-arrow-right"
+          :to="`/compare?tools=${t.slug}`"
+          color="neutral"
+          variant="ghost"
+          size="lg"
+          class="rounded-full"
+        />
+      </template>
+    </PageHero>
+
+    <dl class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 border-y border-default">
+      <div class="flex flex-col gap-3 py-7 pe-6 border-e border-default">
+        <dt class="eyebrow text-muted">
+          Starts at
+        </dt>
+        <dd class="text-2xl sm:text-3xl font-medium tracking-[-0.04em] text-highlighted">
+          {{ priceLabel }}
+        </dd>
+      </div>
+      <div class="flex flex-col gap-3 py-7 px-6 md:border-e border-default">
+        <dt class="eyebrow text-muted">
+          Free tier
+        </dt>
+        <dd class="text-2xl sm:text-3xl font-medium tracking-[-0.04em] text-highlighted">
+          {{ t.has_free_tier ? 'Yes' : 'None' }}
+        </dd>
+      </div>
+      <div class="flex flex-col gap-3 py-7 pe-6 md:px-6 border-e border-t md:border-t-0 border-default">
+        <dt class="eyebrow text-muted">
+          Runs on
+        </dt>
+        <dd class="text-base font-medium text-highlighted">
+          {{ platforms.map(p => p.label).join(', ') }}
+          <span
+            v-if="editors"
+            class="block text-sm font-normal text-muted mt-1"
+          >In {{ editors }}</span>
+        </dd>
+      </div>
+      <div class="flex flex-col gap-3 py-7 px-6 lg:border-e border-t lg:border-t-0 border-default">
+        <dt class="eyebrow text-muted">
+          License
+        </dt>
+        <dd class="text-2xl sm:text-3xl font-medium tracking-[-0.04em] text-highlighted truncate">
+          {{ t.license.spdx === 'proprietary' ? 'Closed' : t.license.spdx }}
+        </dd>
+      </div>
+      <div class="flex flex-col gap-3 py-7 pe-6 lg:ps-6 border-t lg:border-t-0 border-default">
+        <dt class="eyebrow text-muted">
+          Prices checked
+        </dt>
+        <dd class="flex items-center gap-3 text-2xl sm:text-3xl font-medium tracking-[-0.04em] text-highlighted">
+          <span
+            aria-hidden="true"
+            class="size-2.5 rounded-full shrink-0"
+            :class="dotClass"
           />
-          <div class="flex flex-col gap-4 min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-pretty text-highlighted text-3xl sm:text-4xl font-medium tracking-tight">
-                {{ t.name }}
-              </h1>
-              <UBadge
-                :to="`/layers/${t.layer}`"
-                color="neutral"
-                variant="outline"
-                class="rounded-full"
-              >
-                {{ layerLabel }}
-              </UBadge>
-              <UBadge
-                v-for="layer in t.secondary_layers"
-                :key="layer"
-                color="neutral"
-                variant="soft"
-                class="rounded-full"
-              >
-                {{ optionLabel(LAYERS, layer) }}
-              </UBadge>
-              <UBadge
-                v-if="t.status !== 'active'"
-                :color="t.status === 'sunset' ? 'error' : 'warning'"
-                variant="subtle"
-                class="rounded-full"
-              >
-                {{ optionLabel(STATUSES, t.status) }}
-              </UBadge>
-            </div>
-            <p class="text-base text-toned text-pretty">
-              {{ t.description }}
-            </p>
-            <!-- The aside spec sheet is hidden under lg, so the header carries these there and only there. -->
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted lg:hidden">
-              <span>{{ t.vendor }}</span>
-              <span class="flex items-center gap-1.5">
-                <UIcon
-                  v-for="platform in platforms"
-                  :key="platform.value"
-                  :name="platform.icon!"
-                  class="size-4"
-                  :title="platform.label"
-                />
-              </span>
-              <span class="font-mono text-highlighted">{{ priceLabel }}</span>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <UButton
-                v-for="link in headerLinks"
-                :key="link.label"
-                v-bind="link"
-                size="sm"
-              />
-            </div>
-          </div>
+          {{ checked }}
+        </dd>
+      </div>
+    </dl>
+
+    <div class="grid lg:grid-cols-12 gap-16 lg:gap-12 py-20">
+      <div class="lg:col-span-9 flex flex-col gap-24 min-w-0">
+        <div
+          v-if="t.aliases.length || t.status === 'sunset'"
+          class="flex flex-col gap-3 -mb-12"
+        >
+          <ToolAliasBanner
+            v-if="t.aliases.length"
+            :name="t.name"
+            :aliases="t.aliases"
+          />
+          <UAlert
+            v-if="t.status === 'sunset'"
+            color="error"
+            variant="subtle"
+            icon="i-lucide-archive"
+            :title="`Discontinued${t.sunset_at ? ` on ${t.sunset_at}` : ''}`"
+            :description="successor ? `Succeeded by ${successor.name}.` : undefined"
+            :actions="successor ? [{ label: `Go to ${successor.name}`, to: `/tools/${successor.slug}`, color: 'neutral', variant: 'outline' }] : undefined"
+          />
         </div>
-      </header>
 
-      <UPageBody>
-        <ToolAliasBanner
-          v-if="t.aliases.length"
-          :name="t.name"
-          :aliases="t.aliases"
-        />
-
-        <UAlert
-          v-if="t.status === 'sunset'"
-          color="error"
-          variant="subtle"
-          icon="i-lucide-archive"
-          :title="`Discontinued${t.sunset_at ? ` on ${t.sunset_at}` : ''}`"
-          :description="successor ? `Succeeded by ${successor.name}.` : undefined"
-          :actions="successor ? [{ label: `Go to ${successor.name}`, to: `/tools/${successor.slug}`, color: 'neutral', variant: 'outline' }] : undefined"
-        />
-
-        <section class="flex flex-col gap-4">
-          <h2 class="text-xl font-medium tracking-tight text-highlighted">
-            Pricing
-          </h2>
+        <PageSection
+          :index="sections.pricing"
+          label="Pricing"
+          :title="`${priceLabel}.`"
+        >
           <ToolPricing
             :tool="t"
             :by-slug="pricingBySlug"
           />
-        </section>
+        </PageSection>
 
-        <section
-          v-if="t.wraps.length || t.wrapped_by.length"
-          class="flex flex-col gap-4"
+        <PageSection
+          v-if="sections.wraps"
+          :index="sections.wraps"
+          label="Works with"
+          title="What it runs, and what runs it."
+          description="“With your existing login” means the wrapped tool's subscription is reused, no second bill."
         >
-          <div>
-            <h2 class="text-xl font-medium tracking-tight text-highlighted">
-              Works with
-            </h2>
-            <p class="text-sm text-muted">
-              What {{ t.name }} runs, and what can run {{ t.name }}. "With your existing login" means the wrapped tool's subscription is reused, no second bill.
-            </p>
-          </div>
           <ToolWraps
             :tool="t"
             :by-slug="bySlug"
           />
-        </section>
+        </PageSection>
 
-        <section class="grid gap-8 sm:grid-cols-2">
-          <div class="flex flex-col gap-3">
-            <h2 class="text-xl font-medium tracking-tight text-highlighted">
-              Models
-            </h2>
-            <div class="flex flex-wrap gap-1.5">
-              <UBadge
-                v-for="provider in providers"
-                :key="provider.value"
-                color="neutral"
-                variant="outline"
-                class="rounded-full"
-                :icon="provider.icon"
-              >
-                {{ provider.label }}
-              </UBadge>
-              <UBadge
-                v-if="t.models.local"
-                color="neutral"
-                variant="outline"
-                class="rounded-full"
-                icon="i-lucide-hard-drive"
-              >
-                Local models
-              </UBadge>
-              <UBadge
-                color="neutral"
-                :variant="t.models.byok === 'none' ? 'soft' : 'outline'"
-                class="rounded-full"
-                icon="i-lucide-key-round"
-              >
-                {{ optionLabel(BYOK, t.models.byok) }}
-              </UBadge>
-            </div>
-            <div
-              v-if="signInPlans.length"
-              class="flex flex-wrap items-center gap-1.5 text-sm text-muted"
-            >
-              <span>Signs in with</span>
-              <UBadge
-                v-for="plan in signInPlans"
-                :key="plan.value"
-                :to="`/plans/${plan.value}`"
-                :icon="plan.icon"
-                color="neutral"
-                variant="outline"
-                class="rounded-full"
-              >
-                {{ plan.label }}
-              </UBadge>
-            </div>
-            <p
-              v-if="inheritsProviders"
-              class="text-xs text-muted"
-            >
-              Inherited from the tools it runs.
-            </p>
-            <p
-              v-if="t.models.notes"
-              class="text-sm text-toned"
-            >
-              {{ t.models.notes }}
-            </p>
-          </div>
-
-          <div class="flex flex-col gap-3">
-            <h2 class="text-xl font-medium tracking-tight text-highlighted">
-              Features
-            </h2>
-            <div
-              v-if="features.length"
-              class="flex flex-wrap gap-1.5"
-            >
-              <UTooltip
-                v-for="feature in features"
-                :key="feature.value"
-                :text="feature.description"
-              >
+        <PageSection
+          :index="sections.models"
+          label="Models and features"
+        >
+          <div class="grid gap-12 sm:grid-cols-2">
+            <div class="flex flex-col gap-4">
+              <h3 class="text-xl font-medium tracking-tight text-highlighted">
+                Models
+              </h3>
+              <div class="flex flex-wrap gap-1.5">
                 <UBadge
+                  v-for="provider in providers"
+                  :key="provider.value"
                   color="neutral"
                   variant="outline"
+                  size="lg"
+                  class="rounded-full"
+                  :icon="provider.icon"
+                >
+                  {{ provider.label }}
+                </UBadge>
+                <UBadge
+                  v-if="t.models.local"
+                  color="neutral"
+                  variant="outline"
+                  size="lg"
+                  class="rounded-full"
+                  icon="i-lucide-hard-drive"
+                >
+                  Local models
+                </UBadge>
+                <UBadge
+                  color="neutral"
+                  :variant="t.models.byok === 'none' ? 'soft' : 'outline'"
+                  size="lg"
+                  class="rounded-full"
+                  icon="i-lucide-key-round"
+                >
+                  {{ optionLabel(BYOK, t.models.byok) }}
+                </UBadge>
+              </div>
+              <div
+                v-if="signInPlans.length"
+                class="flex flex-wrap items-center gap-1.5 text-sm text-muted"
+              >
+                <span>Signs in with</span>
+                <UBadge
+                  v-for="plan in signInPlans"
+                  :key="plan.value"
+                  :to="`/plans/${plan.value}`"
+                  :icon="plan.icon"
+                  color="neutral"
+                  variant="outline"
+                  size="lg"
                   class="rounded-full"
                 >
-                  {{ feature.label }}
+                  {{ plan.label }}
                 </UBadge>
-              </UTooltip>
+              </div>
+              <p
+                v-if="inheritsProviders"
+                class="text-xs text-muted"
+              >
+                Inherited from the tools it runs.
+              </p>
+              <p
+                v-if="t.models.notes"
+                class="text-sm text-toned text-pretty"
+              >
+                {{ t.models.notes }}
+              </p>
             </div>
+
+            <div class="flex flex-col gap-4">
+              <h3 class="text-xl font-medium tracking-tight text-highlighted">
+                Features
+              </h3>
+              <div
+                v-if="features.length"
+                class="flex flex-wrap gap-1.5"
+              >
+                <UTooltip
+                  v-for="feature in features"
+                  :key="feature.value"
+                  :text="feature.description"
+                >
+                  <UBadge
+                    color="neutral"
+                    variant="outline"
+                    size="lg"
+                    class="rounded-full"
+                  >
+                    {{ feature.label }}
+                  </UBadge>
+                </UTooltip>
+              </div>
+              <p
+                v-else
+                class="text-sm text-muted"
+              >
+                No features recorded yet.
+              </p>
+            </div>
+          </div>
+        </PageSection>
+
+        <PageSection
+          v-if="sections.install"
+          :index="sections.install"
+          label="Install"
+        >
+          <ToolInstall :install="t.install" />
+        </PageSection>
+
+        <PageSection
+          :index="sections.sources"
+          label="License and sources"
+          title="Every fact points at a vendor page."
+          description="With the date someone last checked it."
+        >
+          <div class="flex flex-col gap-2">
+            <p class="text-toned">
+              <span class="font-medium text-highlighted">{{ t.license.spdx === 'proprietary' ? 'Proprietary' : t.license.spdx }}</span>
+              <span class="text-muted"> · {{ optionLabel(LICENSE_KINDS, t.license.kind) }}</span>
+              <template v-if="t.license.repo">
+                ·
+                <ULink
+                  :to="t.license.repo"
+                  target="_blank"
+                  class="underline underline-offset-4"
+                >{{ t.license.repo.replace(/^https?:\/\/(www\.)?/, '') }}</ULink>
+              </template>
+            </p>
             <p
-              v-else
+              v-if="t.license.notes"
               class="text-sm text-muted"
             >
-              No features recorded yet.
+              {{ t.license.notes }}
             </p>
           </div>
-        </section>
-
-        <section
-          v-if="t.install.length"
-          class="flex flex-col gap-4"
-        >
-          <h2 class="text-xl font-medium tracking-tight text-highlighted">
-            Install
-          </h2>
-          <ToolInstall :install="t.install" />
-        </section>
-
-        <section class="flex flex-col gap-3">
-          <h2 class="text-xl font-medium tracking-tight text-highlighted">
-            License
-          </h2>
-          <p class="text-sm text-toned">
-            <span class="font-mono text-highlighted">{{ t.license.spdx === 'proprietary' ? 'Proprietary' : t.license.spdx }}</span>
-            <span class="text-muted"> · {{ optionLabel(LICENSE_KINDS, t.license.kind) }}</span>
-            <template v-if="t.license.repo">
-              ·
-              <ULink
-                :to="t.license.repo"
-                target="_blank"
-                class="underline underline-offset-4"
-              >{{ t.license.repo.replace(/^https?:\/\/(www\.)?/, '') }}</ULink>
-            </template>
-          </p>
-          <p
-            v-if="t.license.notes"
-            class="text-sm text-muted"
-          >
-            {{ t.license.notes }}
-          </p>
-        </section>
-
-        <section class="flex flex-col gap-3">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h2 class="text-xl font-medium tracking-tight text-highlighted">
-                Sources
-              </h2>
-              <ToolFreshness :freshness="t.freshness" />
-            </div>
-            <p class="text-sm text-muted">
-              Every fact above points at a vendor page and the date someone last checked it.
-            </p>
-          </div>
-          <ul class="flex flex-col divide-y divide-default rounded-lg border border-default bg-elevated/50">
+          <ul class="flex flex-col border-b border-default">
             <li
               v-for="source in t.sources"
               :key="source.url"
-              class="flex flex-col sm:flex-row sm:items-center gap-2 px-3 py-2 text-sm"
+              class="flex flex-col sm:flex-row sm:items-center gap-2 py-4 border-t border-default"
             >
               <ULink
                 :to="source.url"
                 target="_blank"
-                class="flex-1 min-w-0 truncate text-highlighted underline underline-offset-4"
+                class="flex-1 min-w-0 truncate text-highlighted hover:underline underline-offset-4"
               >
                 {{ source.url.replace(/^https?:\/\//, '') }}
               </ULink>
               <div class="flex flex-wrap items-center gap-1.5">
-                <UBadge
+                <span
                   v-for="cover in source.covers"
                   :key="cover"
-                  color="neutral"
-                  variant="soft"
-                  size="xs"
-                  class="rounded-full"
+                  class="eyebrow px-2 py-1 rounded-full bg-elevated text-toned"
                 >
                   {{ cover }}
-                </UBadge>
-                <span class="text-xs text-muted whitespace-nowrap">
+                </span>
+                <span class="eyebrow text-muted whitespace-nowrap ms-2">
                   {{ relativeDays(source.verified_at, renderedAt) }}
                 </span>
               </div>
             </li>
           </ul>
-        </section>
-      </UPageBody>
+        </PageSection>
+      </div>
 
-      <template #right>
-        <UPageAside :ui="{ root: 'pt-8 lg:pt-12' }">
-          <dl class="flex flex-col gap-3 text-sm">
-            <div
-              v-for="fact in facts"
-              :key="fact.label"
-              class="flex flex-col gap-0.5"
-            >
-              <dt class="text-[11px] uppercase tracking-wider font-medium text-dimmed">
-                {{ fact.label }}
-              </dt>
-              <dd class="text-highlighted">
-                {{ fact.value }}
-              </dd>
-            </div>
-          </dl>
-          <USeparator
-            class="my-6"
-            type="dashed"
-          />
+      <aside class="lg:col-span-3">
+        <div class="lg:sticky lg:top-24 flex flex-col gap-8">
           <UPageLinks
             title="Explore"
             :links="exploreLinks"
-          />
-          <USeparator
-            class="my-6"
-            type="dashed"
           />
           <UPageLinks
             title="Maintain"
             :links="maintainLinks"
           />
-        </UPageAside>
-      </template>
-    </UPage>
+        </div>
+      </aside>
+    </div>
+
+    <NuxtLink
+      :to="yamlUrl"
+      target="_blank"
+      class="group flex flex-wrap items-center justify-between gap-6 mb-20 p-8 sm:p-10 rounded-3xl bg-(--accent) text-neutral-950 transition-[filter] hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--accent-text)"
+    >
+      <span class="text-3xl sm:text-5xl font-medium tracking-[-0.045em] leading-none">Price changed? Fix it on GitHub.</span>
+      <span class="eyebrow flex items-center gap-2">content/tools/{{ t.slug }}.yml <span
+        aria-hidden="true"
+        class="transition-transform group-hover:translate-x-1"
+      >→</span></span>
+    </NuxtLink>
   </UContainer>
 </template>

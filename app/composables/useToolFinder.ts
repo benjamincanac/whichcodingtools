@@ -123,6 +123,9 @@ export function useToolFinder() {
     const items = searched.value.items.map(tool => ({ tool, match: matchTool(tool, req, bySlug.value) }))
     const price = (m: ToolMatch) => deltaPrice(m.match) ?? m.tool.entry_price ?? Number.POSITIVE_INFINITY
     const rank = (m: ToolMatch) => searched.value.relevance.get(m.tool.slug) ?? 0
+    // A plan that includes the tool beats one the tool merely signs in with: both cost $0 more,
+    // but the first is the vendor's own product for that subscription.
+    const included = (m: ToolMatch) => m.match.plan?.included ? 0 : 1
     const name = (a: ToolMatch, b: ToolMatch) => a.tool.name.localeCompare(b.tool.name)
     const sorters: Record<SortKey, (a: ToolMatch, b: ToolMatch) => number> = {
       // "Best match" against nothing leaves every key tied: 66 of 77 tools start at $0, so price
@@ -130,7 +133,7 @@ export function useToolFinder() {
       // top. Unfiltered the page groups by layer instead, and this orders inside the group.
       match: plain.value
         ? name
-        : (a, b) => a.match.missing.length - b.match.missing.length || rank(a) - rank(b) || price(a) - price(b) || b.tool.freshness.verified_at.localeCompare(a.tool.freshness.verified_at) || name(a, b),
+        : (a, b) => a.match.missing.length - b.match.missing.length || rank(a) - rank(b) || price(a) - price(b) || included(a) - included(b) || b.tool.freshness.verified_at.localeCompare(a.tool.freshness.verified_at) || name(a, b),
       name,
       verified: (a, b) => b.tool.freshness.verified_at.localeCompare(a.tool.freshness.verified_at) || name(a, b),
       price: (a, b) => price(a) - price(b) || name(a, b)

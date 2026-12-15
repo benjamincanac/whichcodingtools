@@ -126,15 +126,25 @@ const sortItems = [
 
 const open = ref(false)
 
+/** Requirements the sentence cannot show, so the panel button can say how many it holds. */
+const extra = computed(() => {
+  const { where, platforms, plans, budget } = requirements.value
+  const inSentence = Math.min(where.length, 1) + Math.min(platforms.length, 1) + Math.min(plans.length, 1) + Number(budget !== null)
+  return count.value - inSentence
+})
+
+/** The big number: what fits everything when something is asked, otherwise what is listed. */
+const total = computed(() => count.value ? exact.value.length : matches.value.length)
+
 const summary = computed(() => {
   if (count.value) {
-    const parts = [`${exact.value.length} of ${tools.value.length} tools match everything`]
+    const parts = [`of ${tools.value.length} tools match everything`]
     if (close.value.length) parts.push(`${close.value.length} come${close.value.length === 1 ? 's' : ''} close`)
     if (hidden.value) parts.push(`${hidden.value} hidden`)
     return `${parts.join(', ')}.`
   }
-  const q = requirements.value.q ? ` matching "${requirements.value.q}"` : ''
-  return `${matches.value.length} tool${matches.value.length === 1 ? '' : 's'}${q}. Pick what you need on the left to rank them.`
+  if (requirements.value.q) return `tool${matches.value.length === 1 ? '' : 's'} matching "${requirements.value.q}".`
+  return 'tools in the index. Edit the sentence to rank them for you.'
 })
 
 /** The written page behind a single picked plan or layer, so the finder points back at it. */
@@ -147,11 +157,14 @@ const guide = computed(() => {
   return null
 })
 
-const grouped = computed<{ key: string, title?: string, description?: string, items: ToolMatch[] }[]>(() => {
+/** With requirements set, the first full match gets the room to say what it costs you. */
+const featured = computed(() => count.value ? exact.value[0] : undefined)
+
+const grouped = computed<{ key: string, title?: string, description?: string, to?: string, start: number, items: ToolMatch[] }[]>(() => {
   if (count.value) {
     return [
-      { key: 'exact', title: 'Matches everything', items: exact.value },
-      { key: 'close', title: 'Close matches', description: 'One or two requirements short. Each card says which.', items: close.value }
+      { key: 'exact', start: 2, items: exact.value.slice(1) },
+      { key: 'close', title: 'Close matches', description: 'One or two requirements short. Each row says which.', start: exact.value.length + 1, items: close.value }
     ].filter(group => group.items.length)
   }
   // Nothing asked for: group by layer, the same shape the markdown twin at /raw/tools.md has.
@@ -162,11 +175,13 @@ const grouped = computed<{ key: string, title?: string, description?: string, it
         key: layer.value,
         title: `${layer.label}s`,
         description: layer.description,
+        to: `/layers/${layer.value}`,
+        start: 1,
         items: matches.value.filter(m => m.tool.layer === layer.value)
       }))
       .filter(group => group.items.length)
   }
-  return [{ key: 'all', items: matches.value }]
+  return [{ key: 'all', start: 1, items: matches.value }]
 })
 
 /** A name search that found nothing is most likely a sentence, and the parser is one key away. */
@@ -187,25 +202,20 @@ const emptyState = computed(() => {
 </script>
 
 <template>
-  <UContainer>
-    <UPage :ui="{ root: 'lg:grid-cols-12', left: 'lg:col-span-3', center: 'lg:col-span-9' }">
-      <template #left>
-        <UPageAside>
-          <ToolFinder
-            :requirements="requirements"
-            :count="count"
-            @update="update"
-            @reset="reset"
-          />
-        </UPageAside>
-      </template>
+  <div>
+    <UContainer class="pt-14 sm:pt-20 pb-14">
+      <h1 class="eyebrow text-muted mb-8 sm:mb-10">
+        Find the AI coding tool that fits how you work
+      </h1>
 
-      <UPageBody class="space-y-4">
-        <h1 class="sr-only">
-          Find the AI coding tool that fits how you work
-        </h1>
+      <HomeSentence
+        :requirements="requirements"
+        @update="update"
+      />
 
-        <p class="text-sm text-muted">
+      <div class="flex flex-wrap items-end gap-x-6 gap-y-4 mt-10 sm:mt-12">
+        <span class="text-6xl sm:text-7xl lg:text-8xl font-medium tracking-[-0.06em] leading-[0.8] text-(--accent-text) tabular-nums">{{ total }}</span>
+        <p class="max-w-sm mb-1 text-lg leading-snug text-toned text-pretty">
           {{ summary }}
           <ULink
             v-if="guide"
@@ -213,119 +223,188 @@ const emptyState = computed(() => {
             class="text-highlighted underline underline-offset-4"
           >{{ guide.label }}</ULink>
         </p>
+      </div>
 
-        <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
-          <form
-            class="flex-1"
-            @submit.prevent="ask"
-          >
-            <UInput
-              ref="searchInput"
-              v-model="search"
-              icon="i-lucide-search"
-              :placeholder="placeholder"
-              class="w-full"
-              :maxlength="300"
-              autofocus
-              :ui="{ trailing: 'pe-1.5' }"
-              @keydown.tab.exact="acceptPlaceholder"
-              @keydown.right.exact="acceptPlaceholder"
-              @focus="focused = true"
-              @blur="focused = false"
-            >
-              <template #trailing>
-                <UButton
-                  v-if="askable"
-                  type="submit"
-                  label="Ask"
-                  icon="i-lucide-sparkles"
-                  color="neutral"
-                  variant="soft"
-                  size="xs"
-                  :loading="asking"
-                />
-                <UKbd
-                  v-else-if="!focused || !typed"
-                  :value="focused ? 'tab' : '/'"
-                />
-                <span v-else />
-              </template>
-            </UInput>
-          </form>
-
-          <div class="flex items-center gap-2">
-            <UButton
-              :label="count ? `Requirements (${count})` : 'Requirements'"
-              icon="i-lucide-sliders-horizontal"
-              color="neutral"
-              variant="outline"
-              class="lg:hidden"
-              @click="open = true"
-            />
-            <USelectMenu
-              v-model="sort"
-              :items="sortItems"
-              value-key="value"
-              :search-input="false"
-              icon="i-lucide-arrow-up-down"
-              class="w-44"
-            />
-          </div>
-        </div>
-
-        <div
-          v-if="plain && !typed"
-          class="flex flex-wrap items-center gap-1.5"
+      <div class="flex flex-col lg:flex-row gap-3 lg:items-center mt-10">
+        <form
+          class="flex-1"
+          @submit.prevent="ask"
         >
+          <UInput
+            ref="searchInput"
+            v-model="search"
+            icon="i-lucide-search"
+            :placeholder="`Or describe it: ${placeholder}`"
+            size="xl"
+            class="w-full"
+            :maxlength="300"
+            :ui="{ base: 'rounded-full ps-11', leading: 'ps-4', trailing: 'pe-2' }"
+            @keydown.tab.exact="acceptPlaceholder"
+            @keydown.right.exact="acceptPlaceholder"
+            @focus="focused = true"
+            @blur="focused = false"
+          >
+            <template #trailing>
+              <UButton
+                v-if="askable"
+                type="submit"
+                label="Ask"
+                icon="i-lucide-sparkles"
+                color="neutral"
+                size="sm"
+                class="rounded-full"
+                :loading="asking"
+              />
+              <UKbd
+                v-else-if="!focused || !typed"
+                :value="focused ? 'tab' : '/'"
+              />
+              <span v-else />
+            </template>
+          </UInput>
+        </form>
+
+        <div class="flex flex-wrap items-center gap-2">
           <UButton
-            v-for="example in examples"
-            :key="example"
-            :label="example"
+            :label="extra > 0 ? `More requirements (${extra})` : 'More requirements'"
+            icon="i-lucide-sliders-horizontal"
             color="neutral"
-            variant="soft"
-            size="xs"
-            class="rounded-full font-normal"
-            :disabled="asking"
-            @click="useExample(example)"
+            variant="outline"
+            size="lg"
+            class="rounded-full"
+            @click="open = true"
+          />
+          <USelectMenu
+            v-model="sort"
+            :items="sortItems"
+            value-key="value"
+            :search-input="false"
+            icon="i-lucide-arrow-up-down"
+            size="lg"
+            class="w-48 rounded-full"
+          />
+          <UButton
+            v-if="count"
+            label="Reset"
+            color="neutral"
+            variant="link"
+            size="lg"
+            @click="reset"
           />
         </div>
+      </div>
 
-        <UAlert
-          v-if="why"
+      <div
+        v-if="plain && !typed"
+        class="flex flex-wrap items-center gap-1.5 mt-4"
+      >
+        <UButton
+          v-for="example in examples"
+          :key="example"
+          :label="example"
           color="neutral"
           variant="soft"
-          icon="i-lucide-sparkles"
-          :title="why"
-          description="The filters on the left reflect that. Adjust them if something is off."
-          :ui="{ title: 'font-medium', description: 'text-toned' }"
-          close
-          @update:open="reset"
+          size="xs"
+          class="rounded-full font-normal"
+          :disabled="asking"
+          @click="useExample(example)"
+        />
+      </div>
+
+      <UAlert
+        v-if="why"
+        color="neutral"
+        variant="soft"
+        icon="i-lucide-sparkles"
+        :title="why"
+        description="The sentence above reflects that. Adjust it, or open the full list of requirements."
+        :ui="{ title: 'font-medium', description: 'text-toned' }"
+        class="mt-6"
+        close
+        @update:open="reset"
+      />
+    </UContainer>
+
+    <UContainer
+      v-if="plain && sort === 'match'"
+      class="pb-24"
+    >
+      <HomeLandscape :tools="tools" />
+    </UContainer>
+
+    <UContainer
+      id="index"
+      class="pb-24 scroll-mt-20"
+    >
+      <template v-if="matches.length && (exact.length || close.length || !count)">
+        <HomeFeatured
+          v-if="featured"
+          :tool="featured.tool"
+          :match="featured.match"
+          class="mb-6"
         />
 
-        <template v-if="matches.length && (exact.length || close.length || !count)">
-          <!-- Two rows of the three-column grid are in view on load; the rest stays lazy. -->
-          <ToolMatchList
-            v-for="(group, index) in grouped"
-            :key="group.key"
-            :title="group.title"
-            :description="group.description"
-            :items="group.items"
-            :eager="index === 0 ? 6 : 0"
-          />
-        </template>
+        <section
+          v-for="(group, groupIndex) in grouped"
+          :key="group.key"
+          :aria-label="group.title ?? 'Results'"
+          class="mb-16 last:mb-0"
+        >
+          <div
+            v-if="group.title"
+            class="flex flex-wrap items-end justify-between gap-4 mb-6"
+          >
+            <div>
+              <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.04em] text-highlighted">
+                {{ group.title }} <span class="text-dimmed tabular-nums">{{ group.items.length }}</span>
+              </h2>
+              <p
+                v-if="group.description"
+                class="mt-1 text-toned"
+              >
+                {{ group.description }}
+              </p>
+            </div>
+            <ULink
+              v-if="group.to"
+              :to="group.to"
+              class="eyebrow text-muted hover:text-highlighted"
+            >
+              About this layer →
+            </ULink>
+          </div>
+          <div class="border-b border-default">
+            <!-- The first rows are in view on load; the rest of the logos stay lazy. -->
+            <ToolRow
+              v-for="(item, index) in group.items"
+              :key="item.tool.slug"
+              :tool="item.tool"
+              :match="count ? item.match : undefined"
+              :rank="group.start + index"
+              :eager="groupIndex === 0 && index < 4"
+            />
+          </div>
+        </section>
+      </template>
 
-        <UEmpty
-          v-else
-          icon="i-lucide-search-x"
-          :title="emptyState.title"
-          :description="emptyState.description"
-          :actions="[
-            ...emptyState.actions,
-            { label: 'Add a missing tool', color: 'neutral', variant: 'ghost', icon: 'i-lucide-plus', to: issueUrl('tool'), target: '_blank' }
-          ]"
-        />
-      </UPageBody>
-    </UPage>
+      <UEmpty
+        v-else
+        icon="i-lucide-search-x"
+        :title="emptyState.title"
+        :description="emptyState.description"
+        :actions="[
+          ...emptyState.actions,
+          { label: 'Add a missing tool', color: 'neutral', variant: 'ghost', icon: 'i-lucide-plus', to: issueUrl('tool'), target: '_blank' }
+        ]"
+      />
+    </UContainer>
+
+    <UContainer
+      v-if="plain"
+      class="py-24 sm:py-32 border-t border-default"
+    >
+      <HomeReceipts :tools="tools" />
+    </UContainer>
 
     <USlideover
       v-model:open="open"
@@ -342,5 +421,5 @@ const emptyState = computed(() => {
         />
       </template>
     </USlideover>
-  </UContainer>
+  </div>
 </template>

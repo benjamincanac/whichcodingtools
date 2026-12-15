@@ -37,45 +37,42 @@ defineOgImage('ToolSatori', {
 
 <template>
   <UContainer>
-    <UPage>
-      <UPageHeader
-        title="Compare"
-        description="Pick up to four tools. Every cell comes from the YAML in the repo, with the date the pricing was last checked on the last row."
-      >
-        <template #title>
-          Compare
-          <UButton
-            v-if="pairUrl"
-            :to="pairUrl"
-            icon="i-lucide-link"
-            color="neutral"
-            variant="ghost"
-            class="rounded-full"
-          />
-        </template>
-
-        <template #links>
-          <ComparePicker
-            v-model="selected"
-            :tools="tools"
-            :max="MAX"
-          />
-        </template>
-      </UPageHeader>
-
-      <UPageBody>
-        <CompareTable
-          v-if="picked.length"
-          :tools="picked"
-          :by-slug="bySlug"
+    <PageHero
+      eyebrow="Compare"
+      :title="picked.length > 1 ? picked.map(t => t.name).join(' vs ') : 'Compare'"
+      description="Pick up to four tools. Every cell comes from the YAML in the repo, with the date the pricing was last checked under each name."
+      :size="picked.length > 2 ? 'md' : 'lg'"
+    >
+      <template #links>
+        <ComparePicker
+          v-model="selected"
+          :tools="tools"
+          :max="MAX"
         />
-        <UEmpty
-          v-else
-          icon="i-lucide-columns-3"
-          title="Nothing to compare yet"
-          description="Add two or more tools above, or open a comparison from a tool page."
+        <UButton
+          v-if="pairUrl"
+          :to="pairUrl"
+          label="Link to this pair"
+          icon="i-lucide-link"
+          color="neutral"
+          variant="ghost"
+          class="rounded-full"
         />
-      </UPageBody>
-    </UPage>
+      </template>
+    </PageHero>
+
+    <div class="pb-24">
+      <CompareTable
+        v-if="picked.length"
+        :tools="picked"
+        :by-slug="bySlug"
+      />
+      <UEmpty
+        v-else
+        icon="i-lucide-columns-3"
+        title="Nothing to compare yet"
+        description="Add two or more tools above, or open a comparison from a tool page."
+      />
+    </div>
   </UContainer>
 </template>

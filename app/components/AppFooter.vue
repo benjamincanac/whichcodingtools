@@ -6,31 +6,35 @@ const dataUrl = `https://github.com/${site.repo}/tree/main/content/tools`
 </script>
 
 <template>
-  <UFooter>
-    <template #left>
-      <p class="text-sm text-muted">
-        © {{ year }} {{ site.name }}
+  <footer class="border-t border-default">
+    <UContainer class="overflow-hidden">
+      <p
+        aria-hidden="true"
+        class="pt-10 pb-6 text-[clamp(3rem,11.6vw,11rem)] font-medium tracking-[-0.06em] leading-none whitespace-nowrap text-highlighted select-none"
+      >
+        {{ site.name.replace(/\.tools$/, '') }}<span class="text-(--accent-text)">.tools</span>
       </p>
-    </template>
-
-    <p class="text-sm text-muted text-center text-pretty">
-      Prices read off vendor pages on the date shown. <ULink
-        :to="dataUrl"
-        target="_blank"
-        class="text-highlighted underline underline-offset-4"
-      >No affiliate links, data on GitHub.</ULink>
-    </p>
-
-    <template #right>
-      <UButton
-        icon="i-simple-icons-vercel"
-        label="Deployed on Vercel"
-        to="https://vercel.com"
-        target="_blank"
-        color="neutral"
-        variant="outline"
-        size="sm"
-      />
-    </template>
-  </UFooter>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-10 eyebrow text-muted">
+        <p>© {{ year }} {{ site.name }}</p>
+        <p class="sm:flex-1 text-pretty">
+          Prices read off vendor pages on the date shown. <ULink
+            :to="dataUrl"
+            target="_blank"
+            class="text-highlighted underline underline-offset-4"
+          >No affiliate links, data on GitHub.</ULink>
+        </p>
+        <ULink
+          to="https://vercel.com"
+          target="_blank"
+          class="flex items-center gap-2 hover:text-highlighted"
+        >
+          <UIcon
+            name="i-simple-icons-vercel"
+            class="size-3.5"
+          />
+          Deployed on Vercel
+        </ULink>
+      </div>
+    </UContainer>
+  </footer>
 </template>

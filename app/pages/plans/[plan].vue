@@ -38,46 +38,51 @@ defineOgImage('ToolSatori', {
 
 <template>
   <UContainer>
-    <UPage>
-      <UPageHeader
-        :title="planPageTitle(plan)"
-        :description="PLAN_INTROS[plan.value as Plan]"
-        :links="[{ label: 'Open in the finder', to: `/?plans=${plan.value}`, icon: 'i-lucide-sliders-horizontal', color: 'neutral', variant: 'solid' }]"
-      />
-
-      <UPageBody>
-        <section
-          v-for="group in groups"
-          :key="group.key"
-          class="flex flex-col gap-4"
-        >
-          <div>
-            <h2 class="text-base font-medium tracking-tight text-highlighted">
-              {{ group.title }}
-              <span class="text-muted font-normal">({{ group.items.length }})</span>
-            </h2>
-            <p class="text-sm text-muted">
-              {{ group.description }}
-            </p>
-          </div>
-
-          <UPageGrid class="gap-4">
-            <ToolCard
-              v-for="{ tool, match } in group.items"
-              :key="tool.slug"
-              :tool="tool"
-              :match="match"
-            />
-          </UPageGrid>
-        </section>
-
-        <UEmpty
-          v-if="!groups.length"
-          icon="i-lucide-wallet"
-          title="Nothing in the directory uses this plan yet"
-          :description="`No tool lists ${plan.label} as a plan it is part of or signs in with.`"
+    <PageHero
+      eyebrow="I already pay for"
+      :title="planPageTitle(plan)"
+      :description="PLAN_INTROS[plan.value as Plan]"
+      size="md"
+    >
+      <template #links>
+        <UButton
+          label="Open in the finder"
+          :to="`/?plans=${plan.value}`"
+          icon="i-lucide-sliders-horizontal"
+          color="neutral"
+          size="lg"
+          class="rounded-full"
         />
-      </UPageBody>
-    </UPage>
+      </template>
+    </PageHero>
+
+    <div class="flex flex-col gap-24 pb-24">
+      <PageSection
+        v-for="(group, groupIndex) in groups"
+        :key="group.key"
+        :index="groupIndex + 1"
+        :label="`${group.items.length} tools`"
+        :title="group.title"
+        :description="group.description"
+      >
+        <div class="border-b border-default">
+          <ToolRow
+            v-for="({ tool, match }, index) in group.items"
+            :key="tool.slug"
+            :tool="tool"
+            :match="match"
+            :rank="index + 1"
+            :eager="groupIndex === 0 && index < 4"
+          />
+        </div>
+      </PageSection>
+
+      <UEmpty
+        v-if="!groups.length"
+        icon="i-lucide-wallet"
+        title="Nothing in the directory uses this plan yet"
+        :description="`No tool lists ${plan.label} as a plan it is part of or signs in with.`"
+      />
+    </div>
   </UContainer>
 </template>
