@@ -444,17 +444,18 @@ async function pinned() {
   if (dispatcher === undefined) {
     try {
       await fetch('data:,')
-      // Node 26 keeps the real Agent under `.2` and leaves a Dispatcher1Wrapper under `.1`, whose
-      // constructor takes no connect options. Older Nodes only have `.1`, and it is the Agent.
+      // Node 26 keeps the real dispatcher under `.2` and leaves a Dispatcher1Wrapper under `.1`,
+      // whose constructor takes no connect options. Older Nodes only have `.1`. The class is an
+      // Agent, or an EnvHttpProxyAgent when a proxy is configured, and both take `connect`.
       const Agent = [2, 1]
         .map(n => globalThis[Symbol.for(`undici.globalDispatcher.${n}`)]?.constructor)
-        .find(c => c?.name === 'Agent')
+        .find(c => typeof c?.prototype?.dispatch === 'function' && c.name !== 'Dispatcher1Wrapper')
       dispatcher = Agent ? new Agent({ connect: { lookup: pinnedLookup } }) : null
     } catch {
       dispatcher = null
     }
   }
-  if (dispatcher === null) throw new Error('the connection lookup cannot be pinned on this Node')
+  if (dispatcher === null) throw new Error(`the connection lookup cannot be pinned on Node ${process.version}`)
   return dispatcher
 }
 

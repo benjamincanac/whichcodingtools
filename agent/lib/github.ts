@@ -78,8 +78,12 @@ export async function githubApi<T>(method: 'GET' | 'POST' | 'PATCH', path: strin
   return res.json() as Promise<T>
 }
 
-/** GraphQL answers 200 with an `errors` array, so a failed query is not a failed request. */
-async function githubGraphql<T>(query: string, variables: Record<string, unknown>): Promise<T> {
+/**
+ * GraphQL answers 200 with an `errors` array, so a failed query is not a failed request. Error
+ * types in `ignore` are answers instead, like NOT_FOUND on a repository that is gone, which
+ * leaves its field null next to the ones that resolved.
+ */
+async function githubGraphql<T>(query: string, variables: Record<string, unknown>, ignore: string[] = []): Promise<T> {
   const res = await fetch('https://api.github.com/graphql', {
     method: 'POST',
     headers: {
@@ -91,9 +95,10 @@ async function githubGraphql<T>(query: string, variables: Record<string, unknown
     body: JSON.stringify({ query, variables })
   })
   if (!res.ok) throw new Error(`GitHub GraphQL failed: ${res.status} ${await res.text()}`)
-  const payload = await res.json() as { data?: T, errors?: { message: string }[] }
-  if (payload.errors?.length) {
-    throw new Error(`GitHub GraphQL failed: ${payload.errors.map(e => e.message).join('; ')}`)
+  const payload = await res.json() as { data?: T, errors?: { message: string, type?: string }[] }
+  const errors = (payload.errors ?? []).filter(e => !e.type || !ignore.includes(e.type))
+  if (errors.length) {
+    throw new Error(`GitHub GraphQL failed: ${errors.map(e => e.message).join('; ')}`)
   }
   if (!payload.data) throw new Error('GitHub GraphQL returned no data.')
   return payload.data
@@ -271,7 +276,7 @@ export async function repoActivity(repos: string[]) {
   const params = pairs.map((_, i) => `$o${i}: String!, $n${i}: String!`).join(', ')
   const fields = pairs.map((_, i) => `r${i}: repository(owner: $o${i}, name: $n${i}) { nameWithOwner isArchived archivedAt pushedAt latestRelease { tagName publishedAt } }`).join('\n')
   const variables = Object.fromEntries(pairs.flatMap(([owner, name], i) => [[`o${i}`, owner], [`n${i}`, name]]))
-  const data = await githubGraphqlPartial<Record<string, RepoActivityNode | null>>(`query(${params}) {\n${fields}\n}`, variables)
+  const data = await githubGraphql<Record<string, RepoActivityNode | null>>(`query(${params}) {\n${fields}\n}`, variables, ['NOT_FOUND'])
   return repos.map((repo, i) => {
     const node = data[`r${i}`]
     if (!node) return { repo, found: false as const }
@@ -285,29 +290,6 @@ export async function repoActivity(repos: string[]) {
       latest_release: node.latestRelease ? { tag: node.latestRelease.tagName, published_at: node.latestRelease.publishedAt?.slice(0, 10) ?? null } : null
     }
   })
-}
-
-/**
- * GraphQL where a missing repository is an answer: it comes back as a null field next to a
- * NOT_FOUND error, and only errors of any other kind fail the call.
- */
-async function githubGraphqlPartial<T>(query: string, variables: Record<string, unknown>): Promise<T> {
-  const res = await fetch('https://api.github.com/graphql', {
-    method: 'POST',
-    headers: {
-      'Accept': 'application/vnd.github+json',
-      'Authorization': `Bearer ${await githubToken()}`,
-      'Content-Type': 'application/json',
-      'User-Agent': 'whichcodingtools-agent'
-    },
-    body: JSON.stringify({ query, variables })
-  })
-  if (!res.ok) throw new Error(`GitHub GraphQL failed: ${res.status} ${await res.text()}`)
-  const payload = await res.json() as { data?: T, errors?: { message: string, type?: string }[] }
-  const fatal = (payload.errors ?? []).filter(e => e.type !== 'NOT_FOUND')
-  if (fatal.length) throw new Error(`GitHub GraphQL failed: ${fatal.map(e => e.message).join('; ')}`)
-  if (!payload.data) throw new Error('GitHub GraphQL returned no data.')
-  return payload.data
 }
 
 /** The only ref namespace the agent can move, and the only paths it can write. */
