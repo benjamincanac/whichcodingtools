@@ -1,8 +1,8 @@
 slug: coderabbit
 name: CodeRabbit
 description: Reviews pull requests on GitHub, GitLab, Bitbucket and Azure DevOps, with a CLI and a VS Code extension for pre-commit review. Public repositories are reviewed at no charge.
-layer: cloud
-secondary_layers: [extension]
+layer: review
+secondary_layers: [extension, cloud]
 vendor: CodeRabbit
 homepage: https://www.coderabbit.ai
 links:
@@ -10,7 +10,7 @@ links:
   pricing: https://www.coderabbit.ai/pricing
 icon: i-simple-icons-coderabbit
 platforms: [web, macos, linux, windows]
-hosts: [vscode]
+hosts: [vscode, jetbrains]
 install:
   - method: download
     url: https://marketplace.visualstudio.com/items?itemName=CodeRabbit.coderabbit-vscode
@@ -112,7 +112,7 @@ sources:
     verified_at: 2026-11-20
     covers: [models, pricing]
   - url: https://docs.coderabbit.ai
-    verified_at: 2026-10-29
+    verified_at: 2026-12-15
     covers: [platforms, general]
   - url: https://docs.coderabbit.ai/overview/ide-cli-review.md
     verified_at: 2026-10-29

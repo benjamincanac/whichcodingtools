@@ -16,6 +16,7 @@ export const LAYERS = [
   { value: 'app', label: 'Desktop app', description: 'A first-party app that bundles an agent' },
   { value: 'orchestrator', label: 'Orchestrator', description: 'Runs several agents side by side' },
   { value: 'cloud', label: 'Cloud agent', description: 'Works on your repo from a hosted sandbox' },
+  { value: 'review', label: 'Code reviewer', description: 'Reviews pull requests and diffs before they merge' },
   { value: 'app-builder', label: 'App builder', description: 'Prompt-to-app products, adjacent to coding tools' }
 ] as const satisfies readonly EnumOption[]
 

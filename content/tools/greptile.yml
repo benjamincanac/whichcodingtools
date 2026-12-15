@@ -1,7 +1,7 @@
 slug: greptile
 name: Greptile
 description: Reviews pull requests on GitHub and GitLab with parallel scoped agents and a repo graph for context. A CLI reviews locally, enterprises can self-host.
-layer: cloud
+layer: review
 vendor: Greptile
 homepage: https://www.greptile.com
 links:
@@ -67,7 +67,7 @@ sources:
     verified_at: 2026-11-17
     covers: [pricing]
   - url: https://www.greptile.com
-    verified_at: 2026-08-24
+    verified_at: 2026-12-15
     covers: [general, features]
   - url: https://www.greptile.com/docs/introduction
     verified_at: 2026-08-24
