@@ -7,6 +7,26 @@ description: The data rules of content/tools (schema fields, what counts as open
 
 Everything on the site comes from `content/tools/*.yml`, validated by `shared/schema.ts` and `pnpm validate`. Read `CONTRIBUTING.md` in the repo for the human version; this is the operational summary.
 
+## What belongs
+
+A file is for a product a person installs or buys to write code, sitting in one of the layers in `shared/enums.ts`, shipping today, with a vendor page of its own. Check a tool against this before drafting its file, whoever asked for it: an issue form, a mention, a pull request or the discovery pass.
+
+Out:
+
+- libraries, SDKs, frameworks and MCP servers. Something you import is not something you buy.
+- model APIs, inference providers and local model runners. LM Studio and Ollama are where a tool's models come from, which `models.local` and `models.providers` already record.
+- general purpose agents whose own page leads with something other than code. Manus and Grok Bot can write code in their cloud computer the way a chat app can, and were removed on 2026-12-15 for it.
+- companions that watch, notify about or skin another tool's sessions and launch none themselves. A menu bar status display for Claude Code is not an orchestrator, and no other layer fits it either.
+- prompt collections, config repos, awesome lists, benchmarks and leaderboards.
+- an announcement with a waitlist and nothing to install today.
+- a repository nobody has pushed to in six months and no release in that time, or a homepage that is a parked domain or frozen on models two generations old. `github__repo_activity` answers the first in one call.
+- a project with no sign of users yet: a few hundred stars at most, a homepage written in its own jargon, and no mention anywhere but its own pages. It comes back when it grows.
+- a vendor's second surface that belongs in an existing file's `secondary_layers` instead of a file of its own, see the rule below.
+
+A fork is a tool when it ships as its own product with its own pricing, and is not one when it is a patch set with a README. Roo Code came out of Cline and had a file.
+
+The `layer` is what the product does for the person, not where it runs. A bot that comments on pull requests is `review` even though it runs hosted, and one that writes the change is `cloud`.
+
 ## Fields that trip people up
 
 - `license.kind` is `open-source` only for OSI licenses. Elastic, BSL, SSPL and friends are `source-available`. `spdx` is a valid SPDX expression or the word `proprietary`. When the notes mention a public repo, set `license.repo` too: the license section links a repo from that field alone, so notes that point at one it does not link contradict the page they render on.

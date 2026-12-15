@@ -217,7 +217,7 @@ describe('page-text.mjs', () => {
   it('exits 5 and requests nothing when the connection lookup cannot be pinned', async () => {
     // Hides the dispatcher `fetch` installs, which is where the script reads undici's Agent from.
     const hidden = join(dir, 'no-agent.mjs')
-    await writeFile(hidden, `const real = Symbol.for\nSymbol.for = key => key === 'undici.globalDispatcher.1' ? Symbol('hidden') : real(key)\n`)
+    await writeFile(hidden, `const real = Symbol.for\nSymbol.for = key => key.startsWith('undici.globalDispatcher.') ? Symbol('hidden') : real(key)\n`)
     const unpinned = { ...env, NODE_OPTIONS: `${env.NODE_OPTIONS} --import=${hidden}` }
     const before = hits.length
     const res = await run(PAGE_TEXT, ['http://ok.example/pricing'], { env: unpinned })
@@ -227,6 +227,22 @@ describe('page-text.mjs', () => {
     expect(hits.length).toBe(before)
     // A capture a browser made needs no connection, so it still goes through.
     expect((await run(PAGE_TEXT, ['--stdin', 'http://ok.example/pricing'], { env: unpinned, input: 'Pro $20' })).code).toBe(0)
+  })
+
+  it('pins the lookup on a Node whose `.1` dispatcher is not an Agent', async () => {
+    // Node 26 leaves a Dispatcher1Wrapper under `.1` and keeps the Agent under `.2`.
+    const wrapped = join(dir, 'wrapped-agent.mjs')
+    await writeFile(wrapped, `await fetch('data:,')\nglobalThis[Symbol.for('undici.globalDispatcher.1')] = new (class Dispatcher1Wrapper {})()\n`)
+    const res = await run(PAGE_TEXT, ['http://ok.example/pricing'], { env: { ...env, NODE_OPTIONS: `${env.NODE_OPTIONS} --import=${wrapped}` } })
+    expect(res.code).toBe(0)
+  })
+
+  it('pins the lookup when a proxy makes the dispatcher an EnvHttpProxyAgent', async () => {
+    // NODE_USE_ENV_PROXY with HTTP_PROXY installs an EnvHttpProxyAgent instead of a plain Agent.
+    const proxied = join(dir, 'proxied-agent.mjs')
+    await writeFile(proxied, `await fetch('data:,')\nconst Real = globalThis[Symbol.for('undici.globalDispatcher.2')].constructor\nconst agent = new (class EnvHttpProxyAgent extends Real {})()\nglobalThis[Symbol.for('undici.globalDispatcher.2')] = agent\nglobalThis[Symbol.for('undici.globalDispatcher.1')] = new (class Dispatcher1Wrapper {})()\n`)
+    const res = await run(PAGE_TEXT, ['http://ok.example/pricing'], { env: { ...env, NODE_OPTIONS: `${env.NODE_OPTIONS} --import=${proxied}` } })
+    expect(res.code).toBe(0)
   })
 
   it('reports a page that refuses as unreadable and suggests no other way in', async () => {

@@ -1,6 +1,6 @@
 slug: junie-cli
 name: Junie CLI
-description: An AI coding agent by JetBrains that ships code from your terminal, IDE, or CI/CD pipeline, powered by any LLM you choose.
+description: JetBrains' terminal coding agent, the same Junie that runs in Air. Also runs in GitHub Actions and GitLab CI, on a JetBrains account or your own key.
 layer: harness
 secondary_layers: [cloud]
 vendor: JetBrains
@@ -38,8 +38,8 @@ sources:
     verified_at: 2026-08-24
     covers: [platforms, license, general]
   - url: https://junie.jetbrains.com
-    verified_at: 2026-11-12
-    covers: [pricing, features]
+    verified_at: 2026-12-15
+    covers: [pricing, features, general]
   - url: https://junie.jetbrains.com/docs/junie-cli.html
     verified_at: 2026-08-24
     covers: [features, models, platforms]

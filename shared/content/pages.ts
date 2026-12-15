@@ -14,6 +14,7 @@ export const LAYER_INTROS: Record<Layer, string> = {
   'app': 'First-party desktop apps bundle a vendor\'s own agent with a GUI: side by side sessions, visual diffs, scheduled tasks. They reuse the subscription the agent already needs, so they rarely add a bill.',
   'orchestrator': 'Orchestrators sit on top of terminal agents and run several at once, usually one git worktree per task. Most of them reuse the login of the agent they run, which is why "what does this cost on top of my Claude plan" is so often zero.',
   'cloud': 'Cloud agents work on your repository from a hosted sandbox, triggered from a ticket, a chat message or a web app. They bill by compute units or tasks rather than by seat, and the platform is the browser.',
+  'review': 'Code reviewers read a pull request or a local diff and comment on it instead of writing the change. Most connect to GitHub or GitLab as an app, and many add a CLI or an editor extension to review before you push.',
   'app-builder': 'App builders turn a prompt into a deployed app. They are adjacent to coding tools rather than part of the set, included here because people compare them, with pricing that is almost always credit based.'
 }
 

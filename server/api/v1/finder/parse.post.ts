@@ -22,7 +22,7 @@ Only fill a field when the sentence says so. Never guess what they did not menti
 
 "Where you work" values (layer):
 ${options(LAYERS)}
-Mapping hints: terminal, CLI, shell, tmux mean harness. IDE, editor, VS Code fork mean editor. "inside VS Code" or "plugin for JetBrains" mean extension plus the host. "run several agents", "parallel", "worktrees per task", "control plane" mean orchestrator. "in the browser", "from a ticket", "from Slack", "hosted" mean cloud. "build an app from a prompt" means app-builder.
+Mapping hints: terminal, CLI, shell, tmux mean harness. IDE, editor, VS Code fork mean editor. "inside VS Code" or "plugin for JetBrains" mean extension plus the host. "run several agents", "parallel", "worktrees per task", "control plane" mean orchestrator. "in the browser", "from a ticket", "from Slack", "hosted" mean cloud. "review my PRs", "code review bot", "review pull requests" mean review. "build an app from a prompt" means app-builder.
 
 Hosts:
 ${options(HOSTS)}

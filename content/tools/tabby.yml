@@ -1,12 +1,11 @@
 slug: tabby
 name: Tabby
-description: Self-hosted open source code completion server with VS Code, JetBrains and Vim extensions. Runs local models or any OpenAI compatible endpoint.
+description: Self-hosted open source code completion server with VS Code, JetBrains and Vim extensions. TabbyML archived the repository in December 2026.
 layer: extension
 vendor: TabbyML
 homepage: https://www.tabbyml.com
 links:
   docs: https://tabby.tabbyml.com/docs/welcome/
-  pricing: https://www.tabbyml.com/pricing
   repo: https://github.com/TabbyML/tabby
   x: https://twitter.com/Tabby_ML
 platforms: [macos, windows, linux]
@@ -34,28 +33,13 @@ pricing:
       price: 0
       audience: individual
       limits:
-        - Up to 5 users, local deployment, completion, Answer Engine and inline chat
-    - id: team
-      name: Team
-      price: 19
-      audience: team
-      limits:
-        - Up to 50 users, usage reports, analytics, IDE telemetry policy enforcement
-    - id: enterprise
-      name: Enterprise
-      price: null
-      contact_sales: true
-      audience: enterprise
-      limits:
-        - Unlimited seats, customized deployment, group management, dedicated support
-  notes: The pricing page also lists annual Cloud tiers and usage pricing for Pochi, TabbyML's separate coding agent, which is not this entry. Tabby core has been quiet since mid 2026 while Pochi gets the activity.
-status: active
+        - Self-hosted from the archived Apache-2.0 repository, your own models
+  notes: The pricing page at tabbyml.com/pricing returned 404 on 2026-12-15 and the homepage now sells agent improvement work instead. Neither page lists the Team and Enterprise plans any more.
+status: sunset
+sunset_at: 2026-12-09
 sources:
-  - url: https://www.tabbyml.com/pricing
-    verified_at: 2026-10-29
-    covers: [pricing]
   - url: https://www.tabbyml.com
-    verified_at: 2026-08-24
+    verified_at: 2026-12-15
     covers: [general]
   - url: https://tabby.tabbyml.com/docs/welcome/
     verified_at: 2026-08-24
@@ -64,5 +48,5 @@ sources:
     verified_at: 2026-08-24
     covers: [models]
   - url: https://github.com/TabbyML/tabby
-    verified_at: 2026-08-24
-    covers: [license, features, general]
+    verified_at: 2026-12-15
+    covers: [pricing, license, features, general]

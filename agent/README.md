@@ -58,6 +58,7 @@ agent/
   skills/pr-review/SKILL.md         a person's data pull request, read against the vendor pages it cites
   tools/github__find_related.ts     search issues and PRs, open and closed (dedupe)
   tools/github__list_open.ts        everything currently open, for a stocktake rather than a lookup
+  tools/github__repo_activity.ts    archive state, last push and latest release of tool repositories
   tools/github__read_thread.ts      the discussion on one issue or PR, fenced as data
   tools/github__comment.ts          say something in a thread without closing it
   tools/github__push_files.ts       the only write path out of the sandbox
@@ -98,7 +99,7 @@ A snapshot is only ever written by `page-text.mjs`, either from a fetch or with 
 
 ## What the weekly discovery does
 
-Every other pass reads `content/tools`. This one reads what is not in it, because a tool nobody reports is a tool the directory does not have. On Tuesdays the agent builds the set already covered (slugs, names, vendors, `aliases` and homepage domains, sunset files included), then looks in seven places: the compatibility lists of the tools that already run other tools, the ACP Agent Registry, the coding agents guide and the opted-in apps leaderboard of Vercel's AI Gateway, Show HN through the Algolia API for the last eight days, GitHub repositories tagged `coding-agent` in the last month, and `web_search` for what none of those can see. Candidates go through the scope rules in `skills/discovery/SKILL.md` (something you install or buy, in one of the seven layers, shipping today), get verified against their own homepage with `page-text.mjs`, and are deduped with `github__find_related` on the name and on the domain, closed threads included, so a candidate someone already turned down does not come back every week.
+Every other pass reads `content/tools`. This one reads what is not in it, because a tool nobody reports is a tool the directory does not have. On Tuesdays the agent builds the set already covered (slugs, names, vendors, `aliases` and homepage domains, sunset files included), then looks in seven places: the compatibility lists of the tools that already run other tools, the ACP Agent Registry, the coding agents guide and the opted-in apps leaderboard of Vercel's AI Gateway, Show HN through the Algolia API for the last eight days, GitHub repositories tagged `coding-agent` in the last month, and `web_search` for what none of those can see. Candidates go through the scope rules in `skills/contributing/SKILL.md` (something you install or buy to write code, in one of the layers in `shared/enums.ts`, shipping today), get verified against their own homepage with `page-text.mjs`, and are deduped with `github__find_related` on the name and on the domain, closed threads included, so a candidate someone already turned down does not come back every week.
 
 It files at most one, as `[Tool] <name>` with the `tool` label and the body the "Add a tool" form produces. That is exactly what a person filing that form produces, so the first responder starts on it as soon as it exists and what lands for review is a pull request rather than a queue entry. One a week, because each one costs a review.
 

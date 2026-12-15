@@ -26,6 +26,7 @@ body:
         - Desktop app (app)
         - Orchestrator (orchestrator)
         - Cloud agent (cloud)
+        - Code reviewer (review)
         - App builder (app-builder)
   - type: input
     id: pricing

@@ -17,6 +17,7 @@ Look for, with the 2026-09-01 case as calibration for each:
 - The same vendor plan priced in two files with no `mirrors` linking them, so the copies can drift silently. jules and google-antigravity both carried Google AI Pro and Ultra tiers unlinked.
 - A capability a file asserts in its own description, notes or tier limits that maps to a `features` value the file does not carry, and the reverse, a listed feature the file's own text contradicts. kimi-code sold "15 scheduled tasks" in a tier limit without `scheduled-tasks`.
 - The same plan unlock encoded differently across `models.plans`, `pricing.bundled_with` and wrap `uses_subscription`. grok-bot described SuperGrok unlocking it in three places and listed only the `cursor` plan.
+- A tool that falls outside "What belongs" in `contributing`, or whose `layer` names where it runs rather than what it does. A file can predate a rule, and nothing else ever reads the corpus against the list. Manus, Grok Bot and LM Studio sat in it for months, and three pull request review bots sat under `cloud` next to agents that write the change.
 - Structural mismatches a single file shows on its own: a host that duplicates an ACP wrap where peers keep them apart, `status: sunset` without `successor` when the file names one, a wrap pointing at a parent product when the wrapped surface has its own entry.
 
 A difference two files justify in their own notes is not drift. When a file says why it diverges, believe it.
