@@ -133,7 +133,7 @@ const tokenClass = 'inline-flex items-baseline gap-[0.08em] text-highlighted und
       </button>
     </UDropdownMenu><span
       aria-hidden="true"
-      class="inline-block w-[0.42em] h-[0.78em] ms-[0.08em] align-[-0.04em] bg-(--accent) motion-safe:animate-[blink_1.1s_steps(1)_infinite]"
+      class="inline-block w-[0.42em] h-[0.71em] ms-[0.1em] align-baseline bg-(--accent) motion-safe:animate-[blink_1.1s_steps(1)_infinite]"
     />
   </p>
 </template>

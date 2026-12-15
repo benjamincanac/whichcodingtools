@@ -214,7 +214,7 @@ const emptyState = computed(() => {
       />
 
       <div class="flex flex-wrap items-end gap-x-6 gap-y-4 mt-10 sm:mt-12">
-        <span class="text-7xl sm:text-8xl lg:text-9xl font-medium tracking-[-0.06em] leading-[0.8] text-(--accent-text) tabular-nums">{{ total }}</span>
+        <span class="text-6xl sm:text-7xl lg:text-8xl font-medium tracking-[-0.06em] leading-[0.8] text-(--accent-text) tabular-nums">{{ total }}</span>
         <p class="max-w-sm mb-1 text-lg leading-snug text-toned text-pretty">
           {{ summary }}
           <ULink
