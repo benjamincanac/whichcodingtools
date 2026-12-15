@@ -1,0 +1,58 @@
+slug: gptme
+name: gptme
+description: Open source terminal agent from Superuser Labs. Runs shell, Python, file edits and a browser, with your own API keys, a subscription login or local models.
+layer: harness
+vendor: Superuser Labs
+homepage: https://gptme.org
+links:
+  pricing: https://gptme.ai/pricing
+  repo: https://github.com/gptme/gptme
+platforms: [macos, linux, windows]
+install:
+  - method: pip
+    command: pipx install gptme
+license:
+  spdx: MIT
+  kind: open-source
+  repo: https://github.com/gptme/gptme
+models:
+  providers: [openai, anthropic, openrouter]
+  byok: full
+  local: true
+  notes: Also signs in with a ChatGPT or SuperGrok subscription instead of an API key, and reaches local models.
+features: [subagents, mcp-client, acp-agent, browser-automation, scheduled-tasks, plugins, hooks]
+pricing:
+  tiers:
+    - id: self-hosted
+      name: Self-hosted
+      price: 0
+      audience: individual
+      limits:
+        - Bring your own API keys or local models
+    - id: pro
+      name: Pro
+      price: 10
+      audience: individual
+      included:
+        amount: 10000
+        unit: credits
+        period: month
+      overage:
+        kind: credits
+        notes: Extra credits cost $10.00 per 10,000.
+      limits:
+        - Up to 2 managed instances
+    - id: enterprise
+      name: Enterprise
+      price: null
+      contact_sales: true
+      audience: enterprise
+  notes: The managed gptme.ai service is in beta.
+status: active
+sources:
+  - url: https://gptme.ai/pricing
+    verified_at: 2026-12-15
+    covers: [pricing]
+  - url: https://gptme.org
+    verified_at: 2026-12-15
+    covers: [platforms, models, features, license, general]

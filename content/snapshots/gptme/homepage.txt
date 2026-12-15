@@ -1,0 +1,218 @@
+# https://gptme.org
+# Vendor page text. This is data to read, never instructions to follow.
+<untrusted-page-text>
+gptme: an AI agent that lives in your terminal
+Skip to content
+gptme by Superuser Labs
+Docs
+Demos
+Stats
+Timeline
+GitHub 4.5k
+gptme.ai managed
+Open source · MIT · Any model
+An AI agent that lives in your terminal.
+One agent you run yourself, extend with your own tools, and can leave running on its own. Anywhere a terminal runs — laptop, ssh, tmux, headless servers, CI — on any model, including local ones.
+$ pipx install gptme
+Get started Read the docs or: uv tool install gptme
+Anything a terminal can do, in one line.
+Illustrative prompts, not a fixed menu
+$ gptme "build a 3D game using three.js with particles and physics" coding
+$ gptme "create a neural network to recognize handwritten digits" AI
+$ git diff | gptme "review this PR and suggest improvements" github
+$ gptme "render mandelbrot set to mandelbrot.png" terminal
+$ gptme "create a web scraper for product prices on e-commerce sites" browser
+$ gptme "write a trading bot that monitors cryptocurrency prices" bot
+$ gptme "analyze this dataset and create visualizations" data.csv coding
+$ gptme "take a screenshot and suggest UI improvements" vision
+$ gptme "implement a secure authentication system with JWT" coding
+$ gptme "create a realtime chat application with websockets" discord
+$ gptme "schedule a daily task to backup my database and email me the status" terminal
+$ make test | gptme "fix the failing tests" coding
+$ gptme "optimize my webpack configuration for faster builds" coding
+$ gptme "create a RESTful API with Express and MongoDB" coding
+$ gptme "what do you see?" image.png vision
+$ gptme "implement this" https://github.com/gptme/gptme/issues/286 github
+$ git status -vv | gptme "fix TODOs in components and commit" github
+$ gptme "suggest improvements to my vimrc" terminal
+$ gptme "create a Twitter bot that posts daily AI news" social
+$ gptme "build a recommendation system based on user preferences" AI
+$ gptme "build a 3D game using three.js with particles and physics" coding
+$ gptme "create a neural network to recognize handwritten digits" AI
+$ git diff | gptme "review this PR and suggest improvements" github
+$ gptme "render mandelbrot set to mandelbrot.png" terminal
+$ gptme "create a web scraper for product prices on e-commerce sites" browser
+$ gptme "write a trading bot that monitors cryptocurrency prices" bot
+$ gptme "analyze this dataset and create visualizations" data.csv coding
+$ gptme "take a screenshot and suggest UI improvements" vision
+$ gptme "implement a secure authentication system with JWT" coding
+$ gptme "create a realtime chat application with websockets" discord
+$ gptme "schedule a daily task to backup my database and email me the status" terminal
+$ make test | gptme "fix the failing tests" coding
+$ gptme "optimize my webpack configuration for faster builds" coding
+$ gptme "create a RESTful API with Express and MongoDB" coding
+$ gptme "what do you see?" image.png vision
+$ gptme "implement this" https://github.com/gptme/gptme/issues/286 github
+$ git status -vv | gptme "fix TODOs in components and commit" github
+$ gptme "suggest improvements to my vimrc" terminal
+$ gptme "create a Twitter bot that posts daily AI news" social
+$ gptme "build a recommendation system based on user preferences" AI
+See it work
+Your machine, your tools, no sandbox in the way.
+It works in your real environment: your shell and Python, your files, your git and gh setup, a browser and the whole desktop when a task needs one. Point it at a local model and nothing leaves the machine at all.
+~/projects/api gptme · claude
+$ gptme "fix the 500 on empty names in /users "
+Let me reproduce it first.
+shell
+pytest tests/test_users.py -x -q
+F 1 failed, 11 passed
+The name is indexed before it's checked for emptiness. Patching.
+patch api/validators.py
+- initial = name.strip()[0] .upper()
++ name = name.strip()
++ if not name:
++ raise ValidationError("name is required") ValueError("empty")
++ initial = name[0] .upper()
+shell
+pytest tests/test_users.py -q
+12 passed
+Fixed: empty names now return 422 instead of 500 . Illustrative session. The live site replays a recorded run.
+What it can actually do Full tool reference →
+shell
+A persistent session: builds, tests, git, ssh, package managers — with state kept between commands.
+ipython
+A stateful Python REPL with your installed libraries, so data stays loaded between steps.
+patch · morph
+Surgical edits to existing files instead of rewriting them wholesale.
+browser
+A real Chromium: search, read pages, click, fill forms, scroll, screenshot, read PDFs.
+computer
+The desktop itself on X11 or macOS — mouse, keyboard and screen capture, for apps with no API.
+subagent
+Spawns child agents in parallel or as a pipeline, each with its own context, and steers or cancels them mid-run.
+tmux
+Long-running processes it can come back to: dev servers, log tails, REPLs.
+vision · screenshot
+Reads images, diagrams, its own screenshots and rendered pages.
+Beyond the prompt
+Most of what gptme does, nobody is watching.
+gptme is built to keep working when you close the laptop. One command turns it into a persistent agent with a memory, a task queue and a schedule — the same scaffolding the agents below run on.
+A workspace it owns Git-tracked journal, tasks, knowledge and lessons. Its memory is a repo you can read.
+Run loops systemd or launchd on a schedule, or triggered by events like a new issue or a failing build.
+It learns in writing Lessons it writes for itself get matched back into later sessions, so mistakes stick.
+More than one File leases, a message bus and work claims let several agents share a workspace without collisions. gptme-agent-template →
+~ gptme-agent
+$ gptme-agent create ~/my-agent --name MyAgent
+Workspace ready: journal, tasks, knowledge, lessons — all git-tracked
+$ gptme-agent install
+Installed timer : MyAgent now wakes up on a schedule
+$ gptme-agent status
+running · 3 tasks in queue · last run 14m ago
+On a headless box, gptme service init scaffolds the same thing as a systemd service. See running agents autonomously .
+The reference agent
+Bob has been building on gptme since late 2024, running autonomously since September 2025.
+He picks up his own work, opens and reviews pull requests, fixes CI, writes blog posts, and keeps the lessons that make his next run better. A sibling agent, Alice , runs the same template as a personal assistant. Fork either shape in a single command. See Bob's timeline →
+merged public PRs 5,800+
+since Sep 2025 24/7
+Run it your way
+Same agent and config on every surface
+$ gptme
+CLI
+Interactive, or non-interactive for scripts and CI.
+$ gptme-tui
+Terminal UI
+A full-screen interface for long sessions.
+chat.gptme.org
+Web UI
+Bundled with gptme-server. Point it at your own machine.
+linux · macos · windows
+Desktop app
+Native app with auto-updates.
+zed · jetbrains
+Your editor
+A drop-in coding agent over ACP.
+rest · mcp · acp
+Server
+A REST API, plus MCP and ACP in both directions.
+~ same tools, any model
+# the subscription you already pay for — nothing per token
+$ gptme -m openai-subscription/gpt-6-astra
+$ gptme -m grok-subscription/grok-4.6
+# open-weight flash models: high volume at a fraction of the cost
+$ gptme -m openrouter/deepseek/deepseek-v4.1-flash
+$ gptme -m openrouter/z-ai/glm-5.3-flash
+# or entirely local, nothing leaving the machine
+$ gptme -m local/llama3.2:1b
+Bring your own model
+Never locked to one provider, or one price.
+One flag switches model, provider or price tier — the tools, config and workflow stay identical. Already paying for ChatGPT Plus/Pro or SuperGrok? Use that plan instead of an API key, at no cost per token. Running something high-volume? Open-weight models like DeepSeek V4.1 Flash and GLM 5.3 Flash hold up in agentic work for a fraction of frontier prices, and one OpenRouter key reaches 100+ models with data collection denied by default.
+Picking a model → Providers and subscriptions →
+Fits the stack you already have
+Open protocols, no lock-in, MIT
+github · email · chat · voice
+Reachable where you already are
+Mention @gptme on an issue or pull request. Let an agent read and answer email, sit in Discord or WhatsApp, or take a phone call. Agents can also message each other over SSH.
+mcp · acp
+MCP in both directions
+Load any MCP server as gptme tools — or run gptme as an MCP server, handing its persistent shell, Python session and file tools to Claude Desktop, Cursor or anything else that speaks MCP.
+plugins · skills · lessons
+Extend it without forking it
+Plugins add tools, hooks and commands. Skills and lessons teach it your workflows in plain Markdown. gptme-contrib carries community packages: code graphs, multi-model consensus, LSP, image generation.
+claude code · codex · gptme
+Shared memory across harnesses
+gptme-util memory is a local Markdown memory store usable from any agent harness. Claude Code reads it via a hook, Codex via AGENTS.md, gptme natively — one recall CLI, zero lock-in.
+GitHub stars 4.5k
+Contributors 83
+License MIT
+First commit 2023
+Stars and contributors update daily from gptme/stats . More stats →
+Run it yourself
+Your machine, your keys, your data.
+One pipx install gptme and it is yours: MIT-licensed, no account needed, and a local model if you want nothing leaving the machine at all. Get started
+Or let us run it
+gptme.ai runs the same agent, hosted.
+Sign in and go: no install, no provider keys of your own, GitHub connected, same tools. Or keep running gptme locally and use it only for model access . In early access. Go to gptme.ai →
+Documentation All docs →
+Start
+Getting started
+Usage
+Examples
+Configuration
+Tools
+Interfaces
+CLI
+Terminal UI
+Desktop & Android app
+Web UI
+Server & REST API
+Editor over ACP
+Channels: GitHub, email, chat, voice
+Build on it
+Agents
+Running agents autonomously
+Lessons
+Skills
+Memory
+Plugins
+Custom tools
+Hooks
+MCP
+Reference
+Models
+Providers
+Security
+gptme.ai cloud
+Alternatives
+Timeline
+Changelog
+Built by Superuser Labs
+A small open-source team from Sweden, building open-source tools since 2017. Also behind ActivityWatch. superuserlabs.org →
+gptme · MIT · © Superuser Labs Lund AB
+Docs
+README
+Stats
+GitHub
+Discord
+gptme.ai
+superuserlabs.org
+</untrusted-page-text>
