@@ -41,7 +41,10 @@ const delta = computed(() => deltaLabel(props.match))
           {{ tool.vendor }} · {{ optionLabel(LAYERS, tool.layer) }}<span
             v-if="tool.status === 'preview'"
             class="text-warning"
-          > · Preview</span>
+          > · Preview</span><span
+            v-else-if="tool.status === 'sunset'"
+            class="text-highlighted"
+          > · Sunset</span>
         </p>
         <p class="text-toned max-w-md text-pretty">
           {{ tool.description }}
