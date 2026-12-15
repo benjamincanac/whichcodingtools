@@ -66,24 +66,13 @@ Eight days, so a run that slips overlaps the previous one instead of leaving a h
     curl -s -A 'whichcodingtools-agent/1.0 (+https://whichcoding.tools/crawler)' -H "Accept: application/vnd.github+json" \
       "https://api.github.com/search/repositories?q=topic:coding-agent+created:>$(date -u -d '30 days ago' +%F)&sort=stars&per_page=30"
 
-Unauthenticated, ten calls a minute, and this one call is the whole source. Match the `homepage` field on the domain first and the repository name second. Stars in a first month are a launch signal and nothing more: half of what carries the tag is a framework, a skill pack or a research artifact, so read the README before believing the topic and let the scope list below send those back.
+Unauthenticated, ten calls a minute, and this one call is the whole source. Match the `homepage` field on the domain first and the repository name second. Stars in a first month are a launch signal and nothing more: half of what carries the tag is a framework, a skill pack or a research artifact, so read the README before believing the topic and let the scope list in `contributing` send those back.
 
 **`web_search`.** A handful of standing queries for what the others cannot see, a tool that launched on its own blog or a rename you have no domain for yet. It is provider-managed, so a run where it answers nothing at all is not a failure and not worth retrying: the other sources carry the pass.
 
 ## What belongs
 
-In: a product a person installs or buys, sitting in one of the seven layers in `shared/enums.ts`, shipping today, with a vendor page of its own.
-
-Out, and this is most of what the sources return:
-
-- libraries, SDKs, frameworks and MCP servers. Something you import is not something you buy.
-- model APIs and inference providers. The directory records which models a tool reaches, not the models.
-- prompt collections, config repos, awesome lists, benchmarks and leaderboards.
-- an announcement with a waitlist and nothing to install today.
-- a repository nobody has pushed to in months, or a homepage that is a parked domain.
-- a vendor's second surface that belongs in an existing file's `secondary_layers` instead of a file of its own. Load `contributing` for that rule before deciding it is a separate entry.
-
-A fork is a tool when it ships as its own product with its own pricing, and is not one when it is a patch set with a README. Roo Code came out of Cline and has a file.
+The scope list lives in `contributing` under "What belongs", because the first responder and the pull request review apply it too. Load it once and check every candidate against it before verifying anything. A reject that turns up week after week belongs in that list, so say when you have seen one twice.
 
 ## Verify before filing
 
@@ -122,7 +111,7 @@ The best-evidenced survivor, and only that one. Title `[Tool] <name>`, `labels: 
     In dmux's list of detected agents, read 2026-08-25. Homepage calls it a terminal
     agent, npm package published this month, pricing page lists a free tier and $20/mo.
 
-`Layer` takes the dropdown's own wording: `Terminal agent (harness)`, `AI-native IDE (editor)`, `Editor extension (extension)`, `Desktop app (app)`, `Orchestrator (orchestrator)`, `Cloud agent (cloud)`, `App builder (app-builder)`. Leave the section out when none of them is an obvious fit rather than forcing one.
+`Layer` takes the dropdown's own wording: `Terminal agent (harness)`, `AI-native IDE (editor)`, `Editor extension (extension)`, `Desktop app (app)`, `Orchestrator (orchestrator)`, `Cloud agent (cloud)`, `Code reviewer (review)`, `App builder (app-builder)`. Leave the section out when none of them is an obvious fit rather than forcing one.
 
 No `### YAML` section. The file is written by the turn that reads the pages, which is the responder's, and a draft written here is a second set of figures for it to disagree with.
 

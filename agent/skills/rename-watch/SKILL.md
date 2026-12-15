@@ -16,9 +16,22 @@ For each URL run `curl -sIL -A 'whichcodingtools-agent/1.0 (+https://whichcoding
 - **Different registrable domain** than the recorded one (`windsurf.com` landing on `devin.ai`): strong rename or acquisition signal. Also read the final page and the product name it shows.
 - **Same domain, page shows a different product name** than `name`: rename signal.
 - **404 or 410 on the homepage**: possible shutdown. Check the vendor's blog or repo README with the browser before concluding anything.
+- **The homepage no longer names the product at all**: a pivot, and usually a shutdown. tabbyml.com went on selling agent improvement work under the same title while Tabby itself was archived, and it read as active for months.
 - **Redirect within the same domain** (path moves, http to https, trailing slash): not a finding. Fix nothing.
 
 Then read the homepage itself: `node /workspace/bin/page-text.mjs <final url> > /tmp/<slug>.txt`. Use the browser when the fetch exits 0 with no readable text: exit 3 is a page the vendor's robots.txt reserves, reported as such and never opened, and exit 4 or a refusal like a 403 is a page that could not be read today, never opened either. That text answers the name question above, and it is also the input to the next section.
+
+## Repository activity
+
+Collect the GitHub `license.repo` and `links.repo` of every tool, sunset ones included, and pass them all to `github__repo_activity` in one call. github.com pages are closed to the sandbox, so this tool is the only way to read them.
+
+- **`archived: true` on a tool that is not sunset**: the strongest discontinuation signal there is. Read the homepage and docs for the vendor's own words. tabby was still `active` six days after TabbyML archived it.
+- **No push and no release in 180 days on a tool that is not sunset**: quiet, not dead. Read the vendor's changelog or blog for a date. pearai sat at `active` nineteen months after its last release with a homepage still selling Claude 3 Opus.
+- **Activity on a sunset tool**: releases after `sunset_at` mean someone kept it going. Read the homepage: a vendor that still says it is sunsetting settles it, the way Vibe Kanban's does.
+- **`canonical` differs from the recorded repository**: it moved. Report the new `owner/name` so the fix is a copy.
+- **`found: false`**: the repository is gone or private. Check the homepage before concluding anything.
+
+Each is an issue like any other below, and it names the change it implies: `status: sunset` with `sunset_at` when the vendor says so, or removal under "What belongs" in `contributing` when the vendor says nothing at all.
 
 ## Description drift
 

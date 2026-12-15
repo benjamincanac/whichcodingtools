@@ -248,6 +248,68 @@ export async function findRelated(terms: string) {
   return { results, truncated: data.search.issueCount > results.length }
 }
 
+interface RepoActivityNode {
+  nameWithOwner: string
+  isArchived: boolean
+  archivedAt: string | null
+  pushedAt: string | null
+  latestRelease: { tagName: string, publishedAt: string | null } | null
+}
+
+/** `owner/name`, nothing else: the pair goes into a query as two variables, never as text. */
+export const REPO_NAME = /^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/
+
+/**
+ * Archive state, last push and latest release of public repositories, in one GraphQL call with
+ * one alias per repository. This is how a sweep learns a tool's repository was archived or went
+ * quiet: the sandbox cannot open github.com pages and the unauthenticated REST API allows 60
+ * requests an hour, fewer than the corpus has repositories. A repository GitHub does not know
+ * comes back as `found: false` rather than failing the whole batch.
+ */
+export async function repoActivity(repos: string[]) {
+  const pairs = repos.map(r => r.split('/') as [string, string])
+  const params = pairs.map((_, i) => `$o${i}: String!, $n${i}: String!`).join(', ')
+  const fields = pairs.map((_, i) => `r${i}: repository(owner: $o${i}, name: $n${i}) { nameWithOwner isArchived archivedAt pushedAt latestRelease { tagName publishedAt } }`).join('\n')
+  const variables = Object.fromEntries(pairs.flatMap(([owner, name], i) => [[`o${i}`, owner], [`n${i}`, name]]))
+  const data = await githubGraphqlPartial<Record<string, RepoActivityNode | null>>(`query(${params}) {\n${fields}\n}`, variables)
+  return repos.map((repo, i) => {
+    const node = data[`r${i}`]
+    if (!node) return { repo, found: false as const }
+    return {
+      repo,
+      found: true as const,
+      canonical: node.nameWithOwner,
+      archived: node.isArchived,
+      archived_at: node.archivedAt?.slice(0, 10) ?? null,
+      pushed_at: node.pushedAt?.slice(0, 10) ?? null,
+      latest_release: node.latestRelease ? { tag: node.latestRelease.tagName, published_at: node.latestRelease.publishedAt?.slice(0, 10) ?? null } : null
+    }
+  })
+}
+
+/**
+ * GraphQL where a missing repository is an answer: it comes back as a null field next to a
+ * NOT_FOUND error, and only errors of any other kind fail the call.
+ */
+async function githubGraphqlPartial<T>(query: string, variables: Record<string, unknown>): Promise<T> {
+  const res = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': `Bearer ${await githubToken()}`,
+      'Content-Type': 'application/json',
+      'User-Agent': 'whichcodingtools-agent'
+    },
+    body: JSON.stringify({ query, variables })
+  })
+  if (!res.ok) throw new Error(`GitHub GraphQL failed: ${res.status} ${await res.text()}`)
+  const payload = await res.json() as { data?: T, errors?: { message: string, type?: string }[] }
+  const fatal = (payload.errors ?? []).filter(e => e.type !== 'NOT_FOUND')
+  if (fatal.length) throw new Error(`GitHub GraphQL failed: ${fatal.map(e => e.message).join('; ')}`)
+  if (!payload.data) throw new Error('GitHub GraphQL returned no data.')
+  return payload.data
+}
+
 /** The only ref namespace the agent can move, and the only paths it can write. */
 export const AGENT_BRANCH = /^agent\/[a-z0-9-]+$/
 

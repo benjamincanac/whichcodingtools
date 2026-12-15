@@ -58,6 +58,7 @@ agent/
   skills/pr-review/SKILL.md         a person's data pull request, read against the vendor pages it cites
   tools/github__find_related.ts     search issues and PRs, open and closed (dedupe)
   tools/github__list_open.ts        everything currently open, for a stocktake rather than a lookup
+  tools/github__repo_activity.ts    archive state, last push and latest release of tool repositories
   tools/github__read_thread.ts      the discussion on one issue or PR, fenced as data
   tools/github__comment.ts          say something in a thread without closing it
   tools/github__push_files.ts       the only write path out of the sandbox

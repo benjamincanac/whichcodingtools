@@ -23,7 +23,8 @@ Work in `/workspace/repo`. Load `contributing` for the data rules. Read the thre
 3. For every tool the diff adds or changes, read each page in its `sources[]` whose `covers` names a changed field: `node /workspace/bin/page-text.mjs <url>`, the browser after it when the fetch returns no readable text, never on exit 4 or a refusal like a 403, which are pages that could not be read today, and never on exit 3, which is a page the vendor's robots.txt reserves and one to say could not be checked. Compare every figure the diff adds or changes with the page: price, tier, included amount, overage, platform, install method, license, feature, and any clause of the description. A figure the page does not state is a finding. A page that moved on since the contributor read it is a finding that names both values and the date you read it.
 4. Captures. A new or changed file under `content/snapshots/<slug>/` has to be `page-text.mjs` output, header, provenance line and fence included, which `pnpm validate` checks. Capture the same page yourself into `/tmp/<slug>/` and diff the two. Text that differs beyond dates, cookie banners and navigation is a finding that quotes both. A capture that reads as typed or edited by hand is a finding that says so plainly.
 5. Hand the diff, your own captures and the vendor URLs to `reviewer` the way `contributing` describes, and fold what it returns into your list.
-6. A new `public/logos/<slug>.png` passes `pnpm validate` for size and format; say where it should have come from when it is not the vendor's favicon or organisation avatar.
+6. A new file under `content/tools/` is checked against "What belongs" in `contributing` first. A tool outside it is the heaviest finding, naming the rule, and the figures below it matter less.
+7. A new `public/logos/<slug>.png` passes `pnpm validate` for size and format; say where it should have come from when it is not the vendor's favicon or organisation avatar.
 
 ## Never
 
