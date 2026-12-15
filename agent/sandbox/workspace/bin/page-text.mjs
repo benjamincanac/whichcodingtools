@@ -444,7 +444,11 @@ async function pinned() {
   if (dispatcher === undefined) {
     try {
       await fetch('data:,')
-      const Agent = globalThis[Symbol.for('undici.globalDispatcher.1')]?.constructor
+      // Node 26 keeps the real Agent under `.2` and leaves a Dispatcher1Wrapper under `.1`, whose
+      // constructor takes no connect options. Older Nodes only have `.1`, and it is the Agent.
+      const Agent = [2, 1]
+        .map(n => globalThis[Symbol.for(`undici.globalDispatcher.${n}`)]?.constructor)
+        .find(c => c?.name === 'Agent')
       dispatcher = Agent ? new Agent({ connect: { lookup: pinnedLookup } }) : null
     } catch {
       dispatcher = null

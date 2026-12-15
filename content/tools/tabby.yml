@@ -40,7 +40,7 @@ sunset_at: 2026-12-09
 sources:
   - url: https://www.tabbyml.com
     verified_at: 2026-12-15
-    covers: [pricing, general]
+    covers: [general]
   - url: https://tabby.tabbyml.com/docs/welcome/
     verified_at: 2026-08-24
     covers: [platforms, general]
@@ -49,4 +49,4 @@ sources:
     covers: [models]
   - url: https://github.com/TabbyML/tabby
     verified_at: 2026-12-15
-    covers: [license, features, general]
+    covers: [pricing, license, features, general]
