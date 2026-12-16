@@ -3,60 +3,75 @@
 <untrusted-page-text>
 Pricing — Amp
 Return to Amp
-Chronicle Docs Models Pricing About Sign In Start
+Chronicle Docs Using Amp Models Pricing About
+Search docs... Ctrl+K
+Sign In Start
 Pricing
 Start free. Scale your orbs and team.
 Hobby
 Free
-All product features, and:
-Pay-as-you-go for Amp-hosted orbs
-Unlimited self-hosted orbs & runners, free
+The full Amp experience:
 Use tokens from anywhere
 Use your ChatGPT, Claude & other subs
 Bring your own keys (BYOK)
+Pay-as-you-go for Amp-hosted Orbs
+Unlimited self-hosted Orbs & runners, free
+Orbs, Puck, Portals, Spaces, Boxes, Mac Satellites, and more
 Public/private repositories
 Sign Up
 Individual
 $20 ∕ mo.
-Megawatt Gigawatt
-All product features, and:
-45,000 minutes of Amp-hosted orbs
-Unlimited self-hosted orbs & runners, free
+Megawatt 20 Megawatt 50 50 Megawatt 100 100 Gigawatt
+Everything in Hobby, plus:
 Use tokens from anywhere
 Use your ChatGPT, Claude & other subs
 Bring your own keys (BYOK)
-Unlimited public/private repositories
-Use your own domains for portals
-Free orbin' time sticker pack
+$20 of Amp credits each month
+45,000 Orb minutes each month
+Unlimited repositories
+Your own domains for Portals
 Get Megawatt
 Teams
 No extra charge
-For teams of any size:
-Members can be on different tiers: Hobby, Megawatt, or Gigawatt
-Team thread sharing, multiplayer, and permissions
-Shared portals, plugins, and skills
-User management, controls, and analytics
-Shared billing and pooled credits
-SAML/OIDC SSO
-Use your own domains for portals
+Each member's tier, plus:
 Use tokens from anywhere
 Use your ChatGPT, Claude & other subs
-Bring your own keys (BYOK)
-Shared BYOK & model routing
+Purchase from Amp or BYOK
+Mix individual plans
+SAML/OIDC SSO
+Multiplayer and sharing across your workspace
+Shared billing and admin controls
+Standard Terms of Service
 Create a Workspace
 Enterprise
 Custom
-All Individual and Teams features, and:
-Pooled credits only, no paid user seats
-SCIM user directory sync
-Spend limits and reporting
-Custom self-hosted orb pricing
-Audit logs and network/MCP access controls
-IP allowlisting and regional endpoints
-Higher resource quotas and rate limits
-Priority support, invoicing, and custom terms
-Forward-Deployed Engineering help available
+All Teams features, plus:
+Use tokens from anywhere
+Purchase from Amp or BYOK
+SCIM, audit logs, and SIEM integration
+Network, MCP, and IP controls
+Priority support and FDE access
+Custom rates for Orbs and inference
+MSA, DPA, and custom terms available
 Contact Us
+Compare all plan details →
+Included in Every Plan
+Orbs
+Every agent gets its own cloud computer.
+Build Anywhere
+Native apps for iOS, Android, Mac, Windows, and Linux.
+Puck
+A meta-agent for managing your other agents.
+Portals
+A live URL for whatever runs in an Orb.
+Spaces
+One agent coordinates a fleet of threads.
+Boxes
+Always-on computers for the internal apps you build.
+Automations
+Agents wake on schedules, webhooks, CI, Linear, and Slack.
+Plugins and Models
+Extend Amp, and use frontier models from several labs.
 Questions & Answers
 Can I use Amp without a monthly tier?
 p]:inline sm:pb-8 sm:text-lg">
@@ -71,12 +86,23 @@ p]:inline sm:pb-8 sm:text-lg">
 An orb is a cloud computer where Amp can work remotely. We count minutes while an orb is running
 and stop when it automatically pauses while idle.
 Self-hosted orbs, which run on your own infrastructure, are free on Hobby,
-Individual, and Teams and don't use orb minutes.
-Are there any fees for using my own subscriptions or keys?
+Individual, and Teams and don't use orb minutes. Enterprise pays for Amp-hosted and
+self-hosted orbs by the minute at custom rates.
+Can I use my own subscriptions or API keys?
 p]:inline sm:pb-8 sm:text-lg">
-For Hobby, Individual, and Teams, when using your own subscription or key, there are
-no Amp token fees or limits. Your model provider's charges and limits still apply,
-of course. For Enterprise, custom pricing applies.
+Yes, and we encourage it. Connect a ChatGPT, Claude, or Grok subscription, or bring
+your own API keys (BYOK) from OpenAI, Anthropic, xAI, Google, Amazon Bedrock,
+Microsoft Foundry, OpenRouter, and more. On Hobby, Individual, and Teams, Amp adds
+no fees or limits to that usage; your provider's charges and limits still apply.
+Enterprise does not allow personal subscriptions, and custom rates apply to your own
+keys. See Model Routing to set up a connection.
+What do Amp credits cover?
+p]:inline sm:pb-8 sm:text-lg">
+Amp credits pay for Amp-served models from OpenAI, Anthropic, xAI, Google, and
+popular open models. They also cover usage that your subscriptions and keys never
+pay for, such as web search, reading web pages, image generation, dictation, and
+Puck voice calls. Megawatt includes $20 of credits each month and Gigawatt includes
+$200; after that, you buy more at list price.
 Does creating a workspace cost extra?
 p]:inline sm:pb-8 sm:text-lg">
 No. A team workspace has no extra fee, and each member can stay on Hobby or use a
@@ -89,12 +115,26 @@ See Orb pricing .
 How do I cancel?
 p]:inline sm:pb-8 sm:text-lg">
 Cancel any time in your user settings . Your paid tier stays active until the end of its current monthly period.
-Is there an Education Discount?
+Is there an education discount?
 p]:inline sm:pb-8 sm:text-lg">
-Students and teachers can get Megawatt for $10 per month. Learn about the Education Discount .
+Students and teachers can get Megawatt for $10 per month. Learn about the education discount .
+Is there an upload limit?
+p]:inline sm:pb-8 sm:text-lg">
+Yes. Uploads have a daily and a monthly limit:
+Hobby: 1 GiB a day and 3 GiB a month
+Paid tiers and Enterprise: 30 GiB a day and 100
+GiB a month, including a tier your workspace pays for
+Everything uploaded to your threads counts, whether you attach it or the agent
+uploads it, such as screenshots, recordings, and published files. A failed or
+canceled upload still counts, and deleting a file does not give its quota back.
+The daily limit resets at 00:00 UTC. The monthly limit resets at 00:00 UTC on the
+first day of each calendar month, not on your billing date.
 What kinds of data retention and security commitments do I get?
 p]:inline sm:pb-8 sm:text-lg">
-All users and workspaces, not just enterprise, are covered by our zero and minimal data retention policy . See our Security Reference for more information, including about our SOC 2 Type 2 certification.
+All users and workspaces, not just Enterprise, are covered by our zero and minimal data retention policy . See our Security Reference for more information, including about our SOC 2 Type 2 certification.
+Can we sign an MSA or DPA?
+p]:inline sm:pb-8 sm:text-lg">
+On Enterprise, yes: we can sign an MSA, a DPA, and custom terms. Contact us to start. Hobby, Individual, and Teams use our standard Terms of Service .
 Other questions?
 For general help with Amp, post on X and mention @AmpCode , or email amp-devs@ampcode.com .
 All Systems Operational
@@ -117,7 +157,7 @@ Podcast
 Press Kit
 Guides
 How to Build an Agent
-Context Management
+Using Amp
 Community
 𝕏 @ampcode
 YouTube
