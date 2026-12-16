@@ -3,27 +3,29 @@
 <untrusted-page-text>
 Mistral Pricing | Vibe Plans, API Rates and Enterprise
 Skip to content
-Get in touch
-Menu
 Research
 Sovereign AI
 Cloud
 Customers
 Company
 Get in touch
-Start building
+Try Vibe
+Sovereign AI
 Why Sovereign AI
 Products
 Method
 Sovereign AI in practice
+Cloud
 Inference
 Compute
+Customers
 Energy & utilities
 Manufacturing
 Financial services
 Public sector
 Cybersecurity
 All customers
+Company
 Blog
 Docs
 About us
@@ -50,8 +52,17 @@ Start building
 Studio
 Vibe
 Pricing
-Pricing
-Pricing
+Search Mistral website
+Vibe
+Mistral Cloud
+Research
+Sovereign AI
+Introducing Mistral Crash Dynamics.
+All 0 Pages 0 Models 0 Customers 0 News 0
+Loading...
+Unable to load search results. Try again
+No results
+Try adjusting your search or filters to find what you are looking for.
 Pricing
 Pricing
 USD ($)
@@ -69,27 +80,18 @@ Basic image generation and editing.
 Start Free
 Popular
 Pro
-Education plan
 Full access to Vibe for all-day coding and long-running tasks.
 $14.99
 /mo
 Excluding taxes
 Including taxes
 Subject to fair usage limits and Mistral's Terms of Service .
-Valid for a maximum of 12 months for verified students at accredited higher institutions and if you haven't used Vibe (or Le Chat) before. Price not inclusive of taxes.
-I'm a student
 More access and usage.
 More messages and web searches.
 Faster responses.
 All-day coding in the CLI, IDE, or on web.
 Generate spreadsheets and slides.
 Better image generation and editing.
-Chat and email support.
-More access and usage.
-More messages and web searches.
-Get more complex tasks done.
-All-day coding in the CLI, IDE, or on web.
-More image generations.
 Chat and email support.
 Get Pro
 Team
@@ -117,6 +119,59 @@ Audit logs.
 SAML SSO.
 White label.
 Contact Sales
+API Pricing
+Pay-as-you-go pricing across all Mistral models, from frontier reasoning to edge and specialized APIs.
+View API pricing
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
+svg]:size-full [&>svg]:block" aria-hidden="true">
 Free
 Start Free
 Pro
@@ -171,8 +226,9 @@ Canvas
 Create documents, presentations, code, mockups, and more.
 Project folders
 Group chats into organized, context-rich workspaces.
-Up to 1,000
-Up to 1,000
+2
+100
+100
 Image generation
 Generate and edit high-quality AI images, turning ideas into visuals with just a few words.
 Up to 40x free
@@ -209,9 +265,9 @@ Usage and data.
 Extend usage with PAYG credits
 Keep going past your plan limit by paying only for what you use beyond it at API rate.
 Model training
-Opt-out
-Opt-out
-Opt-out
+Opt-out available
+Opt-out available
+Opt-out available
 Opt-out
 Customer service.
 Help center
@@ -220,7 +276,7 @@ Frequently asked questions.
 Does Mistral have a free plan?
 Yes, Mistral’s Free plan provides limited access to Vibe , including our latest models, chat, search, creation, and Vibe for code for agentic coding in your terminal. On the Free plan, you also get access to Mistral Studio .
 Which model should I use?
-For most tasks and coding: Mistral Medium . For document AI: OCR. For audio and speech intelligence: Voxtral . For cost-sensitive projects: Mistral Small . See the Models overview for more information.
+For most tasks and coding: Mistral Large 4 . For document AI: OCR 4.1 . For audio and speech intelligence: Voxtral . For cost-sensitive projects: Mistral Small . See the Models overview for more information.
 How is API pricing calculated?
 Most models are priced per million tokens, with both input (your prompts) and output (responses) counted separately. For example, Mistral Large costs $0.5 /M tokens in and $1.5 /M tokens out. Batch processing, for high-volume work, reduces the price by 50%, and cached input tokens reduce input cost by up to 90% for repeated prompts. A few APIs are priced differently: OCR is per 1,000 pages, speech models are per minute, and tool APIs are priced per call.
 How can I track my API usage and spending?
@@ -231,8 +287,6 @@ Does Mistral Vibe have any usage limits?
 Pro has higher ceilings compared to Free (e.g. up to 40x more image generations). Team and Enterprise plans have even higher allowances on certain features. For example, Flash answers: 200 / day on Team vs. 150 / day on Pro.
 Can I self-host Mistral’s models?
 Yes, you can self-host our models anywhere. Open-weight models (e.g., Mistral 7B) are Apache 2.0 licensed for research/individual use; while commercial deployments require a Mistral license with separate terms for derivatives and production use.
-Are there discounts for students?
-Verified students can get Mistral Pro for $5.99 / month (normally $14.99).
 Do you offer enterprise solutions and support?
 Yes, the Mistral Enterprise plan includes custom SLAs, dedicated support, and private deployments. Contact us for more details.
 Build with us
@@ -254,6 +308,18 @@ Data processing agreement
 Trust Center
 Legal notice
 Get Mistral Vibe
+Download for macOS
+Download for Windows
+Download for Linux
+Download for iOS
+Download for Android
+macOS
+Windows
+Linux (AppImage)
+Linux (Debian, Ubuntu)
+iOS
+Android
+All platforms
 Mistral AI © 2026
 English
 English
