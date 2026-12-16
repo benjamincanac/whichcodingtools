@@ -48,6 +48,7 @@ pricing:
       limits:
         - Around 9K requests a month
         - Standard rate limits and limited usage analytics
+        - API access through extra usage only
         - Discord community support
     - id: goat
       name: GOAT
@@ -120,20 +121,18 @@ pricing:
         - Open source and premium models, no caps on model choice
         - Highest rate limits
         - Priority support
-    - id: provider
-      name: Provider
-      price: 15
+    - id: moat
+      name: MOAT
+      price: 10
       per: flat
       audience: individual
+      notes: Also sold at $60 a year.
       overage:
-        kind: api-list
-        markup_pct: 0
-        notes: Pay-as-you-go OpenAI and Anthropic compatible API access billed at the underlying model API rate, on top of the $15 base fee.
+        kind: credits
+        notes: Requests paid with credits are up to 70% off list price, pay as you go.
       limits:
-        - OpenAI and Anthropic compatible API endpoints for any client
-        - Open source and premium models
-        - Per-request usage analytics
-        - Discord community support
+        - Discounted prices on credits, in the CLI or any OpenAI or Anthropic client
+        - Pay as you go, no usage windows
     - id: teams
       name: Teams
       price: 40
@@ -155,7 +154,7 @@ pricing:
         - Unlimited team seats, dedicated support engineer
         - SLA guarantees and priority infrastructure
         - Custom training and onboarding
-  notes: Each paid tier bills a flat monthly fee plus a processing fee. Select premium models (GPT-5.6 Luna, Grok 4.5, Qwen Max and Plus) are included on every plan, and top-up credits roll over and never expire. Every plan except Go bundles OpenAI and Anthropic compatible API access and cloud access, billed per second.
+  notes: Each paid tier bills a flat monthly fee plus a processing fee. Select premium models (GPT-5.6 Luna, Grok 4.5, Qwen Max and Plus) are included on every plan, and top-up credits roll over and never expire. OpenAI and Anthropic compatible API access is bundled from GOAT up, and on Go API requests use extra usage. Cloud access, billed per second, is on every subscription plan except Go.
 status: active
 sources:
   - url: https://commandcode.ai
@@ -165,7 +164,7 @@ sources:
     verified_at: 2026-09-04
     covers: [general]
   - url: https://commandcode.ai/pricing
-    verified_at: 2026-10-28
+    verified_at: 2026-12-16
     covers: [pricing]
   - url: https://commandcode.ai/desktop
     verified_at: 2026-09-04
