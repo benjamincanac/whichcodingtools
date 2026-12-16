@@ -17,7 +17,7 @@ models:
   providers: [first-party, openrouter]
   byok: full
   notes: Log in with Poolside Platform for a free API key, an OpenRouter account, an enterprise Poolside deployment, or any OpenAI-compatible provider.
-features: []
+features: [acp-agent]
 pricing:
   tiers:
     - id: free
@@ -33,3 +33,9 @@ sources:
   - url: https://poolside.ai
     verified_at: 2026-11-17
     covers: [general]
+  - url: https://docs.poolside.ai/tools/other-acp
+    verified_at: 2026-12-16
+    covers: [features]
+  - url: https://docs.poolside.ai/tools/zed
+    verified_at: 2026-12-16
+    covers: [features]
