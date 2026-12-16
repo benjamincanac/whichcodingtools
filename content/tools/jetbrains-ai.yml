@@ -124,6 +124,10 @@ wraps:
     via: acp
     uses_subscription: true
     min_tier: ai-free
+  - tool: poolside
+    via: acp
+    uses_subscription: true
+    min_tier: ai-free
   - tool: qoder
     via: acp
     uses_subscription: true

@@ -128,6 +128,10 @@ wraps:
     via: acp
     uses_subscription: true
     min_tier: personal
+  - tool: poolside
+    via: acp
+    uses_subscription: true
+    min_tier: personal
   - tool: qoder
     via: acp
     uses_subscription: true
