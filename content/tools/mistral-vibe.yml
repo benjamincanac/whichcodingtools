@@ -49,7 +49,6 @@ pricing:
         notes: Pay-as-you-go credits past the plan limit at API rate.
       limits:
         - All-day coding in the CLI, IDE or on web
-      notes: Verified students pay $5.99 a month for up to 12 months.
     - id: team
       name: Team
       price: 24.99
@@ -76,7 +75,7 @@ pricing:
 status: active
 sources:
   - url: https://mistral.ai/pricing
-    verified_at: 2026-11-23
+    verified_at: 2026-12-16
     covers: [pricing]
   - url: https://mistral.ai/products/vibe/code/
     verified_at: 2026-08-23
