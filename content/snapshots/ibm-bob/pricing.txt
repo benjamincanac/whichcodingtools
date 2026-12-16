@@ -11,18 +11,11 @@ Login
 Pricing
 Explore flexible plans designed to meet your unique requirements. Choose the option that works best for your use case and scale at anytime.
 Monthly Yearly (Save 20%)
-Trial
-Free
-30 days
-50 Bobcoins Free trial
-Explore AI coding
-Try modes, skills, and hooks
-MCP integration
-No payment required
-Pro
+Pro 1 month free
 $20
 per month
 50 Bobcoins Buy now (opens in a new tab)
+First month free or 20% annual saving
 Simple coding and reviews
 Modes, skills, and hooks
 MCP integration
@@ -114,7 +107,6 @@ IBM Bob
 (opens in a new tab)
 Bob
 Download
-Free Trial
 Pricing
 Blog
 Resources
