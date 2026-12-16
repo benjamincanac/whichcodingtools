@@ -35,8 +35,8 @@ pricing:
       overage:
         kind: api-list
       limits:
-        - Pay-as-you-go for Amp-hosted orbs
-        - Unlimited self-hosted orbs and runners, free
+        - Pay-as-you-go for Amp-hosted Orbs
+        - Unlimited self-hosted Orbs and runners, free
         - Use your ChatGPT, Claude and other subscriptions
         - Bring your own keys (BYOK), no Amp token fees or limits
         - Public/private repositories
@@ -45,67 +45,104 @@ pricing:
       name: Megawatt
       price: 20
       audience: individual
+      included:
+        amount: 20
+        unit: usd
+        period: month
+        notes: Amp credits for inference on all models.
       overage:
         kind: api-list
       limits:
-        - 45,000 minutes of orbin' time, for Amp-hosted orbs
-        - Unlimited self-hosted orbs and runners, free
+        - 45,000 Orb minutes each month
         - Use your ChatGPT, Claude and other subscriptions
         - Bring your own keys (BYOK), no Amp token fees or limits
-        - Unlimited public/private repositories
-        - Use your own domains for portals
-      notes: Students and teachers pay $10 a month for Megawatt. A paid tier includes orbin' time and Amp credits for inference on all models.
+        - Unlimited repositories
+        - Your own domains for Portals
+      notes: Students and teachers pay $10 a month for Megawatt. A paid tier includes Orb minutes and Amp credits for inference on all models.
+    - id: megawatt-50
+      name: Megawatt 50
+      price: 50
+      audience: individual
+      included:
+        amount: 50
+        unit: usd
+        period: month
+        notes: Amp credits for inference on all models.
+      overage:
+        kind: api-list
+      limits:
+        - 112,500 Orb minutes each month
+        - Use your ChatGPT, Claude and other subscriptions
+        - Bring your own keys (BYOK), no Amp token fees or limits
+        - Unlimited repositories
+        - Your own domains for Portals
+    - id: megawatt-100
+      name: Megawatt 100
+      price: 100
+      audience: individual
+      included:
+        amount: 100
+        unit: usd
+        period: month
+        notes: Amp credits for inference on all models.
+      overage:
+        kind: api-list
+      limits:
+        - 225,000 Orb minutes each month
+        - Use your ChatGPT, Claude and other subscriptions
+        - Bring your own keys (BYOK), no Amp token fees or limits
+        - Unlimited repositories
+        - Your own domains for Portals
     - id: gigawatt
       name: Gigawatt
       price: 200
       audience: individual
+      included:
+        amount: 200
+        unit: usd
+        period: month
+        notes: Amp credits for inference on all models.
       overage:
         kind: api-list
       limits:
-        - 480,000 minutes of orbin' time
-        - Use your ChatGPT subscription and other subscriptions
+        - 480,000 Orb minutes each month
+        - Use your ChatGPT, Claude and other subscriptions
         - Bring your own keys (BYOK), no Amp token fees or limits
-        - Unlimited public/private repositories
-        - Use your own domains for portals
+        - Unlimited repositories
+        - Your own domains for Portals
     - id: teams
       name: Teams
       price: 0
       per: flat
       audience: team
-      notes: No extra charge for creating a workspace. Members can be on Hobby, Megawatt, or Gigawatt, and billing is shared and pooled.
+      notes: No extra charge for creating a workspace. Members can mix individual plans, and billing is shared.
       limits:
-        - Members can be on different tiers, Hobby, Megawatt, or Gigawatt
-        - Team thread sharing, multiplayer, and permissions
-        - Shared portals, plugins, and skills
-        - User management, controls, and analytics
-        - Shared billing and pooled credits
+        - Mix individual plans across members
+        - Multiplayer and sharing across your workspace
+        - Shared billing and admin controls
         - SAML/OIDC SSO
-        - Shared BYOK and model routing
+        - Purchase from Amp or BYOK
     - id: enterprise
       name: Enterprise
       price: null
       contact_sales: true
       audience: enterprise
       limits:
-        - Pooled credits only, no paid user seats
-        - SCIM user directory sync
-        - Spend limits and reporting
-        - Custom self-hosted orbs
-        - Audit logs and network/MCP access controls
-        - IP allowlisting and regional endpoints
-        - Higher resource quotas and rate limits
-        - Priority support, invoicing, and custom terms
-        - Forward-Deployed Engineering help available
+        - SCIM, audit logs, and SIEM integration
+        - Network, MCP, and IP controls
+        - Priority support and FDE access
+        - Custom rates for Orbs and inference
+        - MSA, DPA, and custom terms available
 status: active
 sources:
   - url: https://ampcode.com/pricing
-    verified_at: 2026-10-29
+    verified_at: 2026-12-16
     covers: [pricing]
   - url: https://ampcode.com/manual
     verified_at: 2026-08-23
     covers: [platforms, models, features, general]
   - url: https://ampcode.com/news/amp-free-is-ad-free
-    verified_at: 2026-10-29
+    verified_at: 2026-12-16
     covers: [pricing]
   - url: https://ampcode.com/terms
     verified_at: 2026-10-02

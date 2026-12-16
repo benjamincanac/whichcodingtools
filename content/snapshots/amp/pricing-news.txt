@@ -3,6 +3,9 @@
 <untrusted-page-text>
 Amp Free Is Ad-Free - Amp
 Return to Amp
+Chronicle Docs Using Amp Models Pricing About
+Search docs... Ctrl+K
+Sign In Start
 Chronicle // [ News ] Amp Free Is Ad-Free
 March 30, 2026
 Amp Free Is Ad-Free
@@ -32,7 +35,7 @@ Podcast
 Press Kit
 Guides
 How to Build an Agent
-Context Management
+Using Amp
 Community
 𝕏 @ampcode
 YouTube
