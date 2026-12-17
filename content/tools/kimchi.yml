@@ -53,13 +53,8 @@ pricing:
       name: Teams
       price: 35
       audience: team
-      included:
-        amount: 45
-        unit: usd
-        period: month
-        notes: Monthly credits
       limits:
-        - Max 150 seats
+        - Max 25 seats
         - Unlimited teams
         - Kimchi Studio
         - Team budget monitoring and RBAC
@@ -71,11 +66,11 @@ pricing:
       contact_sales: true
       limits:
         - Self-hosted deployment option in your VPC
-        - Unlimited seats
+        - Unlimited teams
 status: active
 sources:
   - url: https://kimchi.dev/pricing
-    verified_at: 2026-11-22
+    verified_at: 2026-12-17
     covers: [pricing]
   - url: https://github.com/getkimchi/kimchi
     verified_at: 2026-11-03
