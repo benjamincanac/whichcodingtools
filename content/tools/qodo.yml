@@ -35,14 +35,14 @@ pricing:
         unit: credits
         period: month
         usd_value: 30
-        notes: 2,000 credits pooled across the team, about 14 reviews a month
+        notes: 2,000 credits pooled across the team, about 19 PR reviews a month
       overage:
         kind: credits
         rate: 0.015
         notes: Same $0.015 per credit with no premium, under a monthly cap you set.
       limits:
-        - Up to 30 users, monthly billing with no commitment
-        - 4,000 and 16,000 credit packs at the same per-credit rate
+        - No limits on repositories, users or reviews, no annual commitment
+        - Larger credit packs at the same per-credit rate, switchable anytime
     - id: enterprise
       name: Enterprise
       price: null
@@ -50,7 +50,7 @@ pricing:
       audience: enterprise
       trial_days: 14
       limits:
-        - 30+ users, SSO and SAML, audit logs, BYOK, single-tenant or on-prem
+        - Audit logs, BYOK, single-tenant SaaS or on-prem and air-gapped, Gerrit support, priority support and SLA
   notes: No permanent free tier. The 14 day trial has unlimited reviews and credits without a credit card. Qualified open source projects can apply for free access. The IDE plugin for VS Code, JetBrains and Visual Studio was retired on October 30, 2026, and its completions and code generation went with it.
 status: active
 aliases:
@@ -60,7 +60,7 @@ aliases:
     note: Renamed to Qodo with the Series A announcement on September 30, 2024.
 sources:
   - url: https://www.qodo.ai/pricing
-    verified_at: 2026-11-20
+    verified_at: 2026-12-17
     covers: [pricing, platforms]
   - url: https://docs.qodo.ai/qodo-ide-plugin-deprecation
     verified_at: 2026-12-15
