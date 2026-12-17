@@ -9,6 +9,7 @@ INFERENCE
 ENCRYPTED INFERENCE
 AGENTS
 BENCHMARKS
+RESEARCH
 LOGIN
 LOG IN TO
 SECURE INFERENCE APP.BLACKBOX.AI
@@ -37,7 +38,6 @@ Dedicated Remote Agent runners · SSO
 Agents API: cloud coding agents
 Custom SLAs
 TALK TO SALES
-Your contract is quoted against the per-token rates below as a reference point.
 02 COMPARE
 Everything, by plan.
 Enterprise
@@ -67,36 +67,18 @@ Cloud API ✓
 Dedicated single-tenant deployment (Enterprise Inference) ✓
 Data residency ✓
 We suppress retention and training on routed traffic through provider terms and per-request flags, wherever the provider API supports it. Blackbox runs dedicated deployments on single-tenant infrastructure, isolated from every other customer.
-03 PER-MODEL RATES
-Transparent token pricing
-Priced per 1M tokens. We bill input, output, and cached reads separately. These are list rates. We quote contracts against them.
-MODEL TYPE CONTEXT INPUT / 1M OUTPUT / 1M CACHE READ / 1M
-moonshotai
-kimi-k3.1-pro Text 1M $2.00 $10.00 $0.20
-moonshotai
-kimi-k3 Text 1M $3.00 $15.00 $0.30
-deepseek
-deepseek-v4.1-flash-1017 Text 1M $0.30 $1.20 $0.007
-alibaba
-qwen3.8-max Text 1M $2.00 $6.00 $0.25
-zai
-glm-5.3 Text 1M $1.40 $4.40 $0.14
-meituan
-longcat-2.5 Text 1M $0.30 $1.20 $0.006
-$0.44
-BLENDED / 1M ON NEMOTRON 3 ULTRA · #1 SPEED
-2.7×
-CHEAPER THAN THE #2 FASTEST PROVIDER
++47%
+FASTER THAN THE #2 PROVIDER ON NEMOTRON 3 ULTRA
 PER TOKEN
 METERED PER TOKEN, NOT PER SEAT
 300+
 MODELS, ONE ENDPOINT
-04 FAQ
+03 FAQ
 Questions, answered
 How does the commit work?
-You commit to a token volume through a purchase order, and the balance decreases as your teams consume it, metered at the published per-model rates above. Commits are sized so that a director or VP can sign without an approval chain, and then expand. You can watch the balance in real time in the dashboard, and intelligent routing and prompt caching extend the same commit 10–20% , even on closed models.
+You commit to a token volume through a purchase order, and the balance decreases as your teams consume it, metered per token. Commits are sized so that a director or VP can sign without an approval chain, and then expand. You can watch the balance in real time in the dashboard.
 What does the commit cover?
-Every surface uses the same balance: Enterprise Inference , the Blackbox Router , the API, the CLI, and the Agents API. Metering is per token, not per seat, and the contract specifies how seats are treated.
+Every surface uses the same balance: Enterprise Inference , the API, the CLI, and the Agents API. Metering is per token, not per seat, and the contract specifies how seats are treated.
 What happens to unused commitment?
 It expires at the end of the billing period. We send spend alerts at 75% and 90% of your commit, so nothing expires without warning. Size the commit to your minimum usage.
 Is there a platform fee?
@@ -121,12 +103,12 @@ Secure AI infrastructure, from training to inference. BLACKBOX AI TECHNOLOGIES I
 535 MISSION STREET
 SAN FRANCISCO, CA
 PLATFORM
-Security Compute Training Enterprise Inference Model catalog Nemotron 3 Ultra Self-improving inference Provider benchmarks Compare models Pricing
+Security Compute Training Enterprise Inference Self-improving inference
 DEPLOYMENT
 Dedicated deployment Zero data retention Forward-deployed engineering Talk to sales
 DEVELOPERS
-Docs API Reference Log in
+Docs Log in
 COMPANY
-Contact Us Support Trust Center Careers Blog Brand Guide
+Contact Us Support Careers Research Blog Brand Guide
 © 2026 BLACKBOX AI TECHNOLOGIES INC. · ALL SYSTEMS OPERATIONAL PRIVACY · TERMS
 </untrusted-page-text>
