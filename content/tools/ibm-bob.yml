@@ -73,11 +73,11 @@ pricing:
         - Deploy on premises or air-gapped
         - Team dashboard with roles, and Bobcoins distributed across individuals and teams
         - Bobalytics usage metrics and priority support
-  notes: Pro offers the first month free or a 20 percent saving on annual billing. Credits are Bobcoins. Premium packages are paid add-ons, DevSecOps at $20 per month, Java Modernization at $20 per month and IBM i at $40 per month, and IBM Z is enterprise only, annual, by contact sales. Prices are indicative, vary by country and exclude taxes and duties.
+  notes: Pro offers the first month free or a 20 percent saving on annual billing. Credits are Bobcoins. A self-service Enterprise Digital plan for up to 25 users with a shared Bobcoin pool starts at $740 per year. Premium packages are paid add-ons, DevSecOps at $20 per month, Java Modernization at $20 per month and IBM i at $40 per month, and IBM Z is enterprise only, annual, by contact sales. Prices are indicative, vary by country and exclude taxes and duties.
 status: active
 sources:
   - url: https://bob.ibm.com/pricing
-    verified_at: 2026-12-16
+    verified_at: 2026-12-18
     covers: [pricing]
   - url: https://bob.ibm.com
     verified_at: 2026-10-20

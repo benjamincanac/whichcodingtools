@@ -39,14 +39,18 @@ MCP integration, modes, and hooks
 IDE & Shell
 Prices are indicative, vary by country, exclude taxes and duties, and subject to availability.
 Opt-in overage charges billed monthly
-All plans include:
-Specialized agentic modes
-Literate coding: Code in plain language
-Bob Shell for intelligent CLI workflows
-Smart code actions and reviews
-Powerful tools: Run commands, file operations, code analysis
-MCP integration
-Enterprise plan only:
+Self-service
+Enterprise Digital plan
+Get started with Bob as a team.
+Buy online and get your team quickly set up
+Use enterprise features for up to 25 users
+Shared pool of Bobcoins for your team
+Only one subscription to manage
+Get started for as low as $740 per year
+Buy now (opens in a new tab)
+Sales-assisted
+Enterprise plan
+Use Bob across your whole organization.
 Deploy IBM Bob on your infrastructure—on premises or air-gapped
 Invite and manage team members with a centralized dashboard
 Organize users into teams with flexible role assignments
@@ -58,9 +62,14 @@ Explore plan details (opens in a new tab)
 Premium packages
 Get advanced help with your coding. Modernize your applications with speed and confidence using specialized modes, workflows, and skills.
 Prices are indicative, vary by country, exclude taxes and duties, and subject to availability. Subscription is required to trial a premium package.
+Packages
 DevSecOps
-$20 per month Buy now
-Shift-left security with vulnerability insight built into every step of delivery.
+Java Modernization
+IBM i
+IBM Z
+DevSecOps
+$20 per month
+Shift-left security with vulnerability insight built into every step of delivery. Buy now
 Block unsafe dependencies before they land
 Real-time SAST and supply chain scanning
 Prioritized list of issues in Bob Findings
@@ -68,8 +77,8 @@ Fix vulnerabilities manually or let Bob handle it
 AI-driven code scanning that finds vulnerabilities missed by the SAST tools Learn more
 (opens in new tab)
 Java Modernization
-$20 per month Buy now
-Specialist workflows to help with modernizing Java applications.
+$20 per month
+Specialist workflows to help with modernizing Java applications. Buy now
 Upgrade your Java version from 8 to 25
 Migrate multi-framework UIs
 Get a contextual analysis of architecture and dependencies
@@ -78,8 +87,8 @@ Generate concise mermaid diagrams for complex migrations
 Automated vulnerability remediation Learn more
 (opens in new tab)
 IBM i
-$40 per month Buy now
-Specialist modes, workflows, and skills to work with IBM i applications.
+$40 per month
+Specialist modes, workflows, and skills to work with IBM i applications. Buy now
 Connect to an IBM i server to read, write, test, and compile code
 Support RPG and COBOL to document, refactor, generate code, and write unit tests using skills and agentic workflows
 Analyze, optimize, and troubleshoot SQL and DDS queries
@@ -87,8 +96,8 @@ Build an application knowledge base for faster and more accurate responses that 
 Access IBM i documentation to improve accuracy Learn more
 (opens in new tab)
 IBM Z
-Enterprise only annual Explore package details (opens in a new tab)
-Specialist modes, workflows, and skills to modernize Z applications.
+Enterprise only annual
+Specialist modes, workflows, and skills to modernize Z applications. Explore package details (opens in a new tab)
 Understand complex applications using metadata scanned from enterprise code
 Analyze and plan changes to COBOL, PL/I, Assembler and Java applications
 Generate, refactor, and transform code using your coding standards
