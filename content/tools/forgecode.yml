@@ -35,11 +35,11 @@ pricing:
         - Organisations and teams
         - SAML SSO
         - Forward-deployed engineer
-  notes: Launch offer on the pricing page, $1 for $100 worth of credits. The terms say access may require an invitation during early access.
+  notes: The terms say access may require an invitation during early access.
 status: active
 sources:
   - url: https://forgecode.dev/pricing
-    verified_at: 2026-11-17
+    verified_at: 2026-12-18
     covers: [pricing, models, general]
   - url: https://forgecode.dev
     verified_at: 2026-11-10
