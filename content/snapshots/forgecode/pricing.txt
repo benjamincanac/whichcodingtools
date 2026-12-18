@@ -3,8 +3,7 @@
 <untrusted-page-text>
 Pricing | ForgeCode
 Skip to content
-Launch offer $1 should get you $100 worth of credits. Sign up
-Pricing Blog About us
+Pricing Docs Blog About us
 Sign in Book a demo
 Pricing
 Pay for the hours your agents work
@@ -57,7 +56,7 @@ Yes, on Enterprise. Bring Your Own Cloud runs factories in your own AWS, Google 
 Part of Enterprise support: an engineer from the ForgeCode team who works with you on your business domain. They understand your requirements, set up the factory for your use case, and keep working with you to optimise it so it delivers your goals. Do you train AI models on my data?
 No. We do not use your content, including your code, files, prompts, conversations and outputs, to train AI models. Prompts and context sent to the model providers you choose are handled under those providers’ own terms, so check their data and training policies.
 Builds, tests and ships around the clock.
-Product How it works Your terms Use cases Pricing
+Product How it works Your terms Use cases Pricing Docs
 Company Blog About us Support Book a demo
 Trust Terms of Service Privacy Policy Trust Center
 © 2026 ForgeCode
