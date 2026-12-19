@@ -36,7 +36,7 @@ Your source for the latest features, improvements, and fixes across GitHub produ
 Businesses
 By Stage
 Enterprises
-Team
+Small and medium teams
 Startups
 Nonprofits
 By Industry
@@ -88,7 +88,7 @@ opcode
 Repository navigation
 Code
 Issues 267 ( 267 )
-Pull requests 68 ( 68 )
+Pull requests 66 ( 66 )
 Discussions
 Actions
 Projects
