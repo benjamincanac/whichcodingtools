@@ -36,7 +36,7 @@ Your source for the latest features, improvements, and fixes across GitHub produ
 Businesses
 By Stage
 Enterprises
-Team
+Small and medium teams
 Startups
 Nonprofits
 By Industry
@@ -87,8 +87,8 @@ Aider-AI
 aider
 Repository navigation
 Code
-Issues 1.4k ( 1.4k )
-Pull requests 573 ( 573 )
+Issues 1.5k ( 1.5k )
+Pull requests 614 ( 614 )
 Actions
 Projects
 Security and quality
@@ -97,7 +97,7 @@ More items
 aider Public
 Notifications You must be signed in to change notification settings
 Fork 5.2k ( 5.2k )
-Star 50.2k ( 50.2k ) You must be signed in to star a repository
+Star 50.5k ( 50.5k ) You must be signed in to star a repository
 About
 aider is AI pair programming in your terminal
 aider.chat/
@@ -111,7 +111,7 @@ Contributing
 Activity
 Custom properties
 Stars
-50.2k stars
+50.5k stars
 Watchers
 272 watching
 Forks
@@ -275,7 +275,7 @@ Contributing
 Activity
 Custom properties
 Stars
-50.2k stars
+50.5k stars
 Watchers
 272 watching
 Forks
