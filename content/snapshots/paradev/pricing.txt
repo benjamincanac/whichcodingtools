@@ -8,7 +8,7 @@ Resources
 Pricing
 Enterprise
 Join us GitHub
-16.5k
+17.5k
 Pricing
 Simple pricing for every team
 Start free. Upgrade when your team outgrows it. Enterprise plans for organizations with advanced security and compliance needs.
@@ -29,6 +29,9 @@ $20 $16 per user/month
 $192 per user, billed yearly
 Get Pro
 Everything in Free
+Up to 5 members
+Cloud workspaces
+40 hours per seat each month
 Remote access
 Automations
 Linear integration
@@ -40,6 +43,7 @@ $60 $54 per user/month
 $648 per user, billed yearly
 Get Team
 Everything in Pro
+Unlimited members
 Cloud workspaces
 150 hours per seat each month
 Ultra
@@ -48,6 +52,7 @@ $200 per user/month
 Billed monthly
 Get Ultra
 Everything in Team
+Unlimited members
 Cloud workspaces
 500 hours per seat each month
 Enterprise
@@ -66,14 +71,18 @@ Compare plans
 All features, side by side
 Features Free $0 Pro from $16/user/mo Team from $54/user/mo Ultra $200/user/mo Enterprise Custom
 Usage
-Team members 1 Unlimited Unlimited Unlimited Unlimited
+Team members 1 Up to 5 Unlimited Unlimited Unlimited
 Workspaces Unlimited Unlimited Unlimited Unlimited Unlimited
 Projects Unlimited Unlimited Unlimited Unlimited Unlimited
 Cloud workspaces
 Cloud GB-hours per seat each month
-1,200 4,000 Custom
+320 1,200 4,000 Custom
 Cloud environments
-5 10 Custom
+10 5 10 Custom
+Largest machine
+8 vCPU · 16 GB 16 vCPU · 32 GB 32 vCPU · 64 GB Custom
+Disk per workspace
+50 GB 250 GB 1 TB Custom
 Extra GB-hours, bought as needed
 $0.06 per GB-hour $0.06 per GB-hour Custom
 Features
@@ -98,14 +107,20 @@ SOC 2 Type II report
 Free Pro Team Ultra Enterprise
 Usage
 Team members
-Unlimited
+Up to 5
 Workspaces
 Unlimited
 Projects
 Unlimited
 Cloud workspaces
 Cloud GB-hours per seat each month
+320
 Cloud environments
+10
+Largest machine
+8 vCPU · 16 GB
+Disk per workspace
+50 GB
 Extra GB-hours, bought as needed
 Features
 Desktop app
@@ -132,6 +147,7 @@ Is there a free plan?
 Yes. Free covers individuals with 1 user, local workspaces, the desktop app, and the CLI. No credit card required. How do the paid plans work?
 Paid plans are priced per user per month and billed for each active seat on your team. Pro: $20 per user/month, or $16 billed yearly, Team: $60 per user/month, or $54 billed yearly, and Ultra: $200 per user/month. How do cloud hours work?
 Each seat adds its plan's hours to one pool your team shares:
+Pro: 40 hours (320 GB-hours) per seat
 Team: 150 hours (1,200 GB-hours) per seat
 Ultra: 500 hours (4,000 GB-hours) per seat
 Hours assume a standard 4 vCPU / 8 GB workspace. We meter GB-hours, the memory of the machine times the hours it runs, so a machine with twice the memory uses hours twice as fast.
@@ -187,7 +203,9 @@ English
 Security
 Terms
 Privacy
+DPA
 MIT License
+Cookie settings
 Download for macOS Download
 Download for macOS Download
 </untrusted-page-text>
