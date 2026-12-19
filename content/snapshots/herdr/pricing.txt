@@ -10,9 +10,9 @@ look alike.
 Herdr is an app for running coding agents that you shape by asking. Every window here is Herdr. Someone imagined it, their agent built it, and they shared it.
 Download Herdr Browse the gallery →
 macOS, Windows and Linux. On your phone too →
-312 layouts 576 mods 533 people
+899 layouts 1812 mods 1545 people
 Click any window ↗ Close · Esc ← → See the layout →
-Not just looks: 576 mods add features too →
+Not just looks: 1812 mods add features too →
 One sentence in.
 A different app out.
 Ask your agent to change Herdr. Try one: Herdr 1 Terminals 2 Code 3 Board 4 Pasture 5 1998 6
@@ -96,6 +96,7 @@ Guide
 Blog
 Herdr TUI
 Privacy
+Security
 Community
 GitHub
 Discord
