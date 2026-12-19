@@ -5,6 +5,7 @@ Pricing and Plans | Replit
 Skip to content
 Product
 Agent
+Missions
 Databases
 Security
 Integrations
@@ -38,6 +39,7 @@ Newsroom
 Contact sales Log in Sign up
 Product
 Agent
+Missions
 Databases
 Security
 Integrations
@@ -100,7 +102,8 @@ SSO, SCIM & audit logs
 Advanced privacy controls
 Centralized security management
 Single-tenant & private networking options
-Dedicated premium support and much more
+Dedicated premium support
+Bring Your Own Cloud option and much more
 Contact sales Get started
 *Prices are subject to tax depending on your location. Replit Agent is powered by large language models. While it can produce powerful results, its behavior is probabilistic - meaning it may occasionally make mistakes.
 Frequently asked questions
@@ -132,7 +135,6 @@ Enterprise
 Pricing
 Resources
 Templates
-Gallery
 Customer stories
 Docs
 Blog
