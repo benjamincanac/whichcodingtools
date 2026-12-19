@@ -59,6 +59,7 @@ Included Plans from $20: 1,000 builds each UTC month for every $10 of plan, so $
 After that $0.01 per paid extra build, with a separate monthly limit that defaults to $0. Opt in and adjust it in your account . Included and trial builds are unaffected; builds never count toward your extra usage limit.
 jcode
 justrust
+Frame Kernel
 Enterprise
 Pricing
 Account
@@ -67,6 +68,7 @@ SDK
 Bench
 Support
 Demo Day hoodie
+Dinosaur
 Author
 GitHub
 Discord

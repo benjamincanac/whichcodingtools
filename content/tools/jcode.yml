@@ -67,10 +67,10 @@ pricing:
 status: active
 sources:
   - url: https://jcode.sh/pricing
-    verified_at: 2026-11-23
+    verified_at: 2026-12-19
     covers: [pricing, general]
   - url: https://jcode.sh/enterprise
-    verified_at: 2026-11-10
+    verified_at: 2026-12-19
     covers: [pricing]
   - url: https://github.com/1jehuang/jcode
     verified_at: 2026-09-04

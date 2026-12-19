@@ -9,6 +9,7 @@ Contact us
 jcode · justrust
 jcode
 justrust
+Frame Kernel
 Enterprise
 Pricing
 Account
@@ -17,6 +18,7 @@ SDK
 Bench
 Support
 Demo Day hoodie
+Dinosaur
 Author
 GitHub
 Discord
