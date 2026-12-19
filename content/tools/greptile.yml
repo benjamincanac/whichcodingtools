@@ -64,7 +64,7 @@ pricing:
 status: active
 sources:
   - url: https://www.greptile.com/pricing
-    verified_at: 2026-11-17
+    verified_at: 2026-12-19
     covers: [pricing]
   - url: https://www.greptile.com
     verified_at: 2026-12-15

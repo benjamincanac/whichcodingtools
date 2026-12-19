@@ -3,10 +3,15 @@
 <untrusted-page-text>
 Greptile Pricing - Free, Pro, and Enterprise Plans
 Introducing a new way to review your PRs. Read the announcement
-Examples Pricing Features
+Why Greptile
+Pricing Features
 Enterprise Blog Resources
 Contact sales Sign up
 Sign up
+Overview
+Why teams choose Greptile for code validation
+Examples
+See Greptile catching bugs in large OS repos
 TREX: Runtime Validation Beta
 Greptile Agent
 Independence
@@ -135,14 +140,14 @@ Product Enterprise Pricing Docs Zapier
 Status
 View status
 Company Examples Careers Blog Changelog Case Studies Brand
-Resources Grepository Content Library What is AI code review? Code review checklist Benchmarks Reports Greptile vs Coderabbit Greptile vs Bugbot Greptile vs Claude Code & Codex For YC Companies
+Resources Grepository Content Library What is AI code review? Code review checklist Benchmarks Reports Greptile vs Coderabbit Greptile vs Claude Code & Codex For YC Companies
 Support Contact us Security Privacy Policy DPA Terms of Service Report Bugs
 Socials
 Product Enterprise Pricing Docs Zapier
 Status
 View status
 Company Examples Careers Blog Changelog Case Studies Brand
-Resources Grepository Content Library What is AI code review? Code review checklist Benchmarks Reports Greptile vs Coderabbit Greptile vs Bugbot Greptile vs Claude Code & Codex For YC Companies
+Resources Grepository Content Library What is AI code review? Code review checklist Benchmarks Reports Greptile vs Coderabbit Greptile vs Claude Code & Codex For YC Companies
 Support Contact us Security Privacy Policy DPA Terms of Service Report Bugs
 Socials
 © 2026 Tabnam, Inc.
