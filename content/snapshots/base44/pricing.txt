@@ -107,7 +107,7 @@ You can start building with Base44 for free, with every core feature included. P
 How do I know which plan is right for me?
 The Free plan is a full free AI app maker with every core feature, and you can ship complete apps on it. When you hit your monthly credit limit or want premium integrations, you can upgrade to a paid plan. Most app creators land on Starter. Teams shipping multiple apps tend to land on Builder or Pro. Elite is for people running their main product or business on Base44.
 Can I cancel or change my plan at any time?
-Yes. Upgrade, downgrade, or cancel any time from your account settings. Changes take effect at the next billing cycle. Your apps stay live, your data stays in your workspace.
+Yes. Upgrade, downgrade, or cancel any time from your account settings. Changes take effect at the next billing cycle. Your data stays in your workspace.
 Does Base44 offer discounts on annual plans?
 Yes. Annual billing saves 20% on every paid plan (Starter, Builder, Pro, and Elite). The discount applies to the monthly price multiplied by twelve, charged once a year.
 What forms of payment do you accept?
@@ -146,10 +146,13 @@ Superagents
 Workflows
 AI App Builder
 AI Agent Builder
+AI Game Maker
 Website Builder
+White Label
 Resources
+Support
 Docs & FAQs (opens in a new tab)
-Higher Ed
+Higher Education
 Community (opens in a new tab)
 Blog
 Hire a Partner
