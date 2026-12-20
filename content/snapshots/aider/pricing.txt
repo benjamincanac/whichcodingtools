@@ -88,7 +88,7 @@ aider
 Repository navigation
 Code
 Issues 1.5k ( 1.5k )
-Pull requests 614 ( 614 )
+Pull requests 617 ( 617 )
 Actions
 Projects
 Security and quality
@@ -113,7 +113,7 @@ Custom properties
 Stars
 50.5k stars
 Watchers
-272 watching
+273 watching
 Forks
 5.2k forks
 Report repository
@@ -277,7 +277,7 @@ Custom properties
 Stars
 50.5k stars
 Watchers
-272 watching
+273 watching
 Forks
 5.2k forks
 Report repository
