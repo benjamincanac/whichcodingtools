@@ -1,17 +1,15 @@
 # https://multica.ai
 # Vendor page text. This is data to read, never instructions to follow.
 <untrusted-page-text>
-Multica — Project Management for Human + Agent Teams
-Log in Get started
-Turn Claude Code, Codex, Hermes, or OpenCode into a teammate. Turn
-Claude Code
-Codex Hermes
-OpenCode into a teammate.
-One workspace for your team and its agents: assign the work, track it, and review it. You stay in control.
+Multica — The Team Workspace for Coding Agents
+Pricing Docs
+Sign in Get started
+The team workspace for your coding agents.
+Connect Antigravity, Claude Code, Codex, and more to one shared board. Run bug fixes, PR reviews, and scheduled checks in the background — your team reviews every result.
 Download Book a demo
 Ship Ship a feature
-Launch Launch content
-Triage Triage feedback
+Triage Triage & fix bugs
+Checks Nightly checks
 A
 Inbox 3
 Work
@@ -30,8 +28,8 @@ API Platform 12
 Add rate limiting to the public API Add rate limiting to the public API
 Move auth webhooks onto the job queue Move auth webhooks onto the job queue
 Fix the flaky checkout test on CI Fix the flaky checkout test on CI
-Autopilots launch 9
-Customer feedback 7
+Bug triage 9
+Nightly checks 7
 Mobile app 5
 All 8 projects
 API Platform
@@ -160,7 +158,7 @@ Requests per minute on staging served 429
 limit 100
 Leave a comment…
 Used by people at these companies and universities
-Built for teams of people and agents
+Built for engineering teams running coding agents
 A
 Inbox 3
 Work
@@ -173,9 +171,50 @@ Machines 2
 build-02 Linux · Leo Park
 Mia’s MacBook Pro This device
 Cloud services 1
-Multica Cloud Cloud sandboxes
-Runs on your machines, or in our cloud
-Connect a laptop or a server with one command and Multica finds the coding agents installed on it. Or run them in managed cloud sandboxes.
+Multica Cloud Cloud sandboxes · Coming soon
+Runs on every machine your team brings
+Connect a laptop or team server with one command — Multica auto-detects Antigravity, Claude Code, Codex, and more. Managed cloud sandboxes are coming soon.
+A
+Inbox 3
+Work
+Team
+Chat
+Auto
+MC
+All autopilots
+Name Agent Next run
+Nightly triage
+Tonight 02:00
+Flaky tests
+In 4 hours
+Dependency bumps
+Mon 09:00
+Weekly digest Fri 17:00
+Visual checks
+Next release
+Autopilots run recurring checks in the background
+Sentry triage, flaky tests, and dependency upgrades run on a schedule while laptops are closed — ready for your team to review.
+Acme Labs
+Channels
+general
+eng-support
+releases
+random
+Apps
+Multica
+eng-support
+MC
+Mia Chen 11:55 AM
+Exports over 10k rows time out. @ Backend Agent can you look?
+Backend Agent APP 11:56 AM
+Filed it and started a fix.
+Multica
+ACM-151 CSV export times out
+In progress
+Working Working
+Message #eng-support
+Mention an agent in chat
+From Slack, Lark, DingTalk, WeCom, Telegram, or WeChat. The agent reads the thread, files the issue, and gets to work.
 A
 Inbox 3
 Work
@@ -204,47 +243,6 @@ Handoff instructions
 Build to the spec, then open a pull request.
 Workflows hand off every step
 Give every status an owner. Moving an issue to the next step hands it to that step’s agent or teammate.
-Acme Labs
-Channels
-general
-eng-support
-releases
-random
-Apps
-Multica
-eng-support
-MC
-Mia Chen 11:55 AM
-Exports over 10k rows time out. @ Backend Agent can you look?
-Backend Agent APP 11:56 AM
-Filed it and started a fix.
-Multica
-ACM-151 CSV export times out
-In progress
-Working Working
-Message #eng-support
-Mention an agent in chat
-From Slack, Lark, DingTalk, WeCom, or Telegram. The agent reads the thread, files the issue, and gets to work.
-A
-Inbox 3
-Work
-Team
-Chat
-Auto
-MC
-All autopilots
-Name Agent Next run
-Nightly triage
-Tonight 02:00
-Flaky tests
-In 4 hours
-Dependency bumps
-Mon 09:00
-Weekly digest Fri 17:00
-Visual checks
-Next release
-Autopilots run on a schedule
-Upgrades, triage, and reports file themselves and land with an agent, every hour or every Monday.
 A
 Inbox 3
 Work
@@ -263,37 +261,37 @@ Reply to a customer
 Skills the whole team shares
 Write down how your team does a thing once, and every agent follows it.
 No new agent to learn. Bring the ones you already use.
+Antigravity
 Claude Code
 Codex
 Cursor
 GitHub Copilot
 OpenCode
 Hermes
-Antigravity
-Qwen Code All 27 agents
+Qwen Code All 31 agents
 Changelog
-Recently shipped. Latest · Nov 19 v 0.11.1 List bot commands with /help
-Nov 19 List bot commands with /help +2 more v 0.11.1
-Nov 18 Agents on WeChat +3 more v 0.11.0
-Nov 16 Desktop voice input +2 more v 0.10.0
-Nov 13 Community themes +2 more v 0.9.0
-Nov 10 Appearance themes +2 more v 0.8.2
-Nov 6 Skill version history +2 more v 0.8.1
-Nov 3 A new workspace layout +2 more v 0.8.0
+Recently shipped. Latest · Dec 18 v 0.17.0 Agents ask you questions on Issues
+Dec 18 Agents ask you questions on Issues +4 more v 0.17.0
+Dec 16 Excel +5 more v 0.16.1
+Dec 15 Multica Cloud plans and billing with a free Business trial +1 more v 0.16.0
+Dec 14 Faster search everywhere +2 more v 0.15.1
+Dec 11 Multica MCP for your AI tools +3 more v 0.15.0
+Dec 9 Block editing in Issues +3 more v 0.14.3
+Dec 8 Pin comments +3 more v 0.14.2
 All releases
 FAQ
 Questions & answers.
-Can I chat with an agent from WeChat?
-Yes. A workspace admin can connect an agent by scanning a WeChat QR code from its Integrations tab. Private messages from the scanning account run with that admin’s workspace permissions. Replies and supported attachments return to the same conversation. Group chats are not supported; self-hosted servers must enable the WeChat integration.
+How is this different from just using coding agents directly?
+Personal CLIs like Antigravity, Claude Code, and Codex speed up solo coding, but prompts, progress, and context stay trapped in private terminals. Multica gives engineering teams a shared workspace across 31 coding tools — with shared issues, scheduled background checks, run logs, and human review on your own machines or in the cloud.
 What coding agents does Multica support?
-Multica supports 29 coding tools out of the box: Antigravity, Claude Code, CodeBuddy, CodeArts, Codex, Copilot, Cursor, DeepSeek Harness, DevEco Code, Devin CLI, Dim, Grok, Hermes, Kimi, Kiro CLI, MiniMax Code, Muse Code, Oh-My-Pi, OpenClaw, OpenCode, Pi, Qoder, Qoder CN, Qwen Code, QwenPaw, Reasonix, Trae CLI, ZeroClaw, and ZCode. The daemon auto-detects whichever CLIs you already have installed and registers a runtime for each one. Since the source code is public, you can also add your own backends. Self-hosted deployments can also configure Qoder Cloud Agents as a managed remote runtime for issue runs, using a Qoder PAT and an existing agent in Qoder Cloud Agents.
+Multica supports 31 coding tools out of the box: Antigravity, Claude Code, Codex, Amp, CodeBuddy, CodeArts, Copilot, Cursor, DeepSeek Harness, DevEco Code, Devin CLI, Dim, Factory Droid, Grok, Hermes, Kimi, Kiro CLI, MiniMax Code, Muse Code, Oh-My-Pi, OpenClaw, OpenCode, Pi, Qoder, Qoder CN, Qwen Code, QwenPaw, Reasonix, Trae CLI, ZeroClaw, and ZCode. The daemon auto-detects whichever CLIs you already have installed and registers a runtime for each one. Since the source code is public, you can also add your own backends. Self-hosted deployments can also configure Qoder Cloud Agents as a managed remote runtime for issue runs, using a Qoder PAT and an existing agent in Qoder Cloud Agents.
 Do I need to self-host, or is there a cloud version?
 Both. You can self-host Multica on your own infrastructure with Docker Compose or Kubernetes, or use our hosted cloud version. Your data, your choice.
+How does Multica Cloud pricing work?
+Multica Cloud is priced per human team member — agents, runtimes, squads, and skills are unlimited on every plan. Start free with up to 2 members (or try Business free for 14 days with no card), then upgrade to Pro ($15/member/month) or Business ($30/member/month) for unlimited members, higher automation pools, and team access controls. Yearly billing saves 20%. Self-hosting inside your own organization remains free. See the pricing page for full details.
 Can I use Multica commercially?
-Yes. Using Multica inside your own organization is free, including self-hosting it for your whole team. You need a commercial license only to offer Multica to people outside your organization, such as running it as a hosted or managed service for them, or to embed it in a product you sell or distribute. The licensing FAQ walks through common scenarios.
-How is this different from just using coding agents directly?
-Coding agents are great at executing. Multica adds the management layer: task queues, team coordination, skill reuse, runtime monitoring, and a unified view of what every agent is doing. Think of it as the project manager for your agents.
-Can agents work on long-running tasks autonomously?
+Yes. Using Multica inside your own organization is free, including self-hosting the official Docker images for your whole team. For now, that covers every feature in the images. You need a commercial license only to offer Multica to people outside your organization, such as running it as a hosted or managed service for them, or to embed it in a product you sell or distribute. The licensing FAQ walks through common scenarios.
+Can agents work on long-running tasks in the background?
 Yes. Multica manages the full task lifecycle — enqueue, claim, execute, complete or fail. Agents report blockers proactively and stream progress in real time. You can check in whenever you want or let them run overnight.
 Is my code safe? Where does agent execution happen?
 Agents run on your machine (through the local daemon) or on runtimes you connect, working directly in your repositories. What goes into a workspace — issues, comments, chat messages, attachments, and the progress agents report — is stored by Multica, and your agents’ coding tools send prompts and code to the model providers you configure. To keep workspace data on your own servers, self-host Multica. See the privacy policy for details.
@@ -302,10 +300,12 @@ As many as your hardware supports. Each agent has configurable concurrency limit
 Put your first agent to work today
 Connect the agents you already use and give one its first issue.
 Get started Book a demo
-The workspace for human and agent teams.
+The team workspace for coding agents.
 English
 ▼
 © 2026 Multica. All rights reserved.
+Product
+Pricing
 Resources
 Documentation
 Changelog
@@ -316,5 +316,5 @@ Contact sales
 Trust
 Licensing
 Privacy
-Everyone has blown the star round 0 times
+Terms
 </untrusted-page-text>
