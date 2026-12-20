@@ -36,7 +36,7 @@ Your source for the latest features, improvements, and fixes across GitHub produ
 Businesses
 By Stage
 Enterprises
-Team
+Small and medium teams
 Startups
 Nonprofits
 By Industry
@@ -88,7 +88,7 @@ dmux
 Repository navigation
 Code
 Issues 23 ( 23 )
-Pull requests 16 ( 16 )
+Pull requests 17 ( 17 )
 Actions
 Projects
 Security and quality
@@ -96,7 +96,7 @@ Insights
 More items
 dmux Public
 Notifications You must be signed in to change notification settings
-Fork 139 ( 139 )
+Fork 140 ( 140 )
 Star 1.8k ( 1.8k ) You must be signed in to star a repository
 About
 A dev agent multiplexer for git worktrees and coding agents.
@@ -115,7 +115,7 @@ Stars
 Watchers
 6 watching
 Forks
-139 forks
+140 forks
 Report repository
 main
 Branches
@@ -299,7 +299,7 @@ Stars
 Watchers
 6 watching
 Forks
-139 forks
+140 forks
 Report repository
 Releases
 Packages
