@@ -36,7 +36,7 @@ Your source for the latest features, improvements, and fixes across GitHub produ
 Businesses
 By Stage
 Enterprises
-Team
+Small and medium teams
 Startups
 Nonprofits
 By Industry
@@ -87,8 +87,8 @@ earendil-works
 pi
 Repository navigation
 Code
-Issues 242 ( 242 )
-Pull requests 41 ( 41 )
+Issues 272 ( 272 )
+Pull requests 58 ( 58 )
 Discussions
 Actions
 Projects
@@ -113,7 +113,7 @@ Latest commit
 History
 History
 History
-95 lines (61 loc) · 3.98 KB
+99 lines (63 loc) · 4.57 KB
 main
 Breadcrumbs
 pi
@@ -127,7 +127,7 @@ File metadata and controls
 Preview
 Code
 Blame
-95 lines (61 loc) · 3.98 KB
+99 lines (63 loc) · 4.57 KB
 Raw
 Copy raw file
 Download raw file
@@ -173,6 +173,8 @@ npm run check
 Read CONTRIBUTING.md before opening an issue or pull request. It defines the contribution gate, issue quality bar, and required checks. Read AGENTS.md for repository-specific implementation, testing, dependency, and release rules.
 License
 MIT
+Forks and the Google AI Ultra plan sign-in
+pi's Google AI Ultra plan sign-in uses a Google OAuth client that Google approved for pi only ( PI_GOOGLE_AI_ULTRA_CLIENT in packages/coding-agent/src/core/client-identity.ts ). Forks and other apps built on pi's packages must register their own Google OAuth client and replace pi's. @earendil-works/pi-ai ships no client; see OAuth Providers in its README.
 Footer
 &copy; 2026 GitHub, Inc.
 Footer navigation
