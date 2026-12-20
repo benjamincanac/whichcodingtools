@@ -36,7 +36,7 @@ Your source for the latest features, improvements, and fixes across GitHub produ
 Businesses
 By Stage
 Enterprises
-Team
+Small and medium teams
 Startups
 Nonprofits
 By Industry
@@ -88,15 +88,15 @@ sculptor
 Repository navigation
 Code
 Issues
-Pull requests 32 ( 32 )
+Pull requests 31 ( 31 )
 Actions
 Security and quality
 Insights
 More items
 sculptor Public
 Notifications You must be signed in to change notification settings
-Fork 24 ( 24 )
-Star 285 ( 285 ) You must be signed in to star a repository
+Fork 26 ( 26 )
+Star 289 ( 289 ) You must be signed in to star a repository
 About
 Build product with grounded, parallel coding agents.
 Resources
@@ -109,11 +109,11 @@ Security policy
 Activity
 Custom properties
 Stars
-285 stars
+289 stars
 Watchers
 0 watching
 Forks
-24 forks
+26 forks
 Report repository
 main
 Branches
@@ -123,8 +123,8 @@ Code
 Open more actions menu
 Latest commit
 History
-2,596 Commits
-2,596 Commits
+2,709 Commits
+2,709 Commits
 Folders and files
 Name Name
 Last commit message
@@ -290,11 +290,11 @@ Security policy
 Activity
 Custom properties
 Stars
-285 stars
+289 stars
 Watchers
 0 watching
 Forks
-24 forks
+26 forks
 Report repository
 Releases
 Packages
