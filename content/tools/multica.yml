@@ -58,23 +58,55 @@ pricing:
       limits:
         - Full source under the Multica License, self-hosted with Docker Compose, a single binary, or Kubernetes
         - No artificial cap on the number of agents, limited only by your own hardware
-    - id: cloud
-      name: Hosted cloud
-      price: null
-      contact_sales: true
+    - id: free
+      name: Free
+      price: 0
       per: flat
       audience: team
       limits:
-        - Hosted cloud version and managed cloud sandboxes, no price published
-  notes: The homepage offers a hosted cloud version and managed cloud sandboxes with no published price, and a Contact sales link. The local daemon and self-hosted runtimes work today.
+        - Up to 2 members with unlimited agents, runtimes, squads and skills
+        - 200 autopilot runs per month
+        - 1 GB file storage
+    - id: pro
+      name: Pro
+      price: 15
+      price_annual: 12
+      audience: team
+      limits:
+        - Unlimited members
+        - 1,000 autopilot runs per member per month
+        - 10 GB storage per member
+    - id: business
+      name: Business
+      price: 30
+      price_annual: 24
+      audience: team
+      trial_days: 14
+      limits:
+        - Agent and runtime access for specific members
+        - 3,000 autopilot runs per member per month
+        - 100 GB storage per member
+    - id: enterprise
+      name: Enterprise
+      price: null
+      contact_sales: true
+      per: flat
+      audience: enterprise
+      limits:
+        - SAML SSO and SCIM, audit log, IP allowlist
+        - Custom branding and domain, self-hosted deployment
+  notes: Multica Cloud is priced per human member, agents are unlimited on every plan. The self-hosted Community edition is free for internal use in your organization.
 status: active
 sources:
   - url: https://multica.ai
-    verified_at: 2026-11-22
+    verified_at: 2026-12-20
     covers: [general, features, pricing]
   - url: https://multica.ai/download
-    verified_at: 2026-11-22
+    verified_at: 2026-12-20
     covers: [platforms, pricing]
+  - url: https://multica.ai/pricing
+    verified_at: 2026-12-20
+    covers: [pricing]
   - url: https://multica.ai/docs/daemon-runtimes
     verified_at: 2026-09-02
     covers: [wraps, general]
