@@ -36,7 +36,7 @@ Your source for the latest features, improvements, and fixes across GitHub produ
 Businesses
 By Stage
 Enterprises
-Team
+Small and medium teams
 Startups
 Nonprofits
 By Industry
@@ -87,18 +87,18 @@ aaif-goose
 goose
 Repository navigation
 Code
-Issues 381 ( 381 )
-Pull requests 123 ( 123 )
+Issues 453 ( 453 )
+Pull requests 182 ( 182 )
 Discussions
 Actions
 Projects
-Security and quality 1 ( 1 )
+Security and quality 4 ( 4 )
 Insights
 More items
 goose Public
 Notifications You must be signed in to change notification settings
-Fork 6.7k ( 6.7k )
-Star 56.9k ( 56.9k ) You must be signed in to star a repository
+Fork 6.8k ( 6.8k )
+Star 57.9k ( 57.9k ) You must be signed in to star a repository
 About
 an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM
 goose-docs.ai/
@@ -116,11 +116,11 @@ Security policy
 Activity
 Custom properties
 Stars
-56.9k stars
+57.9k stars
 Watchers
-286 watching
+279 watching
 Forks
-6.7k forks
+6.8k forks
 Report repository
 main
 Branches
@@ -130,8 +130,8 @@ Code
 Open more actions menu
 Latest commit
 History
-6,096 Commits
-6,096 Commits
+6,260 Commits
+6,260 Commits
 Folders and files
 Name Name
 Last commit message
@@ -304,11 +304,11 @@ Security policy
 Activity
 Custom properties
 Stars
-56.9k stars
+57.9k stars
 Watchers
-286 watching
+279 watching
 Forks
-6.7k forks
+6.8k forks
 Report repository
 Releases
 Used by
