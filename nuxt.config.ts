@@ -1,10 +1,3 @@
-import { createRequire } from 'node:module'
-
-// satori loads harfbuzz's wasm from a runtime `__dirname` path, so node-file-trace never sees it
-// and the Vercel function ships hb.js without hb.wasm. harfbuzzjs is satori's dependency, not ours,
-// so it only resolves from there.
-const harfbuzzWasm = createRequire(createRequire(import.meta.url).resolve('satori')).resolve('harfbuzzjs/hb.wasm')
-
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -110,9 +103,6 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-06-30',
 
   nitro: {
-    externals: {
-      traceInclude: [harfbuzzWasm]
-    },
     prerender: {
       // `nuxt-llms` registers both of these as prerender routes. Nothing on this site is
       // prerendered on purpose: `vercel.json` skips the build for content-only commits and
