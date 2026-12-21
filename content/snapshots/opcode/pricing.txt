@@ -88,7 +88,7 @@ opcode
 Repository navigation
 Code
 Issues 267 ( 267 )
-Pull requests 66 ( 66 )
+Pull requests 67 ( 67 )
 Discussions
 Actions
 Projects
@@ -114,7 +114,7 @@ Custom properties
 Stars
 22.5k stars
 Watchers
-102 watching
+101 watching
 Forks
 1.7k forks
 Report repository
@@ -450,7 +450,7 @@ Custom properties
 Stars
 22.5k stars
 Watchers
-102 watching
+101 watching
 Forks
 1.7k forks
 Report repository
