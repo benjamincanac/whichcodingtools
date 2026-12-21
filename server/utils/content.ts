@@ -1,4 +1,4 @@
-import { comarkContent, type JsonSchema, type Source } from 'comark-content'
+import { createContent as comarkContent, type JsonSchema, type Source } from 'comark-content'
 import fs from 'comark-content/sources/fs'
 import forge from 'comark-content/sources/forge'
 import yaml from 'comark-content/plugins/yaml'
