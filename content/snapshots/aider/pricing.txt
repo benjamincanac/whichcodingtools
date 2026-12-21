@@ -97,7 +97,7 @@ More items
 aider Public
 Notifications You must be signed in to change notification settings
 Fork 5.2k ( 5.2k )
-Star 50.5k ( 50.5k ) You must be signed in to star a repository
+Star 50.6k ( 50.6k ) You must be signed in to star a repository
 About
 aider is AI pair programming in your terminal
 aider.chat/
@@ -111,7 +111,7 @@ Contributing
 Activity
 Custom properties
 Stars
-50.5k stars
+50.6k stars
 Watchers
 273 watching
 Forks
@@ -275,7 +275,7 @@ Contributing
 Activity
 Custom properties
 Stars
-50.5k stars
+50.6k stars
 Watchers
 273 watching
 Forks
