@@ -2,7 +2,7 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
     '@nuxt/ui',
-    '@comark/nuxt',
+    '@comark/vue',
     '@nuxtjs/robots',
     '@nuxtjs/sitemap',
     '@vercel/analytics',

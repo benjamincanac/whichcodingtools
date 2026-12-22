@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@agent-browser/eve": "^0.45.0",
-    "@comark/nuxt": "^0.10.1",
+    "@comark/vue": "^0.10.1",
     "@iconify-json/lucide": "^1.2.168",
     "@iconify-json/simple-icons": "^1.2.107",
     "@nuxt/ui": "^4.13.3",
