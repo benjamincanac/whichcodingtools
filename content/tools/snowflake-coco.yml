@@ -1,0 +1,46 @@
+slug: snowflake-coco
+name: Snowflake CoCo
+description: Snowflake's coding agent for data work. CLI and desktop IDE with MCP, skills, subagents and hooks, also in Snowsight, and hosted by ACP editors such as Zed and JetBrains.
+layer: harness
+secondary_layers: [editor]
+vendor: Snowflake
+homepage: https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code
+links:
+  docs: https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-cli
+  pricing: https://signup.snowflake.com/cortex-code
+platforms: [macos, linux, windows, web]
+install:
+  - method: curl
+    command: curl -LsS https://ai.snowflake.com/static/cc-scripts/install.sh | sh
+  - method: download
+    url: https://signup.snowflake.com/cortex-code
+  - method: curl
+    command: irm https://ai.snowflake.com/static/cc-scripts/install.ps1 | iex
+license:
+  spdx: proprietary
+  kind: proprietary
+models:
+  providers: [anthropic, openai, google, xai]
+  byok: none
+  local: false
+  notes: Uses the Cortex models your Snowflake role can access, including Claude, OpenAI GPT, Gemini and Grok, plus Auto routing options.
+features: [mcp-client, acp-agent, subagents, hooks, plugins, sandboxing]
+pricing:
+  tiers:
+    - id: pay-as-you-go
+      name: Pay as you go
+      price: null
+      audience: enterprise
+      overage:
+        kind: api-list
+      limits:
+        - Billed on token consumption for companies with an existing Snowflake account
+  notes: Individuals sign up for a 30 day trial that converts to a paid subscription with a fixed monthly amount of usage. The subscription price is on a signup page that renders client side and is not recorded here yet.
+status: active
+sources:
+  - url: https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code
+    verified_at: 2026-12-22
+    covers: [features, general, platforms, pricing]
+  - url: https://docs.snowflake.com/en/user-guide/cortex-code/cortex-code-cli
+    verified_at: 2026-12-22
+    covers: [models, platforms]
