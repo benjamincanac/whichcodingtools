@@ -3,8 +3,8 @@
 <untrusted-page-text>
 Qodo Plans & Pricing | 14-Day Free Trial
 Skip to content
-New: Auto Approval Workflows and Agent Session Review
-See what shipped →
+New: Internal Component Map That Keeps Up With Every Merge
+Learn more →
 Log in
 Platform
 Book a Demo
@@ -47,7 +47,7 @@ Log in
 Log in
 Book a Demo
 Start Trial
-32.7K
+32.8K
 Code Quality that Scales with Your Team
 $0.015/credit, pooled across the team
 Switch packs anytime
