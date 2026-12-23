@@ -8,12 +8,12 @@ Kimchi Coding The governed AI coding platform Inference Serverless API for open-
 Enterprise
 Pricing
 Resources
-Blog Careers Docs Contact Us
+Case Studies Docs Blog Careers Contact us
 Sign in
 Get Started ☰
 Product
 Kimchi Coding The governed AI coding platform Inference Serverless API for open-source models Studio Visual workspace for AI agents Code Review AI-powered pull-request review Secure Workspaces New Cloud runtimes for coding agents Deployment SaaS, hybrid, or self-hosted in your VPC Enterprise Pricing Resources
-Blog Careers Docs Contact Us Sign in
+Case Studies Docs Blog Careers Contact us Sign in
 United States app.kimchi.dev Europe app.eu.kimchi.dev
 Get Started
 Flexible pricing for every team
