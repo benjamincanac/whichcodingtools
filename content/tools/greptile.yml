@@ -28,31 +28,43 @@ models:
 features: [diff-review, parallel-agents]
 pricing:
   tiers:
-    - id: starter
-      name: Starter
-      price: 0
-      audience: individual
-      included:
-        amount: 50
-        unit: credits
-        period: month
-      limits:
-        - 1 active developer, unlimited repositories
     - id: pro
       name: Pro
       price: null
       per: flat
       audience: team
-      trial_days: 14
+      included:
+        amount: 100
+        unit: credits
+        period: once
+        usd_value: 100
+        notes: Free credits valid for 2 weeks.
       overage:
         kind: credits
         rate: 1
-        notes: Credits are bought as needed at $1 each, shared across the whole organization.
+        notes: Pay as you go at $1 per credit, shared across the whole organization.
       limits:
-        - Unlimited developers and agents, no seat fees
+        - Unlimited developers and agents, unlimited repositories
         - Learning and custom context, Knowledge Base MCP, cross-repo context
         - Team analytics dashboard
         - Jira, Linear, Notion and coding agent integrations
+    - id: core
+      name: Core
+      price: 100
+      audience: individual
+      included:
+        amount: 100
+        unit: credits
+        period: once
+        usd_value: 100
+        notes: Free credits valid for 2 weeks.
+      overage:
+        kind: credits
+        rate: 1
+        notes: Unlimited Lite reviews, everything beyond Lite at $1 per credit.
+      limits:
+        - One developer only
+        - Unlimited Lite reviews
     - id: enterprise
       name: Enterprise
       price: null
@@ -60,11 +72,11 @@ pricing:
       audience: enterprise
       limits:
         - Self-hosting in your own infrastructure, SSO and SAML, GitHub Enterprise support
-  notes: A Base review costs 1 credit, a Plus review costs 3 and an Apex review costs 10. No annual price is published.
+  notes: A Lite review costs 0.25 credits on Pro, a Base review costs 1 credit, a Plus review costs 3 and an Apex review costs 10. No annual price is published.
 status: active
 sources:
   - url: https://www.greptile.com/pricing
-    verified_at: 2026-12-19
+    verified_at: 2026-12-23
     covers: [pricing]
   - url: https://www.greptile.com
     verified_at: 2026-12-15
