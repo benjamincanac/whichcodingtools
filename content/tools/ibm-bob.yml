@@ -77,7 +77,7 @@ pricing:
 status: active
 sources:
   - url: https://bob.ibm.com/pricing
-    verified_at: 2026-12-18
+    verified_at: 2026-12-23
     covers: [pricing]
   - url: https://bob.ibm.com
     verified_at: 2026-10-20
