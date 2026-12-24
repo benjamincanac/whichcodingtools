@@ -7,15 +7,16 @@ Products
 Kimi
 Kimi Work
 Kimi Code
+Kimi App
 Kimi Browser Extension
-Kimi Office Extension
+Kimi for Office
 Downloads
 All products
 API API
 Business Business
 Kimi Business Business plans Contact sales
 Research Research
-Kimi K3.1 Pro Kimi K3 PerceptionBench Kimi K2.6 Agent Swarm WorldVQA Kimi K2.5 Kimi Vendor Verifier Kimi K2 Thinking Kimi K2
+Kimi K3.2 Flash Kimi K3.1 Pro Kimi K3 PerceptionBench Kimi K2.6 Agent Swarm WorldVQA Kimi K2.5 Kimi Vendor Verifier Kimi K2 Thinking Kimi K2
 All research
 Help Help
 Pricing Pricing
@@ -78,11 +79,11 @@ Project storage 20GB 20GB 20GB 50GB 50GB
 Membership features share one credit pool, metered by actual usage. The task counts above do not represent a fixed number of monthly uses.
 What happens to legacy plans?
 Andante, Moderato, Allegretto, and Allegro are legacy plans. Existing subscribers keep their plan names, benefit rules, and auto-renewal arrangements. They can continue using and renewing their plan, or upgrade through the options shown on the subscription page. Switching to a new plan is optional.
-Legacy plans retain both a rolling 5-hour Kimi Code limit and a weekly limit. New plans with Kimi Code access retain the rolling 5-hour limit and have no weekly limit. Both use the monthly shared credit pool. Go does not include Kimi Code; Plus and higher new plans do. Legacy Andante and higher plans retain Kimi Code access.
+Kimi Code has a rolling 5-hour usage limit and no weekly limit. Exhausting the monthly shared credit pool also affects Kimi Code.
 See the official Kimi Code membership guide for details.
 Billing
 Credit pool : All membership features, including website deployment, Deep Research, PPT, Kimi Code, Kimi Work, Kimi Claw, K3, and K3 Swarm, share one credit pool and are deducted based on actual token consumption. If any feature uses up the credits, your use of other features will also be affected.
-Kimi Code limits : New plans with Kimi Code access (Plus and higher) have a rolling 5-hour usage limit and no weekly limit. Legacy plans retain both rolling 5-hour and weekly limits. These are usage limits, not a cap of five hours of use per week, and apply only to Kimi Code. Exhausting the monthly shared credit pool also affects Kimi Code.
+Kimi Code limits : Kimi Code has a rolling 5-hour usage limit and no weekly limit. Exhausting the monthly shared credit pool also affects Kimi Code.
 Monthly refresh : Credits are refreshed automatically each billing cycle.
 What is a token?
 A token is the smallest unit of text processed by an LLM. In Chinese, 1 Chinese character is usually about 1–2 tokens; in English, 1 word is usually about 1–1.5 tokens. Both what you enter and what Kimi outputs consume tokens.
@@ -107,12 +108,12 @@ You can view your current credit balance as a percentage, the next refresh time,
 Usage detail data may have a short delay. Please refer to the current credit display.
 What happens if I run out of credits?
 Tasks already in progress can be completed normally. New tasks will show an insufficient credits prompt. You can:
-Wait for credits to refresh automatically each month; for a Kimi Code usage limit, check the console for the reset time (weekly limits apply only to legacy plans)
+Wait for credits to refresh automatically each month; for a Kimi Code usage limit, check the console for the reset time
 Upgrade to a higher-tier membership for more credits
 Purchase an Extra Usage pack : once enabled, you pay as you go and don't need to wait for credits to refresh
 Join official campaigns to receive bonus credits
 Can I use all credits on one feature?
-Yes. All membership features share one credit pool, and you can allocate it freely. Please note: if one feature uses up your credits, other features will also be affected. New plans with Kimi Code access (Plus and higher) have a rolling 5-hour usage limit and no weekly limit. Legacy plans retain both rolling 5-hour and weekly limits. These are usage limits, not a cap of five hours of use per week, and apply only to Kimi Code. Exhausting the monthly shared credit pool also affects Kimi Code.
+Yes. All membership features share one credit pool, and you can allocate it freely. Please note: if one feature uses up your credits, other features will also be affected. Kimi Code has a rolling 5-hour usage limit and no weekly limit. Exhausting the monthly shared credit pool also affects Kimi Code.
 Are paid services refundable?
 Paid services are virtual services. Once successfully purchased and activated, they are deemed consumed. Unless otherwise provided by laws and regulations, they cannot be refunded or transferred. Please carefully check the service and benefit details, price, and validity period before purchase.
 Reminder on purchases by minors
@@ -148,10 +149,10 @@ Reminder on purchases by minors
 More Membership Questions
 System
 English
-Products Kimi Kimi Work Kimi Code Kimi Browser Extension Kimi Platform Downloads All products
+Products Kimi Kimi Work Kimi Code Kimi App Kimi Browser Extension Kimi for Office Kimi Platform Downloads All products
 Pricing Individual Business API
 Business Kimi Business Contact sales
-Research Kimi K3.1 Pro tech blog Kimi K3 tech blog Kimi K2.6 tech blog Kimi K2.5 tech blog PerceptionBench Agent Swarm WorldVQA All research
-Company About us Moonshot AI Brand guidelines Terms of Service Privacy Policy
+Research Kimi K3.2 Flash tech blog Kimi K3.1 Pro tech blog Kimi K3 tech blog Kimi K2.6 tech blog Kimi K2.5 tech blog PerceptionBench Agent Swarm WorldVQA All research
+Company Moonshot AI Brand guidelines Terms of Service Privacy Policy
 © 2026 Moonshot AI | 京ICP备2023011302号-14 | 京B2-20240852 | 京公网安备11010802043150号
 </untrusted-page-text>

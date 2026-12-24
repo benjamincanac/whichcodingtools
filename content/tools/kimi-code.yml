@@ -44,7 +44,7 @@ pricing:
       audience: individual
       overage:
         kind: rate-limited
-        notes: Kimi Code has its own five hour and weekly limit separate from the shared membership credits.
+        notes: On current plans Kimi Code has its own rolling five hour limit and no weekly limit (legacy plans keep both), and exhausting the shared monthly credit pool also affects it.
       limits:
         - 2 concurrent tasks, 10 scheduled tasks, Kimi Code available
     - id: pro
@@ -88,7 +88,7 @@ sources:
     verified_at: 2026-11-03
     covers: [pricing]
   - url: https://www.kimi.com/en/help/membership/membership-overview
-    verified_at: 2026-11-03
+    verified_at: 2026-12-24
     covers: [pricing]
   - url: https://www.kimi.com/code/docs/
     verified_at: 2026-08-23
