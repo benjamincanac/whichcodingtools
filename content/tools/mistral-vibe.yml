@@ -49,6 +49,13 @@ pricing:
         notes: Pay-as-you-go credits past the plan limit at API rate.
       limits:
         - All-day coding in the CLI, IDE or on web
+    - id: max
+      name: Max
+      price: 74.99
+      audience: individual
+      limits:
+        - 5x Pro's usage in Vibe, in the CLI, IDE or on web
+        - Faster responses and priority access at peak times
     - id: team
       name: Team
       price: 24.99
@@ -75,7 +82,7 @@ pricing:
 status: active
 sources:
   - url: https://mistral.ai/pricing
-    verified_at: 2026-12-16
+    verified_at: 2026-12-24
     covers: [pricing]
   - url: https://mistral.ai/products/vibe/code/
     verified_at: 2026-08-23
@@ -87,5 +94,5 @@ sources:
     verified_at: 2026-08-23
     covers: [models, platforms]
   - url: https://mistral.ai/news/mistral-vibe-2-0/
-    verified_at: 2026-11-18
+    verified_at: 2026-12-24
     covers: [pricing, features]
