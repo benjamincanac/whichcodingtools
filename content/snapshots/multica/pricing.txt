@@ -270,14 +270,14 @@ OpenCode
 Hermes
 Qwen Code All 31 agents
 Changelog
-Recently shipped. Latest · Dec 18 v 0.17.0 Agents ask you questions on Issues
+Recently shipped. Latest · Dec 23 v 0.17.2 One New Issue dialog
+Dec 23 One New Issue dialog +4 more v 0.17.2
+Dec 21 Read files beside Chat and Issues +3 more v 0.17.1
 Dec 18 Agents ask you questions on Issues +4 more v 0.17.0
 Dec 16 Excel +5 more v 0.16.1
 Dec 15 Multica Cloud plans and billing with a free Business trial +1 more v 0.16.0
 Dec 14 Faster search everywhere +2 more v 0.15.1
 Dec 11 Multica MCP for your AI tools +3 more v 0.15.0
-Dec 9 Block editing in Issues +3 more v 0.14.3
-Dec 8 Pin comments +3 more v 0.14.2
 All releases
 FAQ
 Questions & answers.
@@ -288,7 +288,7 @@ Multica supports 31 coding tools out of the box: Antigravity, Claude Code, Codex
 Do I need to self-host, or is there a cloud version?
 Both. You can self-host Multica on your own infrastructure with Docker Compose or Kubernetes, or use our hosted cloud version. Your data, your choice.
 How does Multica Cloud pricing work?
-Multica Cloud is priced per human team member — agents, runtimes, squads, and skills are unlimited on every plan. Start free with up to 2 members (or try Business free for 14 days with no card), then upgrade to Pro ($15/member/month) or Business ($30/member/month) for unlimited members, higher automation pools, and team access controls. Yearly billing saves 20%. Self-hosting inside your own organization remains free. See the pricing page for full details.
+Multica Cloud is priced per human team member on Pro ($12/member/month billed yearly) and Business ($24/member/month billed yearly), or flat-rate with unlimited members on Scale ($299/month billed yearly) — agents, runtimes, squads, and skills are unlimited on every plan. Start free with up to 2 members (or try Business free for 14 days with no card). Self-hosting inside your own organization remains free. See the pricing page for full details.
 Can I use Multica commercially?
 Yes. Using Multica inside your own organization is free, including self-hosting the official Docker images for your whole team. For now, that covers every feature in the images. You need a commercial license only to offer Multica to people outside your organization, such as running it as a hosted or managed service for them, or to embed it in a product you sell or distribute. The licensing FAQ walks through common scenarios.
 Can agents work on long-running tasks in the background?
