@@ -61,17 +61,17 @@ sources:
     verified_at: 2026-12-21
     covers: [pricing, license, platforms, general]
   - url: https://goose-docs.ai/docs/getting-started/providers
-    verified_at: 2026-08-23
+    verified_at: 2026-12-24
     covers: [models]
   - url: https://goose-docs.ai/docs/guides/acp-providers/
-    verified_at: 2026-08-23
+    verified_at: 2026-12-24
     covers: [wraps, features]
   - url: https://goose-docs.ai/docs/guides/acp-clients
     verified_at: 2026-08-23
     covers: [features]
   - url: https://goose-docs.ai/docs/guides/recipes/session-recipes
-    verified_at: 2026-08-23
+    verified_at: 2026-12-24
     covers: [features]
   - url: https://goose-docs.ai
-    verified_at: 2026-08-23
+    verified_at: 2026-12-24
     covers: [features, general]
