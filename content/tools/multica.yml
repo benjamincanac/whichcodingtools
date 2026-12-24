@@ -86,6 +86,18 @@ pricing:
         - Agent and runtime access for specific members
         - 3,000 autopilot runs per member per month
         - 100 GB storage per member
+    - id: scale
+      name: Scale
+      price: 375
+      price_annual: 299
+      per: flat
+      audience: team
+      limits:
+        - Unlimited members, no per-seat billing
+        - Up to 50 free guests
+        - 50,000 autopilot runs per month, shared
+        - 25,000 app calls per month, shared
+        - 2 TB storage, shared
     - id: enterprise
       name: Enterprise
       price: null
@@ -99,13 +111,13 @@ pricing:
 status: active
 sources:
   - url: https://multica.ai
-    verified_at: 2026-12-20
+    verified_at: 2026-12-24
     covers: [general, features, pricing]
   - url: https://multica.ai/download
-    verified_at: 2026-12-20
+    verified_at: 2026-12-24
     covers: [platforms, pricing]
   - url: https://multica.ai/pricing
-    verified_at: 2026-12-20
+    verified_at: 2026-12-24
     covers: [pricing]
   - url: https://multica.ai/docs/daemon-runtimes
     verified_at: 2026-09-02
