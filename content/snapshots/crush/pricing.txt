@@ -4,8 +4,8 @@
 ## Pricing
 ShredBusiness
 Lay down some code with personal plans for solo coding.
-Hypercredits refresh every week at Sunday 00:00 UTC. The five-hour rolling window means your Hyprecredits will over time. 1 Hypercredit is 5¢. Prepaid credits are also avilable, and always ZDR.
-### ShredDiet
+Hypercredits refresh every week at Sunday 00:00 UTC. The five-hour rolling window means your Hypercredits will over time. 1 Hypercredit is 5¢. Prepaid credits are also available, and always ZDR.
+### Shred Diet
 $10 per month
 180Hypercredits / week
 - Inference / week≈ $9.00
@@ -14,7 +14,7 @@ $10 per month
 - All available models
 - Prism routing model
 Get Started
-### ShredClassic
+### Shred Classic
 $20 per month
 250Hypercredits / week
 - Inference / week≈ $12.50
@@ -23,7 +23,7 @@ $20 per month
 - All available models
 - Prism routing model
 Get Started
-### ShredEnergy
+### Shred Energy
 $50 per month
 400Hypercredits / week
 - Inference / week≈ $20.00
@@ -32,7 +32,7 @@ $50 per month
 - All available models
 - Prism routing model
 Get Started
-### ShredNitro
+### Shred Nitro
 $100 per month
 690Hypercredits / week
 - Inference / week≈ $34.50
@@ -41,7 +41,7 @@ $100 per month
 - All available models
 - Prism routing model
 Get Started
-### ShredAnimal
+### Shred Animal
 $200 per month
 1,200Hypercredits / week
 - Inference / week≈ $60.00
@@ -51,7 +51,7 @@ $200 per month
 - Prism routing model
 Get Started
 ZDR
-### PAYGPay As You Go
+### PAYG Pay As You Go
 - All available models
 - Prism routing model
 - Always ZDR
