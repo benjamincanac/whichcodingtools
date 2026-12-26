@@ -60,7 +60,7 @@ pricing:
       overage:
         kind: rate-limited
       limits:
-        - Higher Pro price points at $200 and $500 a month, the $500 one adding Astra Ultrafast speed mode access
+        - Ultrafast speed mode on eligible tiers, higher price points at $200 and $500 a month
     - id: business
       name: ChatGPT Business
       price: 25
@@ -82,7 +82,7 @@ pricing:
 status: active
 sources:
   - url: https://learn.chatgpt.com/docs/pricing
-    verified_at: 2026-11-14
+    verified_at: 2026-12-26
     covers: [pricing, models]
   - url: https://github.com/openai/codex
     verified_at: 2026-10-29
