@@ -111,13 +111,13 @@ pricing:
 status: active
 sources:
   - url: https://multica.ai
-    verified_at: 2026-12-24
+    verified_at: 2026-12-26
     covers: [general, features, pricing]
   - url: https://multica.ai/download
-    verified_at: 2026-12-24
+    verified_at: 2026-12-26
     covers: [platforms, pricing]
   - url: https://multica.ai/pricing
-    verified_at: 2026-12-24
+    verified_at: 2026-12-26
     covers: [pricing]
   - url: https://multica.ai/docs/daemon-runtimes
     verified_at: 2026-09-02

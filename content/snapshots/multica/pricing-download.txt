@@ -7,7 +7,7 @@ Sign in Get started
 Desktop app
 Download Multica
 Desktop apps for macOS, Windows and Linux, each with the agent daemon built in.
-v0.17.2 · Released Dec 23, 2026 · What’s new
+v0.17.4 · Released Dec 25, 2026 · What’s new
 All downloads All releases
 macOS Apple Silicon .dmg .zip
 macOS Intel .dmg .zip

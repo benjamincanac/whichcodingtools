@@ -270,14 +270,14 @@ OpenCode
 Hermes
 Qwen Code All 31 agents
 Changelog
-Recently shipped. Latest · Dec 23 v 0.17.2 One New Issue dialog
+Recently shipped. Latest · Dec 25 v 0.17.4 Question cards with up to ten questions
+Dec 25 Question cards with up to ten questions +3 more v 0.17.4
+Dec 24 Skip questions on agent cards +3 more v 0.17.3
 Dec 23 One New Issue dialog +4 more v 0.17.2
 Dec 21 Read files beside Chat and Issues +3 more v 0.17.1
 Dec 18 Agents ask you questions on Issues +4 more v 0.17.0
 Dec 16 Excel +5 more v 0.16.1
 Dec 15 Multica Cloud plans and billing with a free Business trial +1 more v 0.16.0
-Dec 14 Faster search everywhere +2 more v 0.15.1
-Dec 11 Multica MCP for your AI tools +3 more v 0.15.0
 All releases
 FAQ
 Questions & answers.
