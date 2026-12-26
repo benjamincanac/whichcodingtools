@@ -87,8 +87,8 @@ aaif-goose
 goose
 Repository navigation
 Code
-Issues 460 ( 460 )
-Pull requests 189 ( 189 )
+Issues 477 ( 477 )
+Pull requests 206 ( 206 )
 Discussions
 Actions
 Projects
@@ -98,7 +98,7 @@ More items
 goose Public
 Notifications You must be signed in to change notification settings
 Fork 6.8k ( 6.8k )
-Star 58k ( 58k ) You must be signed in to star a repository
+Star 58.2k ( 58.2k ) You must be signed in to star a repository
 About
 an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM
 goose-docs.ai/
@@ -116,9 +116,9 @@ Security policy
 Activity
 Custom properties
 Stars
-58.0k stars
+58.2k stars
 Watchers
-279 watching
+277 watching
 Forks
 6.8k forks
 Report repository
@@ -130,8 +130,8 @@ Code
 Open more actions menu
 Latest commit
 History
-6,260 Commits
-6,260 Commits
+6,265 Commits
+6,265 Commits
 Folders and files
 Name Name
 Last commit message
@@ -304,9 +304,9 @@ Security policy
 Activity
 Custom properties
 Stars
-58.0k stars
+58.2k stars
 Watchers
-279 watching
+277 watching
 Forks
 6.8k forks
 Report repository
