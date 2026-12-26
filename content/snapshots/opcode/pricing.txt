@@ -87,7 +87,7 @@ winfunc
 opcode
 Repository navigation
 Code
-Issues 267 ( 267 )
+Issues 268 ( 268 )
 Pull requests 67 ( 67 )
 Discussions
 Actions
