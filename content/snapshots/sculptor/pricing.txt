@@ -96,7 +96,7 @@ More items
 sculptor Public
 Notifications You must be signed in to change notification settings
 Fork 26 ( 26 )
-Star 289 ( 289 ) You must be signed in to star a repository
+Star 291 ( 291 ) You must be signed in to star a repository
 About
 Build product with grounded, parallel coding agents.
 Resources
@@ -109,7 +109,7 @@ Security policy
 Activity
 Custom properties
 Stars
-289 stars
+291 stars
 Watchers
 0 watching
 Forks
@@ -290,7 +290,7 @@ Security policy
 Activity
 Custom properties
 Stars
-289 stars
+291 stars
 Watchers
 0 watching
 Forks
