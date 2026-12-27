@@ -33,7 +33,7 @@ Language
 EN
 English
 Size
-3.1
+3.2
 GB
 Mac
 Xcode offers the tools you need to develop, test, and distribute apps for Apple platforms, including generative intelligence powered by frontier coding agents and models, advanced profiling and debugging tools, and simulators for Apple devices. It enables a unified workflow that spans from the earliest stages of app development to testing, debugging, optimization, and app distribution to testers and users. And with the Swift programming language, Xcode makes developing apps easy and fun.
@@ -76,6 +76,9 @@ alexeypegov
 As a developer with more that 20 years of development experience who recently switched to iOS and swift, I must admit that Xcode is not a tool Apple ecosystem deserves. Being a wonderful product itself, iPhone and iOS has established a new level of customer satisfaction that affected the whole market. Xcode looks like a tool from completely different world — a world of unsatisfaction, pain and unproductivity. A world no one who has ever tried to use IntelliJ products whould like to visit: Xcode hangs, eats CPU, stops highlighting, its unable to perform any refactoring besides rename, and even a simple rename it might fail to complete. It is a shame, Apple. A real shame. And if you are not able to provide developers with a decent tool, please, let us use something else by allowing other people to compete with you: open your formats, allow other to build tools on top of your toolchain, that's not that hard and I'm sure it will cause some significant positive changes for everyone, including your own developers, your own tools and your own ecosystem.
 What’s New
 Version History
+Xcode 27.3 includes Swift 6.4 and SDKs for iOS 27.3, iPadOS 27.3, tvOS 27.3, watchOS 27.3, visionOS 27.3, and macOS 27.3.
+This update adds support for GitHub Copilot in the coding assistant, along with new agentic tools and skills that help you fix hangs and localization issues, improve touch support on macOS, integrate your app with Siri, and adopt Foundation Models. It also brings UI testing to Swift Testing, and provides bug fixes and improved stability.
+27.3 Dec 14
 Xcode 27.2 includes Swift 6.4 and SDKs for iOS 27.2, iPadOS 27.2, tvOS 27.2, watchOS 27.2, visionOS 27.2, and macOS 27.2.
 This update adds support for Touch on MacBook Pro with PROLED XDR Display, so you can test how your app responds to real touch input in Previews and Device Hub. It introduces a JSON-based project format that's more readable, easier to edit, and merge-friendly. It also includes a code coverage tool for coding agents, brings slow-motion animation, simulated shake, and simulated memory pressure in Device Hub, and provides bug fixes and improved stability.
 27.2 Oct 30
@@ -201,12 +204,9 @@ Xcode 15 includes Swift 5.9 and SDKs for iOS 17, iPadOS 17, tvOS 17, watchOS 10,
 • Documentation Preview editor brings real-time preview for DocC content
 • Archive workflows streamline distribution with simplified export and upload to TestFlight and the App Store
 15.0 09/18/2023
-This update fixes an issue that could prevent development when targeting devices running iOS 13.
-Xcode 14.3.1 includes Swift 5.8.1 and SDKs for iOS 16.4, iPadOS 16.4, tvOS 16.4, watchOS 9.4, and macOS Ventura 13.3.
-14.3.1 06/01/2023
-Xcode 27.2 includes Swift 6.4 and SDKs for iOS 27.2, iPadOS 27.2, tvOS 27.2, watchOS 27.2, visionOS 27.2, and macOS 27.2.
-This update adds support for Touch on MacBook Pro with PROLED XDR Display, so you can test how your app responds to real touch input in Previews and Device Hub. It introduces a JSON-based project format that's more readable, easier to edit, and merge-friendly. It also includes a code coverage tool for coding agents, brings slow-motion animation, simulated shake, and simulated memory pressure in Device Hub, and provides bug fixes and improved stability. more
-Version 27.2 Oct 30
+Xcode 27.3 includes Swift 6.4 and SDKs for iOS 27.3, iPadOS 27.3, tvOS 27.3, watchOS 27.3, visionOS 27.3, and macOS 27.3.
+This update adds support for GitHub Copilot in the coding assistant, along with new agentic tools and skills that help you fix hangs and localization issues, improve touch support on macOS, integrate your app with Siri, and adopt Foundation Models. It also brings UI testing to Swift Testing, and provides bug fixes and improved stability. more
+Version 27.3 Dec 14
 App Privacy
 App Privacy
 The developer, Apple , indicated that the app’s privacy practices may include handling of data as described below. For more information, see the developer’s privacy policy .
@@ -233,7 +233,7 @@ Accessibility
 The developer has not yet indicated which accessibility features this app supports. Learn More
 Information
 Seller Apple Inc.
-Size 3.1 GB
+Size 3.2 GB
 Category Developer Tools
 Compatibility Requires macOS 26.6 or later and a Mac with Apple M1 chip or later.
 Mac
