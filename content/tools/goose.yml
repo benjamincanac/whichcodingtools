@@ -64,11 +64,8 @@ sources:
     verified_at: 2026-12-24
     covers: [models]
   - url: https://goose-docs.ai/docs/guides/acp-providers/
-    verified_at: 2026-12-24
+    verified_at: 2026-12-27
     covers: [wraps, features]
-  - url: https://goose-docs.ai/docs/guides/acp-clients
-    verified_at: 2026-08-23
-    covers: [features]
   - url: https://goose-docs.ai/docs/guides/recipes/session-recipes
     verified_at: 2026-12-24
     covers: [features]
