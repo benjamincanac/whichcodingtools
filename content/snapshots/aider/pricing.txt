@@ -88,7 +88,7 @@ aider
 Repository navigation
 Code
 Issues 1.5k ( 1.5k )
-Pull requests 626 ( 626 )
+Pull requests 627 ( 627 )
 Actions
 Projects
 Security and quality
