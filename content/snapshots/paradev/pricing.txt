@@ -185,6 +185,7 @@ Company
 About
 Contact
 Careers
+Reviews
 Press
 Media kit
 Status
