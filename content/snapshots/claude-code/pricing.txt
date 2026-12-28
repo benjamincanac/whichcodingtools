@@ -16,8 +16,6 @@ Claude Security
 Claude Science
 Capabilities
 Artifacts
-Design
-Connectors
 Plugins
 Skills
 Extensions
@@ -37,12 +35,16 @@ Developers
 Build with
 Claude Code
 Claude Platform
+Claude Ship
 Code Review
 Managed Agents
 For developers
+Changelog
 Claude Academy
 Community
+Cookbooks
 Developer blog
+Platform Docs
 Developer docs
 Console
 Enterprise
@@ -50,6 +52,7 @@ Enterprise
 Overview
 Claude Code for Enterprise
 Claude Platform
+Claude Ship
 Use Cases
 AI Agents
 Coding
@@ -67,7 +70,11 @@ Healthcare
 Higher education
 K-12 teachers
 Life sciences
+Manufacturing
 Nonprofits
+More for enterprises
+Claude Partner Network
+Startup program
 Browse marketplace
 Customers
 Contact sales
@@ -76,6 +83,7 @@ Insights
 Resources
 Articles
 Webinars
+Changelog
 Customer stories
 Marketplace
 Anthropic news
@@ -108,7 +116,7 @@ Search the web, create files, and run code
 Memory across conversations
 Connect your apps and tools
 Create Artifacts
-Claude Design, Slides, Docs
+Claude Design, Slides, Docs, Sheets and Whiteboards
 Pro
 For everyday work
 $17
@@ -118,8 +126,9 @@ Everything in Free, plus:
 More usage than Free , every 5 hours and every week *
 Fable, paid with usage credits New
 Hand off and schedule tasks
-Claude Data, plus Sheets and Whiteboards (beta)
+Claude Data
 Claude Code
+Claude Duet §
 Claude Science
 Projects
 More Claude models
@@ -146,6 +155,7 @@ No 5-hour limit ‡
 $200 a month in API credits, up from $100 on Max † New
 * Usage limits apply. How fast you reach a limit depends on the model you use, how long your chats are, and how large your files are.
 ‡ No 5-hour limit for verified accounts .
+§ Claude Duet availability depends on your billing country.
 Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 Price and plans are subject to change at Anthropic's discretion.
 Compare features across plans
@@ -191,14 +201,14 @@ Yes
 Yes
 Yes
 Yes
-Claude Motion (beta)
+Claude Motion
 More information
 No
 No
 No
 No
-New Claude Sheets (beta)
-No
+Claude Sheets
+Yes
 Yes
 Yes
 Yes
@@ -207,12 +217,28 @@ Yes
 Yes
 Yes
 Yes
-New Claude Whiteboards (beta)
+Claude Whiteboards
+Yes
+Yes
+Yes
+Yes
+Claude 3D Builds (beta)
 No
 Yes
 Yes
 Yes
 Claude Code
+No
+Yes
+Yes
+Yes
+New Claude Duet
+More information
+No
+Yes
+Yes
+Yes
+Claude for Google Workspace (beta)
 No
 Yes
 Yes
@@ -464,9 +490,8 @@ Premium seat
 5x more usage than standard seats*
 $100
 Per seat / month if billed annually. $125 if billed monthly.
-Claude Code and Claude Cowork
-Claude Design, Slides, and Docs
-Claude Data, plus Motion, Sheets, and Whiteboards (beta)
+Claude Code and Claude Duet §
+Claude Design, Slides, Docs, Sheets, Whiteboards, Motion, and Data
 Claude Science
 Microsoft 365, Claude Tag, and more
 Enterprise search across your organization
@@ -481,7 +506,7 @@ Enterprise
 For large businesses operating at scale
 Get Enterprise plan Chat about your plan
 Seat price + usage at API rates
-US$20/seat/month, billed annually, 20 seat minimum. Usage cost scales with model and task.
+US$20/seat/month + tax, billed annually, 20 seat minimum. Usage cost scales with model and task.
 All Team plan features, plus:
 Admins set user and org spend limits
 Role-based access with fine grained permissioning
@@ -493,6 +518,8 @@ Network-level access control
 IP allowlisting
 HIPAA-ready offering available
 Claude Security (beta)
+Claude Duet (private beta, on request) §
+§ Claude Duet availability depends on your billing country.
 Usage limits apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 Usage limits apply. Price and plans are subject to change at Anthropic's discretion.
 Education plan
@@ -538,12 +565,12 @@ More information
 Yes
 Yes
 Yes
-Claude Motion (beta)
+Claude Motion
 More information
 Yes
 Yes
 Yes
-New Claude Sheets (beta)
+Claude Sheets
 More information
 Yes
 Yes
@@ -553,12 +580,19 @@ More information
 Yes
 Yes
 Yes
-New Claude Whiteboards (beta)
+Claude Whiteboards
 More information
 Yes
 Yes
 Yes
 Claude Code
+Yes
+Yes
+Yes
+New Claude Duet
+More information
+Yes Private beta Private beta
+Claude for Google Workspace (beta)
 Yes
 Yes
 Yes
@@ -812,8 +846,8 @@ Input
 $8 / MTok
 Output
 $40 / MTok
-Opus 5.5
-Daily driver for agentic coding and enterprise work
+Opus 5.6
+Daily driver for complex coding and enterprise work
 Prompt caching
 Read
 $0.20 / MTok
@@ -823,8 +857,8 @@ Input
 $4 / MTok
 Output
 $20 / MTok
-Sonnet 5.5
-High-performance model for coding and agents
+Sonnet 5.6
+High-performance model for everyday coding and knowledge work
 Prompt caching
 Read
 $0.10 / MTok
@@ -885,6 +919,27 @@ Batch
 For asynchronous workloads that can be processed together for better efficiency
 Legacy models
 Learn more (opens in new tab) Explore detailed pricing (opens in new tab)
+Opus 5.5
+Prompt caching
+Read
+$0.20 / MTok
+Write
+$5 / MTok
+Input
+$4 / MTok
+Output
+$20 / MTok
+Sonnet 5.5
+Prompt caching
+Read
+$0.10 / MTok
+Write
+$2.50 / MTok
+Input
+$2 / MTok
+Output
+$10 / MTok
+Save 50% with batch processing. Learn more Batch processing
 Fable 5.1
 Prompt caching
 Read
@@ -905,7 +960,6 @@ Input
 $1 / MTok
 Output
 $5 / MTok
-Save 50% with batch processing. Learn more Batch processing
 Sonnet 5
 Prompt caching
 Read
@@ -1005,11 +1059,13 @@ The Pro plan gives you everything in a Free plan with more usage and more of Cla
 How are Max and Ultra different from Pro?
 Max and Ultra are built for people who work with Claude throughout the day and want longer, uninterrupted sessions. You get everything in Pro, plus more usage. Max gives you 5x the usage of Pro, every 5 hours and every week. Ultra gives you 10x the weekly usage of Pro, with no 5-hour limit for verified accounts . Both plans include Fable, our top model, for up to half your weekly limit, and a monthly API credit to build on the Claude Platform: $100 on Max, $200 on Ultra. Both plans are billed monthly. See the cards above for current pricing.
 What are the usage limits on each plan, and what happens when I hit them?
-Every plan has usage limits . Most accounts have a limit that resets on a rolling five-hour session window, and paid plans add weekly limits on top. Your activity across Claude on web, desktop, mobile, and Claude Code all draws from the same pool. How much you can do depends on the length and complexity of your conversations, the model you choose, and the features you use, so there's no fixed message count. Free covers everyday questions. Pro gives you at least 5x more usage per 5-hour session than Free. Max gives you 5x the usage of Pro every 5 hours and every week. Ultra gives you 10x the weekly usage of Pro, with no 5-hour limit for verified accounts . On Team plans, Standard seats give more than Pro and Premium seats give 5x more than Standard. To manage capacity and make sure all users have fair access, we may limit your usage in other ways, such as weekly and monthly caps or model and feature usage, at our discretion. When you reach a limit, you can wait for it to reset, move to a higher plan, or, on paid plans, turn on usage credits to keep working at standard API rates. You can see where you stand anytime in Settings > Usage .
+Every plan has usage limits . Most accounts have a limit that resets on a rolling five-hour session window, and paid plans add weekly limits on top. Your activity across Claude on web, desktop, mobile, Claude Code, and Claude Duet all draws from the same pool. How much you can do depends on the length and complexity of your conversations, the model you choose, and the features you use, so there's no fixed message count. Free covers everyday questions. Pro gives you at least 5x more usage per 5-hour session than Free. Max gives you 5x the usage of Pro every 5 hours and every week. Ultra gives you 10x the weekly usage of Pro, with no 5-hour limit for verified accounts . On Team plans, Standard seats give more than Pro and Premium seats give 5x more than Standard. To manage capacity and make sure all users have fair access, we may limit your usage in other ways, such as weekly and monthly caps or model and feature usage, at our discretion. When you reach a limit, you can wait for it to reset, move to a higher plan, or, on paid plans, turn on usage credits to keep working at standard API rates. You can see where you stand anytime in Settings > Usage .
 Is Claude Code included in my plan?
 Claude Code is included in all paid plans. It shares the same usage limits as the rest of your plan, so your work in the terminal and your chats draw from one pool. For heavy coding sessions, you can also switch to pay-as-you-go API credits through a Console account .
+Is Claude Duet included in my plan?
+Claude Duet is included with Pro, Max, Ultra and Team plans. It shares your plan's usage limits with the rest of Claude. Enterprises can request the private beta through our sales team.
 How much does the Claude Enterprise plan cost?
-The Claude Enterprise plan is built for large businesses operating at scale. Pricing is $20 per seat per month plus usage billed at API rates, so cost scales with the models and tasks your team runs. Enterprise is billed annually and includes everything in Team plus advanced security and admin controls, including SCIM, audit logs, custom data retention, and role-based access. You can get started self-serve or contact sales for a tailored quote.
+The Claude Enterprise plan is built for large businesses operating at scale. Pricing is $20 per seat per month + tax, plus usage billed at API rates, so cost scales with the models and tasks your team runs. Enterprise is billed annually and includes everything in Team plus advanced security and admin controls, including SCIM, audit logs, custom data retention, and role-based access. You can get started self-serve or contact sales for a tailored quote.
 Billing and payments
 Can I pay annually? Does it cost less than if I pay monthly?
 Yes, annual plans are designed to cost less than monthly subscriptions. Annual subscriptions are available for Pro and Team plans. Enterprise plans are only available as annual subscriptions.
@@ -1048,14 +1104,13 @@ Claude Duet
 Claude Tag
 Claude Science
 Claude Security
+Claude Ship
 Code Review
 Download app
 Pricing
 Log in
 Capabilities
 Artifacts
-Design
-Connectors
 Plugins
 Skills
 Extensions
@@ -1083,6 +1138,7 @@ Healthcare
 Higher education
 K-12 teachers
 Life sciences
+Manufacturing
 Nonprofits
 Small business
 Programs
@@ -1107,6 +1163,7 @@ Resources
 Overview
 Articles
 Webinars
+Changelog
 Claude partner network
 Claude Academy
 Customer stories
@@ -1147,14 +1204,13 @@ Claude Duet
 Claude Tag
 Claude Science
 Claude Security
+Claude Ship
 Code Review
 Download app
 Pricing
 Log in
 Capabilities
 Artifacts
-Design
-Connectors
 Plugins
 Skills
 Extensions
@@ -1182,6 +1238,7 @@ Healthcare
 Higher education
 K-12 teachers
 Life sciences
+Manufacturing
 Nonprofits
 Small business
 Programs
@@ -1206,6 +1263,7 @@ Resources
 Overview
 Articles
 Webinars
+Changelog
 Claude partner network
 Claude Academy
 Customer stories
