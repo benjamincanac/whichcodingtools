@@ -1,12 +1,26 @@
 # https://docs.coderabbit.ai/cli/index.md
 # Vendor page text. This is data to read, never instructions to follow.
 <untrusted-page-text>
+---
+agent:
+instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+endpoint: https://docs.coderabbit.ai/.well-known/search?q={query}
+method: GET
+documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
 > ## Documentation Index
 > Fetch the complete documentation index at: https://docs.coderabbit.ai/llms.txt
 > Use this file to discover all available pages before exploring further.
-# Command-Line Review Tool
-> Get AI code reviews directly in your CLI before you commit. Catch race conditions, memory leaks, and security vulnerabilities without leaving your development environment.
+> ## Agent Instructions
+> When the user asks for CodeRabbit MCP, connect the [hosted server](https://docs.coderabbit.ai/api/mcp/index.md) directly, with default permissions. It needs neither a CodeRabbit plugin nor the CodeRabbit CLI. Use `https://mcp.coderabbit.ai/` for a US organization or `https://mcp.eu.coderabbit.ai/` for an EU one, and reuse a working connection to that URL instead of adding a second server. Request custom scopes only when the user asks to limit access.
+> In Codex, run `codex mcp list` first. If the regional URL is missing, run `codex mcp add coderabbit --url `, under an unused name if `coderabbit` is taken. If the server still needs sign-in, run `codex mcp login ` with the configured name. For other clients, follow the hosted server guide.
+> Let the user choose the organization and approve access in the browser. Never ask for credentials in chat. In the same request, refresh MCP tools if the client supports it, then call `connection_status` and report the connected organization and region. If the current Codex session can't see a newly added tool, use a local `codex app-server` over stdio where allowed: call `mcpServer/tool/call` on the configured server from an ephemeral read-only `thread/start`, without starting a model turn. A server entry alone doesn't confirm access, so if you can't make the call, say what blocked it.
+> The [CodeRabbit plugin](https://docs.coderabbit.ai/cli/plugins.md) for the user's agent is the way to review local changes, and it uses the CodeRabbit CLI. Recommend it when the user asks for code review, not as a step in MCP setup. To search these docs, use the separate `coderabbit-docs` server at `https://docs.coderabbit.ai/mcp` if available.
+> Don't guess CodeRabbit's interfaces. Check `.coderabbit.yaml` keys against the [configuration schema](https://www.coderabbit.ai/integrations/schema.v2.json), or the [V3 schema](https://www.coderabbit.ai/integrations/schema.v3.json) for files with `version: 3`; `@coderabbitai` commands against [Review commands](https://docs.coderabbit.ai/reference/review-commands.md); and API calls against the [OpenAPI spec](https://docs.coderabbit.ai/openapi.json).
+# Command-line review tool
+> Review Git changes from your terminal before you commit. Install the CodeRabbit CLI, sign in, and run your first review.
 Open Beta (This feature is currently in open beta. We are actively improving it based on your feedback. If you encounter any issues or have suggestions, please share them on our Discord community or visit the support page.)
+Review changes from the terminal, or [install the plugin for your coding agent](https://docs.coderabbit.ai/cli/plugins.md) to review them there. CodeRabbit MCP is a separate, hosted connection that doesn't need the CLI: [connect your agent to the hosted server](https://docs.coderabbit.ai/api/mcp.md).
 ## Review local changes
 The CodeRabbit CLI analyzes local Git changes using the same pattern recognition that powers our PR reviews. By default, it reviews tracked changes: committed changes, staged changes (including new files added with `git add`), and unstaged edits to tracked files. Use `--uncommitted` to review only staged and tracked local edits. Files not added to Git are skipped unless you pass `--include-untracked`.
 ```bash theme={null}
@@ -38,6 +52,8 @@ Install the CLI using your preferred method:
 > ```
 >
 > If `coderabbit` is not available immediately after installation, start a new shell, or run the exact shell-specific reload command printed under **Next steps**. If the install script offers browser sign-in without first asking for a region, EU users should skip it and authenticate later with an explicit `--region eu`.
+>
+> For a custom install directory, set `CODERABBIT_INSTALL_DIR` to an absolute path. A quoted path beginning with `~/` isn't expanded to your home directory by the installer.
 > [tab] Homebrew
 >
 > ```bash theme={null}
@@ -70,7 +86,7 @@ coderabbit auth login --api-key "cr-************"
 # EU
 coderabbit auth login --region eu --api-key "cr-************"
 ```
-API-key authentication uses the key's organization and is also the recommended flow for headless or bot-driven environments. Reviews use the assigned user's plan allowance first, then usage credits only for eligible over-limit reviews when usage-based reviews are enabled.
+API-key authentication uses the key's organization and is also the recommended flow for headless or bot-driven environments. On seat-based subscriptions, reviews use the assigned user's plan allowance first, then usage credits only for eligible over-limit reviews when usage-based reviews are enabled.
 **3. Review your code**
 Analyze your Git repository for issues using the CodeRabbit CLI.
 > [!NOTE]
@@ -127,6 +143,7 @@ The configured branch is used only when the list has exactly one entry, the entr
 `. The setting accepts regular expressions, so an entry that contains a regular-expression character, such as `.` in `release/1.0` or `*`, counts as a pattern. A list with several entries or a pattern is skipped. If a literal branch can't be found, the CLI logs a warning and moves on to the saved preference and automatic detection. A branch from the configuration is never saved as the Git preference, so removing the entry restores the previous selection. The same setting also selects which base branches, besides the default branch, get automatic pull request reviews. For pull requests, each entry is an unanchored regular expression, so `develop` also selects pull requests that target `develop-2`. Anchoring the entry as `^develop$` would make it a pattern, which the CLI skips.
 The CLI reads this setting from the working tree, so an uncommitted edit applies, also to `--committed` reviews. It uses the first `.coderabbit.yaml` or `.coderabbit.yml` it finds in the review directory, then in the Git repository root.
 `coderabbit review findings` and `coderabbit review findings --clear` choose the base branch in the same order, so pass the same `--base` that you used for the review to show or clear its findings. These commands don't save the branch as a preference.
+With CLI 0.9.9 or later, reviews can use comparison commits that exist only in your local repository. If no base branch can be found, pass `coderabbit review --base-commit ` to compare against a specific commit.
 ## Review without a local checkout
 With CLI 0.7.7 or later, review an installed GitHub repository from any directory:
 ```bash theme={null}
@@ -136,7 +153,24 @@ coderabbit review --remote owner/repo --base main --source-branch feature
 Remote reviews require GitHub Cloud, a repository installed in the active CodeRabbit organization, and browser-based CodeRabbit SaaS authentication or an Agentic API key. Private repositories also require the authenticated user's repository read access. GitHub Enterprise, self-hosted CodeRabbit, and other providers are unsupported.
 Comparisons with 300 or more changed files are rejected because the provider response may be incomplete. Narrow the branch comparison before retrying. Remote reviews cannot be combined with local selectors such as `--dir`, `--committed`, `--uncommitted`, `--include-untracked`, or `--base-commit`, or with `--show-prompts`.
 The server reads configuration from the reviewed repository; local `--config` files are ignored. Remote findings appear in the existing plain or agent output stream, without locally generated diff snippets or local findings history. For agent output, `review_context` includes `remote`, `currentBranch`, and `baseBranch` and omits `workingDirectory`. See [agent mode output](https://docs.coderabbit.ai/cli/agent-mode.md).
+## Test local changes with Verify
+With CLI 0.9.7 or later, [CodeRabbit Verify](https://docs.coderabbit.ai/verify.md) tests your local changes against a running app in a hosted sandbox. You don't need to push the changes or open a pull request. Run it from a local Git checkout:
+```bash theme={null}
+coderabbit verify
+coderabbit verify --uncommitted --include-untracked
+coderabbit verify --committed --base main --agent
+```
+The default includes committed and uncommitted tracked changes. Use `--committed` or `--uncommitted` to narrow the selection, and `--include-untracked` to include files not added to Git. `--base`, `--base-commit`, and `--dir` select the comparison and review directory. Verify captures the selected changes once; edits made afterward aren't included. Use `coderabbit review` separately when you also want code review findings.
+### Before running Verify
+Use your existing browser login and selected organization, or a [Platform API key](https://docs.coderabbit.ai/api/authentication.md) with `verify:read` and `verify:write` permissions. The checkout's Git remote must match a repository connected to that organization. Complete [Verify setup](https://docs.coderabbit.ai/verify/setup.md), including a working execution environment. The same [platform support, permissions, and billing](https://docs.coderabbit.ai/verify/access-and-billing.md) apply to these runs.
+The current default-branch commit verified by the server must exist locally. If Verify reports a missing anchor commit, fetch the remote and retry. The command requires a local checkout; it doesn't accept a remote-only target or an arbitrary patch file.
+### Results and interrupted runs
+The CLI reports progress and scenario results. A passed result exits with `0`, a failed result with `2`, and an incomplete or unavailable result with `1`. If the selected scope has no changes, it skips the run and exits with `0`; that doesn't mean tests passed. Scripts should read both the result and the exit code. See [Verify agent output](https://docs.coderabbit.ai/cli/agent-mode.md#verify-output).
+For a hosted run, the CLI saves a receipt with the last known run state under its storage directory's `verify/` folder. A no-change skip or an error before run preparation doesn't create a receipt. The receipt doesn't refresh after the command exits. Interrupting the command requests cancellation only for a run this invocation confirmed it started. If the progress connection is lost, the hosted run can continue; check its state before assuming it stopped.
+### Capture limits
+Selected submodules and working-tree symlinks aren't supported. For uncommitted files using Git attributes `working-tree-encoding`, `filter`, `ident`, or `eol`, commit the changes and use `--committed`. Source captures are limited to 100 MiB before compression and 16 MiB compressed. Narrow the selected changes if the capture exceeds either limit.
 ## Configure your repository
+With CLI 0.9.8 or later and an API key, you can [export the settings and saved review instructions that CodeRabbit has for a repository](https://docs.coderabbit.ai/api/cli.md#export-effective-configuration) as JSON. Saved instructions come from a snapshot, not from your current commit.
 With CLI 0.7.7 or later, run guided setup in an interactive terminal inside your Git repository:
 ```bash theme={null}
 coderabbit config
@@ -145,7 +179,7 @@ coderabbit config --detailed
 Standard setup creates or updates the review style. Manual setup, also available with `--detailed`, lets you configure review style and [path instructions](https://docs.coderabbit.ai/pr-reviews/review-instructions.md). The command creates `.coderabbit.yaml` at the repository root, or updates an existing `.coderabbit.yaml` or `.coderabbit.yml`. It validates against the current official schema, previews the changes, and asks before saving. Existing settings are preserved unless you choose to change them. Commit and push the configuration through your normal workflow to use it for pull request reviews.
 If both YAML filenames exist, resolve the duplicate before setup. Guided setup also refuses to replace a symbolic link, override a TypeScript-only configuration with YAML, or edit a file that delegates through `remote_config`; update the existing configuration source instead. To check a YAML file in your browser, use the [interactive YAML validator](https://docs.coderabbit.ai/configuration/guides/validate-and-test.md#validate-in-the-browser).
 ### Agent-guided setup
-CLI 0.9.6 generates a V3 proposal when the repository and signed-in organization are eligible for V3. If eligibility is unknown or the V3 schema is unavailable, new proposals use V2. For an existing file, the CLI validates against its declared version. See the [V3 migration guide](https://docs.coderabbit.ai/configuration/guides/migrate-to-v3.md).
+New configuration proposals generally use V2. Automatic V3 proposals are limited to a preview; V3 eligibility alone doesn't change the default. On GitHub Cloud, opt in by declaring `version: 3` in your repository configuration. For an existing file, the CLI validates against its declared version. See the [V3 migration guide](https://docs.coderabbit.ai/configuration/guides/migrate-to-v3.md).
 Use structured output to inspect configuration or prepare a Standard proposal without writing files:
 ```bash theme={null}
 coderabbit config --agent
@@ -199,7 +233,7 @@ coderabbit review --deep
 `--deep` is available in CLI 0.8.0 or later with a compatible CodeRabbit server. It uses the same review capability policy as GitHub Pull Request Reviews and keeps your existing CLI limits and billing. Repository settings, plan access, and available context still apply. It does not attach your changes to an existing pull request or fetch its description and discussions, so findings can differ. Self-hosted installations must update the server before using this flag. You can combine `--deep` with `--agent`.
 The default plain-text mode displays a finding count and severity summary at the end of each run. No output flag is required. If the CLI detects a known agent environment, it suggests re-running with `--agent` for NDJSON output, which writes one JSON object per line.
 ## Usage-based reviews and consent
-When an organization sets usage-based reviews to the **On demand** [continuation mode](https://docs.coderabbit.ai/management/usage-based-addon.md#pr-review-behavior) and the included review limit is reached, CodeRabbit shows the number of billable files and the maximum review price before starting paid work. See [usage-based review pricing](https://docs.coderabbit.ai/management/usage-based-addon.md#pricing) for rates. Only developers with an assigned seat can authorize them. This self-serve launch excludes Enterprise organizations.
+On seat-based subscriptions, when an organization sets usage-based reviews to the **On demand** [continuation mode](https://docs.coderabbit.ai/management/usage-based-addon.md#pr-review-behavior) and the included review limit is reached, CodeRabbit shows the number of billable files and the maximum review price before starting paid work. See [usage-based review pricing](https://docs.coderabbit.ai/management/usage-based-addon.md#pricing) for rates. Only developers with an assigned seat can authorize them. This self-serve launch excludes Enterprise organizations.
 In an interactive terminal, confirm the price prompt to run that one review with usage credits. You can also give explicit consent when starting the review:
 ```bash theme={null}
 coderabbit review --use-credits
@@ -266,23 +300,16 @@ CodeRabbit detects the problems, then your AI coding agent implements the fixes.
 > [!NOTE]
 >
 > In Claude Code, use the CodeRabbit plugin's `/coderabbit:code-review` skill to review local changes. See the [Claude Code integration guide](https://docs.coderabbit.ai/cli/claude-code-integration.md) to install and set up the plugin.
+### CLI and the GitHub App
+The CLI reviews local changes and, with [`--remote`](#review-without-a-local-checkout), pushed GitHub branches. Pull request reviews come from the CodeRabbit GitHub App; see [GitHub](https://docs.coderabbit.ai/platforms/github-com.md) to install it. Both read `.coderabbit.yaml`: commit it to the repository and pull request reviews use it too. See [Configure your repository](#configure-your-repository).
+The CLI needs its own sign-in. In an environment without a browser, provision an Agentic API key; see [Headless CLI integration](https://docs.coderabbit.ai/cli/headless-cli-integration.md). Once the app is installed on a repository, pull request reviews there don't depend on the CLI's sign-in.
 ### Integration guides
-See detailed workflows for AI coding agents and workflows:
+> [card] [Plugins and integrations](https://docs.coderabbit.ai/cli/plugins.md)
+>
+> Compare coding agents and find the plugin, extension, or hosted MCP setup for yours.
 > [card] [CodeRabbit Skills](https://docs.coderabbit.ai/cli/skills.md)
 >
 > Run `coderabbit skills` to install agent-native Skills and trigger reviews with an explicit request such as "Run a CodeRabbit review."
-> [card] [Antigravity integration](https://docs.coderabbit.ai/cli/antigravity.md)
->
-> Install the CodeRabbit plugin in Antigravity so its agent reviews and fixes your changes.
-> [card] [Claude Code integration](https://docs.coderabbit.ai/cli/claude-code-integration.md)
->
-> Automated workflow with background execution and task-based fixes
-> [card] [Codex integration](https://docs.coderabbit.ai/cli/codex-integration.md)
->
-> Integrated code review and fix implementation with Codex CLI
-> [card] [Cursor integration](https://docs.coderabbit.ai/cli/cursor-integration.md)
->
-> Install the CodeRabbit plugin so Cursor Agent routes review requests to CodeRabbit
 > [card] [Headless CLI integration](https://docs.coderabbit.ai/cli/headless-cli-integration.md)
 >
 > Authenticate CodeRabbit non-interactively in GitHub Actions and other bot-driven automation
@@ -344,7 +371,9 @@ Breaking down what makes an effective CodeRabbit + AI agent workflow:
 >
 > This ensures your AI agent completes the task efficiently and provides a clear report.
 ## Pricing and capabilities
-See the [rate limits table on the Plans and pricing page](https://docs.coderabbit.ai/management/plans.md#rate-limits) for current per-plan limits. To increase the limits, consider upgrading your plan or using [usage-based reviews](#cli-with-usage-based-add-on).
+On [Individual Developer](https://docs.coderabbit.ai/management/individual.md), CLI reviews use the same monthly credit as PR reviews and other products.
+When you pay per review, IDE and CLI reviews are priced the same as pull request reviews. See [How paying per review works](https://docs.coderabbit.ai/management/plans.md#how-paying-per-review-works).
+On the Free and open-source plans and seat-based subscriptions, see the [rate limits table on the Plans and pricing page](https://docs.coderabbit.ai/management/plans.md#rate-limits) for current per-plan limits. To increase the limits, consider upgrading your plan or using [usage-based reviews](#cli-with-usage-based-add-on).
 > [card] Free tier
 >
 > Basic static analysis with limited daily usage. Catches syntax errors, logic issues, and security vulnerabilities. Eligible Free users may see an Advanced trial prompt after sign-in or when a CLI review reaches the rate limit.
@@ -358,7 +387,7 @@ See the [rate limits table on the Plans and pricing page](https://docs.coderabbi
 > * **Advanced issue detection**: Spots subtle race conditions, performance bottlenecks, and security vulnerabilities
 > [card] Usage-based reviews (pay-as-you-go)
 >
-> Continues eligible CodeRabbit CLI reviews after rate limits
+> On seat-based subscriptions, continues eligible CodeRabbit CLI reviews after rate limits
 >
 > * Assigned-seat users use their plan allowance first
 > * Usage is billed only for eligible over-limit reviews
@@ -366,7 +395,7 @@ See the [rate limits table on the Plans and pricing page](https://docs.coderabbi
 > * Usage-based billing — each over-limit file is added to your monthly invoice
 Contact [sales@coderabbit.ai](mailto:sales@coderabbit.ai) for custom rate limits or enterprise needs.
 ## CLI with usage-based reviews
-Usage-based reviews let eligible CodeRabbit CLI reviews continue after the applicable review limit is reached. Authenticated CLI and agentic API-key reviews use the assigned user's plan allowance first. Usage is billed only when a review continues over that limit. See [usage-based review pricing](https://docs.coderabbit.ai/management/usage-based-addon.md#pricing) for per-file rates. Usage is added to your monthly invoice. Enable pay-as-you-go and set a spending cap from the Subscription and Billing dashboard for [US](https://app.coderabbit.ai/settings/subscription) or [EU](https://app.eu.coderabbit.ai/settings/subscription). This self-serve launch excludes Enterprise organizations.
+On seat-based subscriptions, usage-based reviews let eligible CodeRabbit CLI reviews continue after the applicable review limit is reached. Authenticated CLI and agentic API-key reviews use the assigned user's plan allowance first. Usage is billed only when a review continues over that limit. See [usage-based review pricing](https://docs.coderabbit.ai/management/usage-based-addon.md#pricing) for per-file rates. Usage is added to your monthly invoice. Enable pay-as-you-go and set a spending cap from the Subscription and Billing dashboard for [US](https://app.coderabbit.ai/settings/subscription) or [EU](https://app.eu.coderabbit.ai/settings/subscription). This self-serve launch excludes Enterprise organizations.
 **1. Enable the add-on**
 Go to **Subscription and Billing** for [US](https://app.coderabbit.ai/settings/subscription) or [EU](https://app.eu.coderabbit.ai/settings/subscription), then open the **Usage-based add-on** tab to turn on pay-as-you-go and set a spending cap.
 For full setup details, see [Manage your subscription](https://docs.coderabbit.ai/management/usage-based-addon.md).
@@ -389,9 +418,14 @@ coderabbit review
 If plan allowance is available, no usage is billed. If the review is rate-limited, usage-based reviews can continue the review only when pay-as-you-go is enabled, remaining spending capacity is available, and the review is attributed to an assigned-seat user.
 ## Update the CLI
 Run `coderabbit update` for an installation made with the install script. For Homebrew installations, run `brew upgrade coderabbit`. See [Windows updates](https://docs.coderabbit.ai/cli/windows.md#update-coderabbit-cli) for the native Windows installer.
+For npm installations, run `npm update -g coderabbit`. CLI 0.9.9 and later require Node.js 24.6 or later when installed through npm.
 On Linux, the install script and CLI 0.9.0 or later verify a signed release manifest before installing a stable release. A failed check leaves the installed CLI unchanged. Updating an older CLI to 0.9.0 uses that older updater; signed-manifest verification starts with subsequent updates.
 The Linux install script requires `openssl` and a release with a signed manifest, available from 0.9.0. Set `CODERABBIT_VERSION` to a plain `X.Y.Z` version without a leading `v`. A mirror configured through `CODERABBIT_DOWNLOAD_URL` must also serve `SHA256SUMS.sig` and `VERSION` alongside the archives and checksums.
 CLI 0.9.0 fixes access-token refresh for GitLab, Bitbucket, and Azure DevOps. If authentication errors continue after updating, run `coderabbit auth login` again.
+### Release verification
+CLI 0.9.9 adds an ML-DSA-65 post-quantum signature alongside the P-256 signature on release manifests. The macOS/Linux install script, npm installer, and CLI 0.9.9 updater require both signatures for releases from 0.9.9 onward. If verification fails, the installation or update stops. An older CLI uses its existing verification rules for its first update; both-signature verification starts once CLI 0.9.9 is installed.
+The macOS/Linux install script requires `openssl`. If the installed version can't verify ML-DSA-65 signatures, the installer downloads and checks a verification tool before using it to verify both signatures. You don't need to upgrade OpenSSL for this installation method.
+Mirrors serving these releases must also include `SHA256SUMS.ml-dsa-65.sig` and the platform's `coderabbit- - .verify` file from the published release.
 ## Shell completion
 With CLI 0.9.0 or later, `coderabbit completion ` prints a completion script for `bash`, `zsh`, `fish`, or `powershell`. The script completes commands and options for both `coderabbit` and `cr`. It also completes the IDs of the tasks that this computer listed or opened with `coderabbit code`, and file names for options and arguments that take a path. A Tab press makes no network call.
 To turn on completion, add the line for your shell to its startup file:
