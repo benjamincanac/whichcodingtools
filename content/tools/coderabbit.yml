@@ -48,45 +48,55 @@ pricing:
         kind: rate-limited
       limits:
         - Team features on public repositories, 1 to 10 PR reviews per hour depending on stars, 100 to 300 files per review
+    - id: individual-developer
+      name: Individual Developer
+      price: 0
+      audience: individual
+      included:
+        amount: 50
+        unit: usd
+        period: month
+        notes: 50 Carrot credits ($50) a month across all products. Unused credit expires at renewal.
+      overage:
+        kind: credits
+        notes: With paid usage enabled you pay only for what the monthly credit does not cover.
+      limits:
+        - One developer on a personal GitHub account, starts on Essentials, can switch to Advanced
+        - No trial, public repository reviews keep their rate limits and use no credit
     - id: essentials
       name: Essentials
-      price: 30
-      price_annual: 24
+      price: null
       audience: team
-      trial_days: 14
       overage:
         kind: credits
-        notes: Usage-based add-on for reviews above the hourly limit, $0.25 per reviewed file.
+        notes: Pay per review, 1 Carrot ($1) per block of 25 files, at most 5 Carrots ($5) per review. No rate limits on reviews.
       limits:
-        - 5 PR, 5 IDE and 5 CLI reviews per developer per hour, 150 files per review, 50 chat messages per hour
-        - 5 MCP connections, 1 multi-repo analysis repository, pre-merge checks, Jira and Linear
-      notes: Previously called Pro, same price.
+        - Core reviews, Triage and Explain, 5 linked repositories and 3 Pre-Merge Checks included per review
+        - Unlimited MCP connections for reviews
+      notes: Usage-based since the v2 review harness. Existing seat-based subscriptions keep $30 per developer per month, or $24 billed annually.
     - id: team
       name: Team
-      price: 60
-      price_annual: 48
+      price: null
       audience: team
       trial_days: 14
       overage:
         kind: credits
-        notes: Usage-based add-on for reviews above the hourly limit, $0.25 per reviewed file.
       limits:
         - 8 PR, 8 IDE and 8 CLI reviews per developer per hour, 300 files per review, 75 chat messages per hour
         - 10 MCP connections, 5 multi-repo analysis repositories, custom pre-merge checks, unit tests, merge conflict resolution, coding plans, Triage
-      notes: Previously called Pro+, same price. Existing Pro+ customers keep their old 10 reviews per hour allowance.
+      notes: Team merged into Essentials for usage-based plans. Existing seat-based Team subscriptions keep $60, or $48 billed annually.
     - id: advanced
       name: Advanced
-      price: 90
-      price_annual: 72
+      price: null
       audience: team
       trial_days: 14
       overage:
         kind: credits
-        notes: Usage-based add-on for reviews above the hourly limit, $0.25 per reviewed file.
+        notes: Pay per review, 3 Carrots ($3) per block of 50 files, at most 10 Carrots ($10) per review.
       limits:
-        - 10 PR, 10 IDE and 10 CLI reviews per developer per hour, 300 files per review, 100 chat messages per hour
-        - 15 MCP connections, 10 multi-repo analysis repositories, continuous security monitoring of your repositories, security review of each PR
-        - Blast radius, architectural impact
+        - CodeRabbit Secure, with PR Security Review and merge blocking, Blast Radius, Security Architecture Review and the Attack Surface Map
+        - 10 linked repositories and 5 Pre-Merge Checks included per review, 1 knowledge repository, 20 custom recipes and 20 custom Pre-Merge Checks
+      notes: Usage-based since the v2 review harness. Existing seat-based subscriptions keep $90 per developer per month, or $72 billed annually.
     - id: enterprise
       name: Enterprise
       price: null
@@ -94,22 +104,22 @@ pricing:
       audience: enterprise
       overage:
         kind: credits
+        notes: Standard rates are 4 Carrots ($4) per block of 100 files, at most 10 Carrots ($10) per review, unless the contract sets custom prices.
       limits:
-        - 12 PR, 12 IDE and 12 CLI reviews per developer per hour, 300 files per review, 100 chat messages per hour
-        - 20 MCP connections, 20 multi-repo analysis repositories, self-hosting, SSO, RBAC, audit logs, API access
-        - Continuous security monitoring, security review of each PR
-        - Blast radius, architectural impact
-  notes: Per seat, seats can be reassigned between developers. Annual billing saves 20 percent. CodeRabbit Deep Scan uses variable pricing based on the scan, not a flat fee. CodeRabbit Agent covers cloud coding tasks, Slack and automations, and bills 40 cents per agent minute, after any free turns and trial credits that apply.
+        - Everything in Advanced, plus SSO, enterprise controls, premium support and enablement
+        - 20 linked repositories and 10 Pre-Merge Checks included per review, 10 knowledge repositories
+        - Self-hosting, audit logs, API access
+  notes: Usage-based plans pay per review in Carrots, 1 Carrot is $1. One balance covers reviews, Verify, Deep Scan and CodeRabbit Agent, and usage beyond it costs $1 per Carrot. Each extra block of 5 linked repositories or 5 Pre-Merge Checks costs 1 Carrot. Seat-based subscriptions keep their prices and billing cycle.
 status: active
 sources:
   - url: https://www.coderabbit.ai/pricing
-    verified_at: 2026-11-23
+    verified_at: 2026-12-29
     covers: [pricing]
   - url: https://docs.coderabbit.ai/management/plans.md
-    verified_at: 2026-11-21
+    verified_at: 2026-12-29
     covers: [pricing]
   - url: https://docs.coderabbit.ai/faq.md
-    verified_at: 2026-11-20
+    verified_at: 2026-12-29
     covers: [models, pricing]
   - url: https://docs.coderabbit.ai
     verified_at: 2026-12-15
@@ -118,7 +128,7 @@ sources:
     verified_at: 2026-10-29
     covers: [platforms, features]
   - url: https://docs.coderabbit.ai/cli/index.md
-    verified_at: 2026-11-21
+    verified_at: 2026-12-29
     covers: [platforms, pricing]
   - url: https://docs.coderabbit.ai/knowledge-base/mcp-context.md
     verified_at: 2026-10-29
