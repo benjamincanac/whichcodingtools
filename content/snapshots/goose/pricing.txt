@@ -87,8 +87,8 @@ aaif-goose
 goose
 Repository navigation
 Code
-Issues 504 ( 504 )
-Pull requests 211 ( 211 )
+Issues 522 ( 522 )
+Pull requests 213 ( 213 )
 Discussions
 Actions
 Projects
