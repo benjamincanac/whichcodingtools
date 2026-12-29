@@ -1,0 +1,126 @@
+slug: autohand-code
+name: Autohand Code
+description: Open-source terminal coding agent from Autohand AI. Runs hosted Autohand models on credit plans or your own provider keys and local models, and can be hosted over ACP.
+layer: harness
+vendor: Autohand AI
+homepage: https://autohand.ai/code
+links:
+  docs: https://docs.autohand.ai/working-with-autohand-code/cli
+  pricing: https://autohand.ai/code/pricing/
+  repo: https://github.com/autohandai/code-cli
+platforms: [macos, linux, windows]
+hosts: [vscode, zed]
+install:
+  - method: curl
+    command: curl -fsSL https://autohand.ai/install.sh | sh
+  - method: brew
+    command: brew tap autohandai/code && brew install autohand-code
+  - method: npm
+    command: npm i -g autohand-cli
+license:
+  spdx: Apache-2.0
+  kind: source-available
+  repo: https://github.com/autohandai/code-cli
+  notes: Published under Apache 2.0 with a separate commercial license required for organizations above US$5M annual recurring revenue, per the repository's COMMERCIAL.md.
+models:
+  providers: [first-party, openai, openrouter]
+  byok: full
+  local: true
+  notes: Hosted Autohand models such as Fantail use plan credits. Your own provider key or a local model through Ollama, llama.cpp or MLX does not use credits.
+features: [mcp-client, hooks, acp-agent]
+pricing:
+  tiers:
+    - id: free
+      name: Free
+      price: 0
+      audience: individual
+      included:
+        amount: 50
+        unit: credits
+        period: month
+        notes: 15 credits per rolling 5-hour window.
+      limits:
+        - Fantail hosted model only
+        - No full shell access or web application
+    - id: lite
+      name: Lite
+      price: 6
+      audience: individual
+      included:
+        amount: 2500
+        unit: credits
+        period: week
+        notes: 125 credits per rolling 5-hour window, up to 500 each day.
+    - id: pro
+      name: Pro
+      price: 20
+      audience: individual
+      included:
+        amount: 5000
+        unit: credits
+        period: week
+        notes: 250 credits per rolling 5-hour window, up to 1,000 each day.
+      limits:
+        - Up to 4 concurrent cloud sandboxes
+    - id: pro-plus
+      name: Pro+
+      price: 59
+      audience: individual
+      included:
+        amount: 20000
+        unit: credits
+        period: week
+        notes: 1,000 credits per rolling 5-hour window, up to 4,000 each day.
+      limits:
+        - Up to 8 concurrent cloud sandboxes
+    - id: max
+      name: Max
+      price: 200
+      audience: individual
+      included:
+        amount: 60000
+        unit: credits
+        period: week
+        notes: 3,000 credits per rolling 5-hour window, up to 12,000 each day.
+      limits:
+        - Up to 10 concurrent cloud sandboxes
+        - Higher traffic priority
+    - id: team
+      name: Team
+      price: 59
+      audience: team
+      included:
+        amount: 60000
+        unit: credits
+        period: week
+        notes: Per member, 3,000 credits per rolling 5-hour window, up to 12,000 each day.
+      limits:
+        - 5 to 50 paid seats
+        - Up to 8 concurrent cloud sandboxes shared by the team
+    - id: enterprise
+      name: Enterprise
+      price: 119
+      audience: enterprise
+      included:
+        amount: 60000
+        unit: credits
+        period: week
+        notes: Per member, 3,000 credits per rolling 5-hour window.
+      limits:
+        - 10 to 500 paid seats
+        - Priority traffic
+  notes: Annual billing is 10% off twelve monthly payments on Lite, Pro, Pro+, Max and Team. Bring your own key usage does not use credits on any plan.
+status: active
+sources:
+  - url: https://autohand.ai/code/pricing/
+    verified_at: 2026-12-29
+    covers: [pricing]
+  - url: https://docs.autohand.ai/working-with-autohand-code/cli
+    verified_at: 2026-12-29
+    covers: [platforms, models, general]
+  - url: https://raw.githubusercontent.com/autohandai/code-cli/main/COMMERCIAL.md
+    verified_at: 2026-12-29
+    covers: [license]
+  - url: https://docs.autohand.ai/guides/getting-started
+    verified_at: 2026-12-29
+    covers: [features]
