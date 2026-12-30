@@ -3,14 +3,14 @@
 <untrusted-page-text>
 CodeRabbit Pricing | Individual Developer, Essentials, Advanced, Enterprise
 Skip to content
-Introducing the v2 review harness and usage-based pricing. Read the blog : Introducing the v2 review harness and usage-based pricing.
+Your year in code is ready. See my Wrapped : Your year in code is ready.
 Product
 Customers Pricing
 Resources
 Contact Us
 Log In Start free
 CodeRabbit Pricing
-With Individual Developer, get 50 free credits ($50) every month to use across all products.
+Individual developers get 50 free credits ($50) every month.
 CodeRabbit Reviews
 Volume discounts with commitments
 Code reviews grounded in your codebase, your team’s standards, and feedback from past reviews. Catch issues and get actionable fixes before changes merge.
