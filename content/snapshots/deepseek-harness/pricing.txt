@@ -4,7 +4,7 @@
 DeepSeek Harness | Explore the limits of intelligence
 中文 EN
 Download Desktop
-macOS (Apple silicon) Windows (64-bit) GitHub Developer docs Community plugins Cordis paper
+macOS (Apple silicon) Windows (x64) Linux (x64) GitHub Developer docs Community plugins Cordis paper
 中文 EN
 Preview
 DeepSeek Harness
