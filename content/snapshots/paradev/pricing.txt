@@ -8,7 +8,7 @@ Resources
 Pricing
 Enterprise
 Join us GitHub
-17.7k
+17.8k
 Pricing
 Simple pricing for every team
 Start free. Upgrade when your team outgrows it. Enterprise plans for organizations with advanced security and compliance needs.
@@ -156,7 +156,7 @@ Yes. On plans with cloud workspaces, owners can buy any amount of extra GB-hours
 Yes. You can upgrade, downgrade, or cancel at any time from the billing settings inside the app. Upgrades start right away, and you pay only the difference for the rest of the period. Downgrades and cancellations take effect at the end of your current billing period. What's included in Enterprise?
 Everything in Ultra plus custom cloud GB-hours, SSO & SAML, SCIM provisioning, IP restrictions, audit logs, a custom SLA, dedicated support, and custom contracts. Pricing is tailored to your organization. Get in touch and we'll scope something that fits. Is Paradev SOC 2 compliant?
 Yes. Paradev has completed a SOC 2 Type II audit with an independent auditor, covering our security controls in operation over time. Request the report and review our security documentation at trust.paradev.com. Where does my code run?
-On your machine. Repos, worktrees, terminal output, and agent sessions stay local by default; cloud sync covers account and organization metadata only. Paradev doesn't proxy any API calls. Do I need my own coding agent subscriptions?
+On your machine. Repos, worktrees, terminal output, and agent sessions stay local by default; cloud sync covers account and organization metadata only. Model calls go to your AI provider, and pass through the Paradev router if you use a Managed agent account. Do I need my own coding agent subscriptions?
 Yes. Paradev is the workspace your agents run in, not a model provider. Bring Claude Code, Codex, OpenCode, or any CLI agent, and use your existing accounts or API keys on every plan.
 Smash your backlog.
 Download for macOS Download
