@@ -744,16 +744,17 @@ Showcase Blog Cookbook API playground Learn Community
 Docs Showcase
 All posts
 Recent
+How to make your 3D worlds sound better
 Web-based agent collaboration with dots
 Building a photorealistic browser game with GPT-6.3 Astra
 Evaluating and tuning GPT-Live conversations with Audio Understanding
 Production monitoring with Codex
-Building security review into your SDLC with Codex Security
 Topics
 General
 API
 Apps SDK
 Audio
+Audio, Codex
 Codex
 Life sciences
 Home
