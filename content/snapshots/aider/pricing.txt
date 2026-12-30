@@ -88,7 +88,7 @@ aider
 Repository navigation
 Code
 Issues 1.5k ( 1.5k )
-Pull requests 643 ( 643 )
+Pull requests 645 ( 645 )
 Actions
 Projects
 Security and quality
@@ -97,7 +97,7 @@ More items
 aider Public
 Notifications You must be signed in to change notification settings
 Fork 5.2k ( 5.2k )
-Star 50.6k ( 50.6k ) You must be signed in to star a repository
+Star 50.7k ( 50.7k ) You must be signed in to star a repository
 About
 aider is AI pair programming in your terminal
 aider.chat/
