@@ -84,7 +84,7 @@ pricing:
 status: active
 sources:
   - url: https://layerwise.app/pricing
-    verified_at: 2026-11-03
+    verified_at: 2026-12-31
     covers: [pricing]
   - url: https://layerwise.app
     verified_at: 2026-11-03
