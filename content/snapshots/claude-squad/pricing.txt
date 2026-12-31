@@ -88,7 +88,7 @@ claude-squad
 Repository navigation
 Code
 Issues 10 ( 10 )
-Pull requests 41 ( 41 )
+Pull requests 40 ( 40 )
 Discussions
 Actions
 Projects
@@ -126,8 +126,8 @@ Code
 Open more actions menu
 Latest commit
 History
-223 Commits
-223 Commits
+224 Commits
+224 Commits
 Folders and files
 Name Name
 Last commit message
