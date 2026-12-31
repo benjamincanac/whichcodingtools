@@ -15,6 +15,10 @@ Why Sovereign AI
 Products
 Method
 Sovereign AI in practice
+Products
+Vibe
+Studio
+Forge
 Cloud
 Inference
 Compute
@@ -29,12 +33,14 @@ Company
 Blog
 Docs
 About us
-Careers
-Research Sovereign AI Cloud Customers Company
+Careers Research Sovereign AI Cloud Customers Company
 Why Sovereign AI
 Products
 Method
 Sovereign AI in practice
+Vibe
+Studio
+Forge
 Inference
 Compute
 Energy & utilities
@@ -49,8 +55,16 @@ About us
 Careers
 Get in touch
 Start building
-Studio
 Vibe
+Work
+Code
+Studio
+API
+Agents
+Audio
+Document AI
+Workflows
+Apps
 Pricing
 Search Mistral website
 Vibe
