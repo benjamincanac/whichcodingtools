@@ -87,7 +87,7 @@ earendil-works
 pi
 Repository navigation
 Code
-Issues 269 ( 269 )
+Issues 272 ( 272 )
 Pull requests 60 ( 60 )
 Discussions
 Actions
