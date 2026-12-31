@@ -82,7 +82,7 @@ pricing:
 status: active
 sources:
   - url: https://mistral.ai/pricing
-    verified_at: 2026-12-24
+    verified_at: 2026-12-31
     covers: [pricing]
   - url: https://mistral.ai/products/vibe/code/
     verified_at: 2026-08-23
@@ -94,5 +94,5 @@ sources:
     verified_at: 2026-08-23
     covers: [models, platforms]
   - url: https://mistral.ai/news/mistral-vibe-2-0/
-    verified_at: 2026-12-24
+    verified_at: 2026-12-31
     covers: [pricing, features]
