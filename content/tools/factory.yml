@@ -34,7 +34,7 @@ pricing:
       price: 0
       audience: individual
       limits:
-        - Bring your own inference, sign in with ChatGPT, GitHub Copilot or OpenRouter, or connect your own API keys or custom endpoint
+        - Bring your own inference, sign in with ChatGPT, GitHub Copilot, OpenRouter or Vercel AI Gateway, or connect your own API keys or custom endpoint
     - id: pro
       name: Pro
       price: 20
@@ -87,13 +87,13 @@ pricing:
 status: active
 sources:
   - url: https://factory.com/pricing
-    verified_at: 2026-11-20
+    verified_at: 2026-12-31
     covers: [pricing]
   - url: https://docs.factory.com/pricing/individuals
-    verified_at: 2026-11-20
+    verified_at: 2026-12-31
     covers: [pricing]
   - url: https://docs.factory.com/pricing/organizations
-    verified_at: 2026-11-20
+    verified_at: 2026-12-31
     covers: [pricing]
   - url: https://docs.factory.ai/models
     verified_at: 2026-11-05

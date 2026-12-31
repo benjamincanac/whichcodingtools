@@ -46,7 +46,7 @@ Zero Data Retention (ZDR)
 Audit logging and activity trails
 •
 Basic admin controls (model selection, autonomy level, model access controls, org-level deny lists, network policy)
-Contact sales Arrow Right Icon
+Book demo Arrow Right Icon
 06
 Enterprise
 Enterprise
@@ -76,7 +76,7 @@ Dedicated Account Manager and Customer Engineer
 Priority support with SLAs
 •
 Custom onboarding program
-Contact sales Arrow Right Icon
+Book demo Arrow Right Icon
 What organization plans add
 Teams vs Business vs Enterprise
 Capability Teams Business Enterprise
@@ -100,7 +100,7 @@ FAQ
 Are organization plan limits per-user or shared? +
 When should we choose enterprise instead of business? +
 Related resources
-Contact Sales
+Book demo
 Discuss Business or Enterprise.
 Enterprise Overview
 Security, deployment, governance, and observability features for Enterprise.
@@ -109,4 +109,5 @@ What organization plans add
 Usage and billing
 Enterprise Controls
 FAQ
+Your Privacy Choices
 </untrusted-page-text>
