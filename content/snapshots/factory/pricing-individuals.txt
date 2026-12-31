@@ -26,7 +26,7 @@ Individual Plans
 Copy page
 Compare Factory Free, Pro, Plus, and Max plans for individual developers.
 Individual plan tiers
-Free: bring your own inference. Sign in with ChatGPT, GitHub Copilot, or OpenRouter, or connect your own API keys/custom endpoint.
+Free: bring your own inference. Sign in with ChatGPT, GitHub Copilot, OpenRouter, or Vercel AI Gateway, or connect your own API keys/custom endpoint.
 Pro, Plus, and Max: Factory Managed Inference, with usage governed by rolling Rate Limits.
 See current plans and prices on the pricing page
 .
@@ -59,4 +59,5 @@ Individual plan tiers
 How individual usage works
 Missions
 FAQ
+Your Privacy Choices
 </untrusted-page-text>
