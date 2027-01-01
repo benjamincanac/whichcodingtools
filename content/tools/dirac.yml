@@ -36,7 +36,7 @@ pricing:
 status: active
 sources:
   - url: https://dirac.run
-    verified_at: 2026-11-18
+    verified_at: 2027-01-01
     covers: [pricing, platforms, models, features, license, general]
   - url: https://dirac.run/docs/cli
     verified_at: 2026-10-27
