@@ -199,7 +199,7 @@ Community
 Enterprise
 Changelog
 Roadmap
-© 2026 Superset Inc.
+© 2027 Superset Inc.
 English
 Security
 Terms
