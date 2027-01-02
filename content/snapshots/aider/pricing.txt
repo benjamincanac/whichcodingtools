@@ -88,7 +88,7 @@ aider
 Repository navigation
 Code
 Issues 1.5k ( 1.5k )
-Pull requests 646 ( 646 )
+Pull requests 650 ( 650 )
 Actions
 Projects
 Security and quality
@@ -287,7 +287,7 @@ Used by
 Contributors
 Languages
 Footer
-&copy; 2026 GitHub, Inc.
+&copy; 2027 GitHub, Inc.
 Footer navigation
 Terms
 Privacy
