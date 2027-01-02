@@ -33,7 +33,7 @@ See current plans and prices on the pricing page
 How individual usage works
 Rate Limits: three rolling windows, 5-hour, 7-day, and 30-day. Each runs independently.
 Standard Usage: consumed first on Individual plans.
-Droid Core : free open-weight model pool with separate Rate Limits after Standard Usage runs out.
+Droid Core : open-weight models you can keep using at no extra cost after Standard Usage runs out. They have their own Rate Limits.
 Extra Usage: prepaid credits, $10 minimum, no expiration. The toggle stays on until you turn it off or run out.
 Monitor usage: open Settings > Usage or run /limits in Droid .
 Missions

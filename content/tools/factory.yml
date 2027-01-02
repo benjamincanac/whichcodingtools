@@ -87,10 +87,10 @@ pricing:
 status: active
 sources:
   - url: https://factory.com/pricing
-    verified_at: 2026-12-31
+    verified_at: 2027-01-02
     covers: [pricing]
   - url: https://docs.factory.com/pricing/individuals
-    verified_at: 2026-12-31
+    verified_at: 2027-01-02
     covers: [pricing]
   - url: https://docs.factory.com/pricing/organizations
     verified_at: 2026-12-31
