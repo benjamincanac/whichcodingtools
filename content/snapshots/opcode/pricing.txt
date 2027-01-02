@@ -459,7 +459,7 @@ Packages
 Contributors
 Languages
 Footer
-&copy; 2026 GitHub, Inc.
+&copy; 2027 GitHub, Inc.
 Footer navigation
 Terms
 Privacy
