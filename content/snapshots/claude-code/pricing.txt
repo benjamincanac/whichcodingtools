@@ -503,7 +503,7 @@ No model training on your content by default
 Mix and match seat types
 Up to $500 per month in pooled API credits †
 Enterprise
-For large businesses operating at scale
+For teams of 20+ with security or compliance needs
 Get Enterprise plan Chat about your plan
 Seat price + usage at API rates
 US$20/seat/month + tax, billed annually, 20 seat minimum. Usage cost scales with model and task.
