@@ -97,7 +97,7 @@ Insights
 More items
 claude-squad Public
 Notifications You must be signed in to change notification settings
-Fork 652 ( 652 )
+Fork 651 ( 651 )
 Star 9k ( 9k ) You must be signed in to star a repository
 About
 Manage multiple AI terminal agents like Claude Code, Codex, OpenCode, and Amp.
@@ -116,7 +116,7 @@ Stars
 Watchers
 30 watching
 Forks
-652 forks
+651 forks
 Report repository
 main
 Branches
@@ -299,14 +299,14 @@ Stars
 Watchers
 30 watching
 Forks
-652 forks
+651 forks
 Report repository
 Releases
 Used by
 Contributors
 Languages
 Footer
-&copy; 2026 GitHub, Inc.
+&copy; 2027 GitHub, Inc.
 Footer navigation
 Terms
 Privacy
